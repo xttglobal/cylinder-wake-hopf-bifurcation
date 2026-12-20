@@ -1,0 +1,16 @@
+trial runs/jetCu 82bc53cc0c4ea119c9192e9aa75d3409f984b3ee232ed47673c10a5644f9090b
+trial runs/jetCz d74acdfdc9d90027e1d6958039c2affc250ca5b94f6de7ea23db8c0f8b28eefc
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+strips 0 seconds 3.69 rss 1.374 GiB
+strips 100 seconds 12.80 rss 1.374 GiB
+strips 200 seconds 22.34 rss 1.374 GiB
+strips 300 seconds 31.96 rss 1.374 GiB
+strips 400 seconds 41.16 rss 1.374 GiB
+strips 500 seconds 50.49 rss 1.374 GiB
+strips 536 seconds 53.94 rss 1.374 GiB
+max fraction of norm allowance 0.455213291139371
+weights [12.624204336173252, 1.2637754815729605, 0.033462871079349046, 0.027771719130238463, 1.8215389020308865, 0.6728863570087035, 3.0819334814925174e-06, 8.100444542041772e-06, 9.51109889711232e-13] max ratio 0.9999999946090268
+max fraction of pairing allowance P 0.033699910924397065 at (3, 3)
+max fraction of pairing allowance B 0.15593871434182627 at (1, 3)
+strips 536 seconds 54.67 rss 1.374 GiB
+COMPLETE jet 536 49 26264

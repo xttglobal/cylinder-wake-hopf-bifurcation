@@ -1,0 +1,22 @@
+checked change-U (927, 99)
+checked change-Z (594, 102)
+checked distance (1109, 99) (815, 102)
+checked fixed (536, 49) (536, 49) (536, 49)
+checked output mean d5f1f3da9894ff26fd1d07f651ec8a3f4b99d5953c4d98eaee4f4f9635ca9125
+checked quadrature and controls
+conforming 536 49 7 e 2835925
+conforming 766 51 7 e 4218517
+conforming 766 51 9 e 7499857
+conforming 652 55 7 e 3872221
+conforming 652 55 9 e 6884241
+conforming 300 49 7 o 1587012
+checked base jet 536 49 dc8ada7c39d0d80d107d48bb1c5ad23c28677f0459893ae57e4b7a2fc29f5c10
+checked jet 536 49
+checked double 536 49
+checked base U 766 51 81060441a13123cfec96a6e63aea1df0eb7a79c45a514847727865927baa5bfa
+checked U 766 51
+checked patchU 766 51
+checked base Z 652 55 d3a4d4ba5ae6e3a1d50f2521e2a56acdec6c1d6a63fe6b9e7fdcc1384933ce57
+checked Z 652 55
+checked patchZ 652 55
+SAMPLE selected gates only

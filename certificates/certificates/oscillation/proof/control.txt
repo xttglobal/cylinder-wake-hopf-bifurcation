@@ -1,0 +1,17 @@
+rule 8 degrees 0 to 7 univariate Gram error < 9.77089e-15 tensor relative error < 1e-12
+rule 15 degrees 0 to 14 univariate Gram error < 1.418679e-14 tensor relative error < 1e-12
+rule 17 degrees 0 to 16 univariate Gram error < 2.503595e-14 tensor relative error < 1e-12
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+rule 20 degrees 0 to 19 univariate Gram error < 9.868956e-14 tensor relative error < 1e-12
+rule 25 degrees 0 to 24 univariate Gram error < 1.0660635e-13 tensor relative error < 1e-12
+both changes and phase controls verified
+changes U rejects sample, truncated, missing setup, extra, side, completed, expected, trial, patch
+changes Z rejects sample, truncated, missing setup, extra, side, completed, expected, trial, patch
+both changes and phase controls verified
+mean trial known, remainder, cross 2.1247058220061936e-08 8.090437880481557e-08 5.0513014386960716e-11
+per inner energy and exterior maximum 1.630797608273438e-05 6.24005800812043e-09
+incident price after rotation, double control 0.00820959109918326 0.01641918219836652
+R lower, |I| upper, room, phase multiplier 0.6631961715224378 8.707058079327776 0.6104622235178973 0.006056459888528944
+fixed, variable coefficients, room 4.160939331714757e-07 16.406753493867505 0.006277854039475616 0.00820959109918326 0.9809928176948425
+mean U rejects sample, truncated, missing setup, extra, side, completed, expected, trial, patch
+mean Z rejects sample, truncated, missing setup, extra, side, completed, expected, trial, patch

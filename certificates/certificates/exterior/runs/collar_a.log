@@ -1,0 +1,22 @@
+k 2 [1600,1600.0009765625] angle [0,6.5] OK max 17.314318 leaves 4 tests 7 CPU 0.120
+k 2 [1600.0009765625,1600.0025000000001] angle [0,6.5] OK max 19.8723411 leaves 16 tests 31 CPU 0.256
+k 3 [1600,1600.0009765625] angle [0,6.5] OK max 10.9312901 leaves 2 tests 3 CPU 0.270
+k 3 [1600.0009765625,1600.048] angle [0,6.5] OK max 19.3096201 leaves 11 tests 21 CPU 0.363
+k 2 [1600.0025000000001,1600.02] angle [3,6.5] OK max 15.9865582 leaves 1 tests 1 CPU 0.368
+k 2 [1600.02,1600.0999999999999] angle [3.5,6.5] OK max 14.1845629 leaves 1 tests 1 CPU 0.373
+k 2 [1600.0999999999999,1600.5] angle [4.4,6.5] OK max 19.5788018 leaves 5 tests 9 CPU 0.429
+k 2 [1600.5,1601] angle [5,6.5] OK max 17.4132926 leaves 3 tests 5 CPU 0.458
+k 2 [1601,1625] angle [5.8,6.5] OK max 19.9635081 leaves 120 tests 239 CPU 2.012
+k 3 [1600.048,1600.5] angle [3,6.5] OK max 17.2525023 leaves 5 tests 9 CPU 2.053
+k 3 [1600.5,1603] angle [3.5,6.5] OK max 19.2164021 leaves 2 tests 3 CPU 2.069
+k 3 [1603,1625] angle [4.2,6.5] OK max 12.8937832 leaves 2 tests 3 CPU 2.086
+k 3 [1625,1660] angle [4.2,5] OK max 7.02410916 leaves 1 tests 1 CPU 2.092
+k 0 [1600,1600.0009765625] angle [5,6.5] OK max 18.1160508 leaves 2 tests 3 CPU 2.111
+k 1 [1600,1600.0009765625] angle [5,6.5] OK max 5.20260639 leaves 1 tests 1 CPU 2.116
+k 0 [1600.0009765625,1625] angle [5,6.5] OK max 19.2601841 leaves 3 tests 5 CPU 2.147
+k 1 [1600.0009765625,1625] angle [5,6.5] OK max 19.9530375 leaves 7 tests 13 CPU 2.223
+END OK peak KiB 19488
+FAIL k2 d 4.9990234375 5.00048828125 angle*137 5 5.00036621 price 28.8653629
+k 2 [1601,1625] angle [5,6.5] FAIL max 19.6518963 leaves 15 tests 51 CPU 0.379
+END NOT-OK peak KiB 19484
+CONTROL REJECTED

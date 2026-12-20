@@ -1,0 +1,12 @@
+
+=== bash verified/base/derivcheck.sh
+strip 72 span 9 k 0 i 3 j 6 centre 5716273306000991 error floor 1.093329675 old 1 new 2
+strip 72 span 1 k 1 i 3 j 1 centre 41429994774683463182 error floor 1.105680846 old 1 new 2
+strip 112 span 0 k 0 i 6 j 7 centre 207791255884 error floor 4.097932963 old 4 new 8
+strip 112 span 0 k 1 i 3 j 2 centre 2860922261761108903 error floor 1.008254123 old 1 new 2
+strip 167 span 0 k 0 i 4 j 2 centre 17702074622602118764 error floor 2.320044416 old 2 new 4
+strip 167 span 1 k 1 i 4 j 1 centre 214827417716627036 error floor 2.024733108 old 2 new 4
+Additional cells 522 strips 0..110,111..166,167..173 333 168 21
+Stream orders 00 01 02 03 10 11 12 20 21 30, Bernoulli 00 01 10, k=0..5
+Enclosed 40722 coefficients and 81444 parameter restrictions
+PASS exact derivative enclosures

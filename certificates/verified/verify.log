@@ -1,0 +1,51 @@
+Verified 904 files including 20 release arrays and 41 oscillation inputs
+strip 72 span 9 k 0 i 3 j 6 centre 5716273306000991 error floor 1.093329675 old 1 new 2
+strip 72 span 1 k 1 i 3 j 1 centre 41429994774683463182 error floor 1.105680846 old 1 new 2
+strip 112 span 0 k 0 i 6 j 7 centre 207791255884 error floor 4.097932963 old 4 new 8
+strip 112 span 0 k 1 i 3 j 2 centre 2860922261761108903 error floor 1.008254123 old 1 new 2
+strip 167 span 0 k 0 i 4 j 2 centre 17702074622602118764 error floor 2.320044416 old 2 new 4
+strip 167 span 1 k 1 i 4 j 1 centre 214827417716627036 error floor 2.024733108 old 2 new 4
+Additional cells 522 strips 0..110,111..166,167..173 333 168 21
+Stream orders 00 01 02 03 10 11 12 20 21 30, Bernoulli 00 01 10, k=0..5
+Enclosed 40722 coefficients and 81444 parameter restrictions
+PASS exact derivative enclosures
+Base strips and spans passed, inner 17378, outer 29082, sharp and envelope 11880 each, join 1490, wake 72 charts
+Negative counts even 76504 0 and controls passed
+Negative counts odd 82794 0 and controls passed
+Three common source tables, return parents and 4283 stencil rows linked
+Linear sources, gradients, variation, transport and sharpened return passed
+Six full covers, 24972 targets, strip and analytic tail passed
+40391 target leaves, 7285 radial slices plus analytic tail exact maxima 7086080219356055/8796093022208 3242505034489513/18014398509481984
+Observation profiles, 18 incident and 27 off-axis shells, direct rectangles and 120 paired powers passed
+137 observation jobs, paired charts, shifted barriers and rectangle cover passed
+Compressed mass from verified order-eight integral, interval (1.803,1.804). mass squared 0 3.2520882475664448 3.2520882475730213
+Fixed trials, patches, both mode changes and double test passed
+result 1 e sig 0.09 upper 0.1605245068819127 target floor 0.16116377294339806 off mesh -0.02135271532204545
+result 1 o sig 0.046 upper 0.21919184687211443 target floor 0.2216935950463064 off mesh -0.02135271532204545
+result 2 e sig 0.0733 upper 0.16771492652765632 target floor 0.19517911182103495 off mesh -0.08651143593247354
+result 2 o sig 0.0733 upper 0.1671067359438307 target floor 0.19517911182103495 off mesh -0.08651143593247354
+result 12 e sig 0.091 upper 0.3223686309868342 target floor 0.3576175428256141 off mesh -4.463364994642673
+result 12 o sig 0.091 upper 0.29243563926380206 target floor 0.3576175428256141 off mesh -4.463364994642673
+24 complete rotation and off-mesh comparisons, both parities
+Disc bounds, both steady comparisons and both mean traversals passed
+D4 below 805.6 by more than .0059480
+DR below .18 by more than .0000048126
+patch U below .00003467 by more than 5.2968e-9
+patch Z below .00002262 by more than 6.8045e-9
+double before shifting centre below 3.922e-9 by more than 1.5859e-12
+double including centre shift below 3.922e-9 by more than 1.1037e-12
+mprod.radius below 1.161e-7 by more than 3.5664e-12
+hTail below 4.16094e-7 by more than 6.527e-14
+PASS strict margins
+fixed, variable coefficients, room 4.1609393472992804e-07 16.406753493867505 0.006277854039475616 0.00820959109918326 0.9809928176948425
+portable constant, change to fitted 0.9999711918773707 1.000028808121962 0.0002806765044210428
+dK/dlambda 17.876436707424116 51.39917868574611
+St 0.11607050590861577 0.11607068839741246
+dSt/dRe_D 0.0013426193226372747 0.006738118285450642
+X .94586 2.42153 strict, rational margins in units of 1e-15 at least 3048238437 705193562
+Y 4.30072 8.59240 strict, rational margins in units of 1e-15 at least 4956043776 8797388223
+Re F_sigma .0015649494 .0043420920 strict, rational margins in units of 1e-15 at least 13396 68949
+-Im F_sigma .0074500 .0151670 strict, rational margins in units of 1e-15 at least 7153220 50408715
+lambda_sigma .0158556 .0453862 strict, rational margins in units of 1e-15 at least 17157001 60864951
+energy slope 17.8762 51.3997 strict, rational margins in units of 1e-15 at least 71517316496 60563529138
+PASS Theorem A numerical records and scalar implications

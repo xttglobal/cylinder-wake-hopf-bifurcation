@@ -1,0 +1,12 @@
+refine4-0.log 467b358b552fdc9e3037e72f5af533a82a4f54baa2b2f4b3c059daf90913ca01
+htab.bin fe4c54205fbd039da4d16273bada0689e6d3322cd2beadbf9bfd74e18ddaa756
+k2tab.bin 93c4e27ad157d96b76465b13e6bc0f53f3fd9a5f1ccf9782b7bb855b8cc16e2e
+enclosed.cpp 097774d76b4954e5f34e220d3030b931246ecda4e439467612be5f5c31569f86
+enclosed.h 28708646e5a1e68253388bc004b21271789ea164a40a5f8d4c6d4c79d6d76825
+far3.cpp 0935149f0f84bdd58dd64c03c304055303de8594dc72e73fd29075a597166c87
+near3.cpp bc4d726981d5b932047b1d7a6e1fbd790634461ea0d1f2c16d3e571577cbdfe6
+enclosed_pair.inc b92c6df0bd4c84c9c725cd3ed6827db65f8c27941bfafa807061f287a354f3ca
+enclosed_pair.py e171fbd9802a5b7740a29337f6679d549a18ce6cd969bbb9e16d6e750b9e1ed8
+g++ -O3 -mno-fma -std=c++17 -Wno-psabi -ffp-contract=off -mavx2 -I. tmpua98tm3n/paired.cpp -o tmpua98tm3n/member
+seconds 5.31 peak KiB 170084
+refine4-0.log 16 V records match exactly in 355209 calls

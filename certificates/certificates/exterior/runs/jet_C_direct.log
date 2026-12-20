@@ -1,0 +1,12 @@
+reference 52147b7246940a77dd4c26eb6566efb11202a08056f83eb929c4eef7175fe2c3 candidate 262dc8e1493f38cca4c8ffa02f351a08e0d9d06aa3f090b8f89d21190bd894f4
+shape (101, 228, 5) grid 226 538 orders 6 mode check
+40 elapsed 8.99
+80 elapsed 15.7
+120 elapsed 21.34
+160 elapsed 27.16
+200 elapsed 32.59
+seconds 37.660266399383545 peak KiB 130108 max [6.14465694e-04 5.58375268e-02 3.45941160e-03 5.18450710e-02
+ 2.25452845e+01]
+sup ratio 0.9149238746606851 slot (np.int64(98), np.int64(39), np.int64(4))
+END OK
+CONTROL half table NOT-OK

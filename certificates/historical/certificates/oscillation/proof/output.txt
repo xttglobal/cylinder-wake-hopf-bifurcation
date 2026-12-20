@@ -1,0 +1,9 @@
+rule 20 degrees 0 to 19 univariate Gram error < 9.868956e-14 tensor relative error < 1e-12
+strips 0 seconds 1.76 rss 0.562 GiB
+strips 535 seconds 6.44 rss 0.562 GiB
+velocity exterior supremum 0.00014629055802789552
+fourth power before join, collar, total norm 5.276782725405034e-06 5.276156544559622e-11 0.04792845049286102
+mean trial, source hash d5f1f3da9894ff26fd1d07f651ec8a3f4b99d5953c4d98eaee4f4f9635ca9125
+velocity × primal, velocity × dual, curl × dual 0.011340017649735178 0.00023143134996894034 0.00025471969219230465
+certified caps 113400177/10000000000 4628627/20000000000 2547197/10000000000
+COMPLETE 535 116 62060

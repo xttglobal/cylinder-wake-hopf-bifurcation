@@ -1,0 +1,11 @@
+From this directory the short check on the full retained record is
+
+    python3 -B verify.py checks/serial.log.gz
+
+To regenerate it (about four minutes on one core, under 200 MB), write
+to a fresh file and check that file:
+
+    python3 -B d4_enclosed.py B d4_enclosed.cpp d4c.cpp ../far3/enclosed.h d4c_head.inc d4c_body.inc >fresh.log
+    python3 -B verify.py fresh.log
+
+The run computes all lift bounds and must reject the stricter control.

@@ -1,0 +1,10 @@
+=== python3 tail_cut.py --control  sha256 db7d249c68979504
+CONTROL (sources from RN, no damping) lambda in [23.44, 23.49], |x| >= r_T = 1.07e+15
+  lam Phi_j/W_c, |y|>1600: ['556.391', '818.647']  |y|>r_T/8: ['552.928', '813.369']
+  main masses (with Phi) ['2.9075', '1.8408']  near masses (with Phi) ['46.358', '17.803']
+  row 1: far 0.0004736  main 0.4989  near 9.287  total <= 9.7865
+  row 2: far 0.0001458  main 0.1079  near 1.544  total <= 1.6525
+  row 3: far 0.002249  main 0.1367  near 2.411  total <= 2.5498
+  row 4: far 0.01596  main 0.5883  near 14.91  total <= 15.511
+  row 5: far 0.001224  main 0.1116  near 2.042  total <= 2.1547
+  q_e(tail) <= 15.511 .1: ABOVE .15: ABOVE

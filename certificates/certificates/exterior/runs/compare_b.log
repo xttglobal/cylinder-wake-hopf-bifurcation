@@ -1,0 +1,37 @@
+
+
+b58dfc2ac4a7eef5a945bc33c5da4f1fa228522ce5a45dd2aa10741d7cf110e5  transport.cpp
+e66d17893209bc61fb3427aedd995a0a10d834a634b7e81d30017a797771f210  barrier.cpp
+cf82170132829834c87120d284993d3a8097d91d8af30bb4d1e137f2a9295348  offwake.cpp
+28384d4e217f1791d2bebfaaef3594e3111e127986d14a4f3168d5243f0153be  displacement.h
+afa10edabbc374c0123a0d94bfc66fd535293c51da1f6525a05ef9dbf1f58151  taper.h
+fae20c20b07e7037bea2df3985a44485dcfbd7c10c809d1aa13c261f65b2bd2b  prices.h
+2ec1c4eef39af2caca54bca86f6c43d31747bf500b3d3441e495d03b87915c9d  exterior.inc
+6d84b9d45b280fabbd2c97015ad1d5e16e2f76227bddd1c6a504935e6e197e78  incidents.cpp
+e15dc0b7f757e3f55642768b3d121a83800f1ad71f6b9284a7cea63aaf1b7e3b  sweep.inc
+9fef2d80a524e403a1a5ee1ba5ddf7bfb5a094d9087341bdeba723cb1314261f  ../tpc/d4c.cpp
+43beab6e401c3fd77b917995c84ddf104467fba742a5ee04af556efb459d474d  ../runs/local_rows.txt
+0f5e24b35dbd1a7a72745e275b5b31b68344a60f6f23f536a22abcb928f20cb0  prices.txt
+b4085168fba2691c9dce0ea1ff7643b486251cea600f2f0281dc7b8c9446b831  propagation.txt
+3523965002cd75a19d4bef686f5b7537ea5882c7be631e286f85eb7c7664e9dd  ../runs/exterior_b/density.bin
+e32f83fbe5654e299afdd60074fa8b5e377675f25bc1916e6d8d6e0fac2b9410  ../runs/circles_b.txt
+high moments 268.619096 control 250 rejected
+orbit 1660 caps 75 cpu 0.43
+orbit 3200 caps 80 cpu 0.75
+orbit 2400 caps 78 cpu 1.07
+orbit 6400 caps 83 cpu 1.44
+peak KiB 19368
+COVER 1660 3200 k 0 edge 0.99991615 region 19.400875 leaves 192
+COVER 1660 3200 k 1 edge 0.99991194 region 19.968175 leaves 296
+COVER 1660 3200 k 2 edge 0.99999115 region 19.732413 leaves 411
+COVER 1660 2400 k 3 edge 0.99995826 region 19.885953 leaves 428
+COVER 3200 300000 k 0 edge 0.99993421 region 19.826522 leaves 287
+COVER 3200 300000 k 1 edge 0.99932541 region 19.429475 leaves 392
+COVER 3200 300000 k 2 edge 0.99989006 region 19.999645 leaves 1629
+COVER 3200 6400 k 3 edge 0.99998198 region 19.999925 leaves 1151
+COVER 2400 3200 k 3 edge 0.99995116 region 19.988229 leaves 421
+COVER 6400 300000 k 3 edge 0.99989906 region 19.995649 leaves 1506
+END OK 10 passed 0 failed cpu 1.219
+EDGE FAIL r 1660 k 0 angle 0.002323894483826 q 0.324141214 cost 0.276383773 v 0.276382551 ratio 1.00000442
+END NOT-OK 0 passed 1 failed cpu 0.117
+CONTROL REJECTED

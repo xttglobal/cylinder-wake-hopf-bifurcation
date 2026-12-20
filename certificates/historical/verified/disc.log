@@ -1,0 +1,7 @@
+match174c_st.npz 262dc8e1493f38cca4c8ffa02f351a08e0d9d06aa3f090b8f89d21190bd894f4
+consumed 47308 + 5, widths > .04 and .0005, stream sum at 13 <= 1.352727739803
+H = 3689348816217649849/147573952589676412928 F(2H), slope(2), A(2) sums <= 33.035111238115 0.122643632052 28.791092351250
+inner transport and observation majorants
+  below 10^30, fraction <= 0.021601512001
+  below 10^37, fraction <= 0.234072000001
+positive and frozen outer fractions 0.069120000000 0.100000000000

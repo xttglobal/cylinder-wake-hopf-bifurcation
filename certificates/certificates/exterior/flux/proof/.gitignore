@@ -1,0 +1,6 @@
+*.so
+*.npz
+incidents
+off
+powers/
+*.bin

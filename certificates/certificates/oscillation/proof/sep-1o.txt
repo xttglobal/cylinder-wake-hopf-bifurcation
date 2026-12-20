@@ -1,0 +1,37 @@
+partition 1480 seconds 1.5009255500044674
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+remainder constant projection MUP, cells of degree >= 2 13
+cells 1 o order 4 rows 1479 gamma 3.8723134306555795e-09 seconds 1.92 peak 0.762 GiB
+mesh 464 50 p 7 eta 0.35 c 0.3 kap 0.034901162609676274 delta 0.010877592239353997 om 8.5561
+elements 1000 max pass/price [0.0e+00 1.5e-14] elapsed 12.73
+elements 2000 max pass/price [0.0e+00 1.5e-14] elapsed 27.35
+elements 3000 max pass/price [0.0e+00 1.5e-14] elapsed 48.37
+elements 4000 max pass/price [0.0e+00 1.5e-14] elapsed 63.03
+elements 5000 max pass/price [0.0e+00 1.5e-14] elapsed 79.47
+elements 6000 max pass/price [0.0e+00 1.5e-14] elapsed 107.81
+elements 7000 max pass/price [0.0e+00 1.5e-14] elapsed 122.46
+elements 8000 max pass/price [0.0e+00 1.5e-14] elapsed 141.57
+elements 9000 max pass/price [0.0e+00 1.5e-14] elapsed 165.14
+elements 10000 max pass/price [0.0e+00 1.5e-14] elapsed 180.36
+elements 11000 max pass/price [0.0e+00 1.5e-14] elapsed 199.27
+elements 12000 max pass/price [1.e+00 6.e-14] elapsed 249.48
+elements 13000 max pass/price [1.e+00 6.e-14] elapsed 263.48
+elements 14000 max pass/price [1.e+00 6.e-14] elapsed 281.98
+elements 15000 max pass/price [1.e+00 6.e-14] elapsed 305.47
+elements 16000 max pass/price [1.e+00 6.e-14] elapsed 323.93
+elements 17000 max pass/price [1.e+00 6.e-14] elapsed 338.18
+elements 18000 max pass/price [1.e+00 6.e-14] elapsed 367.70
+elements 19000 max pass/price [1.e+00 6.e-14] elapsed 385.83
+elements 20000 max pass/price [1.e+00 6.e-14] elapsed 400.49
+elements 21000 max pass/price [1.e+00 6.e-14] elapsed 422.51
+elements 22000 max pass/price [1.e+00 6.e-14] elapsed 441.01
+elements 23000 max pass/price [1.e+00 6.e-14] elapsed 454.22
+nodes 46399 rows 1479 pivots 2505000 max n,k [4348 1200] peak full GiB 0.593
+leaf 23200 G entries 0.6068 G complex MAC 12.99
+small 21495 G entries 1.172 G complex MAC 21.97
+big 1704 G entries 1.786 G complex MAC 267.8
+elapsed 470.412s
+max pass/price [1.e+00 6.e-14]
+numerical eigenvalues [0.2191478  0.16048512 0.13517173 0.1226012  0.11492085] verified 0.21914779816468333
+COMPLETE 1 o 7 q 0 upper 0.21919184687211443 gamma 3.8723134306555795e-09
+seconds 478.224 peak 1.821 GiB

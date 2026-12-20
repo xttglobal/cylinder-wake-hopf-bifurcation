@@ -1,0 +1,12 @@
+libspline.so
+/proof/cmp/
+/proof/collar
+/proof/side
+/proof/interpolate
+/proof/integrate
+/proof/orbit_a.log
+/proof/cross_a.log
+/proof/inside_a.log
+/proof/side_a.log
+/proof/across_a.log
+/proof/anchor_a.log

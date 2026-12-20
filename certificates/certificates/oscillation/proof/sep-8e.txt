@@ -1,0 +1,17 @@
+partition 228 seconds 0.44827389088459313
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+cells 8 e order 0 rows 186 gamma 7.248156405651841e-11 seconds 0.53 peak 0.323 GiB
+mesh 160 31 p 5 eta 0.35 c 0.3 kap 2.2336744070192815 delta 0.04351036895741599 om 68.4488
+elements 1000 max pass/price [0.0e+00 1.5e-14] elapsed 4.58
+elements 2000 max pass/price [0.0e+00 1.5e-14] elapsed 9.91
+elements 3000 max pass/price [0.0e+00 1.5e-14] elapsed 15.44
+elements 4000 max pass/price [0.0e+00 1.5e-14] elapsed 20.82
+nodes 9919 rows 186 pivots 237833 max n,k [1552  496] peak full GiB 0.073
+leaf 4960 G entries 0.03614 G complex MAC 0.3062
+small 4837 G entries 0.1441 G complex MAC 2.425
+big 122 G entries 0.08074 G complex MAC 6.936
+elapsed 26.028s
+max pass/price [0.0e+00 1.5e-14]
+numerical eigenvalues [0.02307187 0.02126561 0.01980437 0.01818108 0.01665213] verified 0.02307186948592575
+COMPLETE 8 e 5 q 0 upper 0.02307650693169242 gamma 7.248156405651841e-11
+seconds 26.782 peak 0.428 GiB

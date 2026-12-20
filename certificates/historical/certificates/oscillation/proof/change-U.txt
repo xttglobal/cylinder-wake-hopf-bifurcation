@@ -1,0 +1,6 @@
+trial runs/sharpU 8eceef0af90f2891ae2e7a2593d5825b0897daddca0afc9901daf23aeab6c050
+rule 17 degrees 0 to 16 univariate Gram error < 2.503595e-14 tensor relative error < 1e-12
+COMPLETE 927 99 91773 cells
+central and combined energy 2.168832519254102e-07 9.642295805351062e-07
+central and combined Holder 1.1946826742572684e-07 6.037843166208219e-07
+PASS changes-U seconds 13.73 peak KiB 982996

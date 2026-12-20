@@ -1,0 +1,5 @@
+
+=== python3 -B verified/base/sharp.py
+Force < 33.01365. Last strip spline weight < .024, joined residual < 1.963e-9
+Full change < .304937, nonlinear change on trial supports < .0000143496
+EXACT PASS

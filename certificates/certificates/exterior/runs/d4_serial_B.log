@@ -1,0 +1,37 @@
+
+compiler clang version 23.1.5
+serial build B clang++ -O3 -ffp-exception-behavior=maytrap -ffp-contract=off -std=c++17
+bf0ec2a4d1ee5ddeb7b4929a4f1902bff6431f04b18ab141c74e141ea86040a4 d4_enclosed.cpp
+4635e69738756e152b80b0d418abda098ac2a16752b0a34b98b67e6762dd9841 d4c.cpp
+7d8387a99925a5709f039409eef2e235d867dab3fc5c68490cdde4fef8ed4c1e ../far3/enclosed.h
+3c78083282551967ca7d610473c6a3178b52d8aad4eda24b04386a16410b6eb1 d4c_head.inc
+91e8bf531cade134120fcf453a0a32995ccba5426d54a69e26ab4ec5e0b70e4d d4c_body.inc
+02720361986e54cc35d1f93300ebb2a54d74f91e556413264639b498a19e9057 d4_enclosed.py
+seconds 0.9 peak KiB 137168
+control 1 
+D4 <= 429879.09392883698  DR <= 2236.615591620613  (goals 805.6, 0.05)
+END NOT-OK
+arithmetic flags 0
+seconds 5.19 peak KiB 137168
+d4c run goal4 805.6 goalR 0.18 depth 9  DMIN 0.001 DS 0.01 RINF 1e+07 NTH 64 QR 1.1
+level: 336 cells, 142 children, leaves 300; bad D4 0 0 14 34 13 DR 35 0 26 35 25; worst x12425.642 at d[4.295e+06,8.59e+06] al[0.0000,0.3927]
+level: 142 cells, 274 children, leaves 373; bad D4 0 0 24 68 22 DR 69 0 42 62 39; worst x1905.957 at d[6.074e+06,8.59e+06] al[0.0000,0.1963]
+level: 274 cells, 760 children, leaves 456; bad D4 0 0 16 50 0 DR 190 0 53 111 50; worst x408.329 at d[9.626e+06,9.998e+06] al[0.0000,0.0982]
+level: 760 cells, 1092 children, leaves 942; bad D4 0 0 0 15 0 DR 241 0 25 205 12; worst x100.224 at d[9.81e+06,9.998e+06] al[0.0000,0.0491]
+level: 1092 cells, 2180 children, leaves 1488; bad D4 0 0 0 0 0 DR 445 0 0 366 0; worst x24.823 at d[9.904e+06,9.998e+06] al[0.0000,0.0245]
+level: 2180 cells, 7128 children, leaves 1886; bad D4 0 0 0 0 0 DR 1416 0 0 796 0; worst x6.177 at d[9.951e+06,9.998e+06] al[0.0000,0.0123]
+level: 7128 cells, 12980 children, leaves 5769; bad D4 0 0 0 0 0 DR 2927 0 0 751 0; worst x2.686 at d[4776,4828] al[0.0061,0.0123]
+level: 12980 cells, 26092 children, leaves 12226; bad D4 0 0 0 0 0 DR 5587 0 0 1032 0; worst x1.538 at d[4776,4802] al[0.0061,0.0092]
+level: 26092 cells, 2764 children, leaves 37627; bad D4 0 0 0 0 0 DR 2 0 0 689 0; worst x1.091 at d[4802,4815] al[0.0061,0.0077]
+level: 2764 cells, 0 children, leaves 40391; bad D4 0 0 0 0 0 DR 0 0 0 0 0; worst x0.000 at d[1066,1067] al[0.0092,0.0100]
+tail: D4 0.0342 0.00169 0.00797 0.0724 0.0047  DR 0.0015 7.37e-05 0.000348 0.00316 0.000205
+row 0: D4 <= 169.147 at near d[0,0.001] al[3.0925,3.1416] ; DR <= 0.179936 at grid d[4776,4789] al[0.0015,0.0031]
+row 1: D4 <= 33.2573 at near d[0,0.001] al[0.0491,0.0982] ; DR <= 0.0495343 at grid d[4194,8389] al[0.3927,0.7854]
+row 2: D4 <= 802.741 at grid d[0.016,0.032] al[2.7489,3.1416] ; DR <= 0.110105 at grid d[1049,2097] al[0.3927,0.7854]
+row 3: D4 <= 805.594 at grid d[0.008,0.016] al[2.7489,3.1416] ; DR <= 0.179995 at grid d[1054,1057] al[0.0092,0.0107]
+row 4: D4 <= 459.43 at grid d[0.064,0.128] al[2.7489,3.1416] ; DR <= 0.0943811 at grid d[1049,2097] al[0.3927,0.7854]
+D4 <= 805.59397221120832  DR <= 0.17999516950028449  (goals 805.6, 0.18)
+END OK
+arithmetic flags 0
+seconds 247.43 peak KiB 137168
+serial B PASS

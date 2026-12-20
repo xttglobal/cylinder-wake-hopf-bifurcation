@@ -1,0 +1,13 @@
+circles_a.txt 110 c73574c9f4c35c93c1bda1a26cd0b467177af2a51c0308e02d72bdfa75aaa4d7
+compare_a.log verified hashes 18
+all 10 shifted barriers, distance >93, high moments <269
+central_a.log verified hashes 19
+prices_a.txt 840 9efc1c4f2a9393007966dae996382361a9db9df9eb0d94e0419274e55a360c8f
+long_a.txt 567 05ddeea2abed838e38cbe112641c05d79a6976764782948bf653f1b81cde8432
+k 0 radial spans 29
+k 1 radial spans 29
+k 2 radial spans 45
+k 3 radial spans 34
+REJECT k 2 gap 1600.0 1600.0009765625 0.0 431.0
+REJECT k 3 gap 2400.0 2600.0 0.0 431.0
+COVER OK a

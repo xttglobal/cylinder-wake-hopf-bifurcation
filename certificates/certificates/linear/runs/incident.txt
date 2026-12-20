@@ -1,0 +1,40 @@
+primal norm 6.261e-05
+weighted steady curl 34.1441905
+kappa, S6/5 S2 A G 0.731686588 4.56465505e-07 5.80539204e-08 6.74540279e-07 8.64991681e-07
+dual rho, lift L2 grad 0.000606601514 3.325e-06 1.238e-05
+compact cross observation 0.0531786367
+observation total 0.089277365
+image E M, box E M, total E 0.00554790293 0.768381326 0.0059 1 0.00591328
+scalar fixed, dual, outer, incident, total 3.13277095e-08 1.5162e-08 3.000301e-08 1.15376902e-08 8.80593568e-08
+scalar fixed, dual, outer, incident, total 2.54405631e-08 3.1044e-07 1.2600301e-07 1.15376902e-08 4.7345021e-07
+H, test in millionths, threshold 9.09369034e-07 0.25598463 0.6104
+primal norm 6.261e-05
+weighted steady curl 34.1441905
+kappa, S6/5 S2 A G 0.731686588 4.56465505e-07 5.80539204e-08 6.74540279e-07 8.64991681e-07
+dual rho, lift L2 grad 0.000606601514 3.325e-06 1.238e-05
+compact cross observation 0.0531786367
+observation total 0.089277365
+image E M, box E M, total E 0.00554790293 0.768381326 0.0059 1 0.00591328
+scalar fixed, dual, outer, incident, total 3.13277095e-08 1.5162e-08 3.000301e-08 1.15376902e-08 8.80593568e-08
+scalar fixed, dual, outer, incident, total 2.54405631e-08 3.1044e-07 1.2600301e-07 1.15376902e-08 4.7345021e-07
+H, test in millionths, threshold 9.09369034e-07 0.25598463 0.6104
+primal norm 3.467e-05
+weighted steady curl 34.1441905
+kappa, S6/5 S2 A G 0.731686588 1.67038143e-07 1.99428585e-08 2.4164976e-07 3.09273477e-07
+dual rho, lift L2 grad 0.000296229485 1.1875e-06 4.42e-06
+compact cross observation 0.0294474259
+observation total 0.0423014175
+image E M, box E M, total E 0.00249971685 0.354314277 0.00259 0.44 0.00259474
+scalar fixed, dual, outer, incident, total 1.73379964e-08 6.5702e-09 1.32013244e-08 4.11836076e-09 4.12404259e-08
+scalar fixed, dual, outer, incident, total 1.40771284e-08 1.34524e-07 5.54413244e-08 4.11836076e-09 2.08173358e-07
+H, test in millionths, threshold 3.23360867e-07 0.0869050933 0.9809
+primal norm 3.467e-05
+weighted steady curl 34.1441905
+kappa, S6/5 S2 A G 0.731686588 1.67038143e-07 1.99428585e-08 2.4164976e-07 3.09273477e-07
+dual rho, lift L2 grad 0.000296229485 1.1875e-06 4.42e-06
+compact cross observation 0.0294474259
+observation total 0.0423014175
+image E M, box E M, total E 0.00249971685 0.354314277 0.00259 0.44 0.00259474
+scalar fixed, dual, outer, incident, total 1.73379964e-08 6.5702e-09 1.32013244e-08 4.11836076e-09 4.12404259e-08
+scalar fixed, dual, outer, incident, total 1.40771284e-08 1.34524e-07 5.54413244e-08 4.11836076e-09 2.08173358e-07
+H, test in millionths, threshold 3.23360867e-07 0.0869050933 0.9809

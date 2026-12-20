@@ -1,0 +1,124 @@
+# Numerical records
+
+Paths in the first table start under `certificates/`. Each row identifies a **transcription** of an earlier report. Every original line is kept in order except the listed launch lines (invocations beginning with `===`). On lines marked “path” the absolute working directory prefix is replaced by `./`. Numbers refer to the original file, so a launch line can have both labels. For 47 of the 55 reports the original, identified by the SHA-256 in the second column, was compared with the distributed file: the only differences are the listed launch and path lines. The originals of the other eight (`exterior/runs/exterior_replay.log`, `harmonic_a.log`, `harmonic_b.log`, `incident_a.log`, `incident_b.log`, `jet_C_replay.log`, `local_rows_replay.log` and `rows_cover.log`) are no longer available, so their transcription could not be rechecked. The originals are not included. The parameter list and `split_I.txt` are inputs.
+
+No program of the replay in `../REPLAY.md` reads any of these transcriptions. Each statement of the paper rests on a record that a shipped program wrote in the current release run; the section "What the transcriptions support" below names that record for each transcription. Every record that the replay reads was regenerated for this release with the shipped programs; the versions it replaces are in [historical/](historical/), and `../REPLAY.md` lists the differences.
+
+| Report | SHA-256 before editing | Changes by original line |
+|---|---|---|
+| `exterior/runs/across_a.log` | `32502ff22ef11f3df5ab7ac334993edcad71c430bba0ccfe91e7c8a98b8c6110` | launch 2–3, 153–154, 156–157, 301–302, 304–305, 449–450, 594–595, 597–598, 742–743, 745–746, 890–891, 1041–1042, 1044–1045, 1195–1196, 1346–1347, 1349–1350, 1494–1495, 1497–1498, 1642–1643, 1787–1788, 1790–1791, 1941–1942, 1944–1945, 2095–2096, 2098–2099, 2249–2250, 2252–2253, 2403–2404, 2406–2407, 2551–2552, 2554–2555, 2699–2700, 2702–2703, 2847–2848, 2850–2851, 3001–3002, 3004–3005, 3155–3156, 3158–3159, 3309–3310, 3312–3313, 3457–3458, 3460–3461, 3605–3606, 3608–3609, 3759–3760, 3904–3905, 4055–4056, 4206–4207, 4357–4358, 4502–4503, 4505–4506, 4656–4657, 4659–4660, 4804–4805, 4807–4808, 4952–4953, 4955–4956, 5100–5101, 5103–5104, 5254–5255, 5257–5258 and path 2, 4, 153, 156, 158, 301, 304, 306, 449, 451, 594, 597, 599, 742, 745, 747, 890, 892, 1041, 1044, 1046, 1195, 1197, 1346, 1349, 1351, 1494, 1497, 1499, 1642, 1644, 1787, 1790, 1792, 1941, 1944, 1946, 2095, 2098, 2100, 2249, 2252, 2254, 2403, 2406, 2408, 2551, 2554, 2556, 2699, 2702, 2704, 2847, 2850, 2852, 3001, 3004, 3006, 3155, 3158, 3160, 3309, 3312, 3314, 3457, 3460, 3462, 3605, 3608, 3610, 3759, 3761, 3904, 3906, 4055, 4057, 4206, 4208, 4357, 4359, 4502, 4505, 4507, 4656, 4659, 4661, 4804, 4807, 4809, 4952, 4955, 4957, 5100, 5103, 5105, 5254, 5257, 5259 |
+| `exterior/runs/across_b.log` | `8f06604255004f9609163bbc2425f407157e0ccb6c0af162a2173e593afcb585` | launch 2–3, 5–6, 150–151, 153–154, 298–299, 449–450, 452–453, 603–604, 606–607, 757–758, 902–903, 905–906, 1050–1051, 1195–1196, 1198–1199, 1349–1350, 1352–1353, 1503–1504, 1654–1655, 1799–1800, 1944–1945, 2089–2090, 2240–2241, 2243–2244, 2394–2395, 2397–2398, 2548–2549, 2551–2552, 2696–2697, 2699–2700, 2844–2845, 2847–2848, 2992–2993, 2995–2996, 3146–3147, 3297–3298, 3300–3301, 3451–3452, 3596–3597, 3741–3742, 3886–3887, 4037–4038, 4188–4189, 4339–4340, 4342–4343, 4487–4488, 4490–4491, 4635–4636, 4638–4639, 4783–4784, 4786–4787, 4937–4938, 4940–4941, 5091–5092, 5094–5095, 5245–5246, 5248–5249 and path 2, 5, 7, 150, 153, 155, 298, 300, 449, 452, 454, 603, 606, 608, 757, 759, 902, 905, 907, 1050, 1052, 1195, 1198, 1200, 1349, 1352, 1354, 1503, 1505, 1654, 1656, 1799, 1801, 1944, 1946, 2089, 2091, 2240, 2243, 2245, 2394, 2397, 2399, 2548, 2551, 2553, 2696, 2699, 2701, 2844, 2847, 2849, 2992, 2995, 2997, 3146, 3148, 3297, 3300, 3302, 3451, 3453, 3596, 3598, 3741, 3743, 3886, 3888, 4037, 4039, 4188, 4190, 4339, 4342, 4344, 4487, 4490, 4492, 4635, 4638, 4640, 4783, 4786, 4788, 4937, 4940, 4942, 5091, 5094, 5096, 5245, 5248, 5250 |
+| `exterior/runs/anchor_a.log` | `20cb3357d8120571fbc5df0dc30f311991d4f97ae5180835f2dba8b7d0ae02e8` | launch 2–3, 5–6 and path 2, 5, 7 |
+| `exterior/runs/anchor_b.log` | `95463f2cbda9a242a01e6bb1ea52587a17f5dac91cdd033bfcc101b9db35ca14` | launch 2–3, 5–6 and path 2, 5, 7 |
+| `exterior/runs/collar_b.log` | `d5b3febe4d183c1920a9cf7c16ce90fb3834a95f22a689b94bab4eccb2120f34` | launch 2–3, 5–6 and path 2, 5 |
+| `exterior/runs/compare_b.log` | `873c84e9e0a1607b02bf86eccd37f28b63ce6e05d8b1b307b315f7437c6b2a43` | launch 2–3, 5–6 and path 2, 5 |
+| `exterior/runs/cross_a.log` | `07d1cddf4cef54ce2ccfff3730e5edc3a6099b3d9e0e82338043f19eb3efa653` | launch 2, 5, 111, 114, 221, 224, 330, 333, 439, 442, 548, 551, 657, 763, 869, 872, 978, 981, 1088, 1091 and path 2, 5, 111, 114, 221, 224, 330, 333, 439, 442, 548, 551, 657, 763, 869, 872, 978, 981, 1088, 1091 |
+| `exterior/runs/cross_b.log` | `404b6ede77aa05f3d21d0e1a12e19d47f1f32b47839250452e1f7d04fdcf8953` | launch 2, 110, 218, 221, 329, 437, 440, 548, 656, 659, 767, 875, 878, 986, 989, 1097, 1100 and path 2, 110, 218, 221, 329, 437, 440, 548, 656, 659, 767, 875, 878, 986, 989, 1097, 1100 |
+| `exterior/runs/d4_serial_A.log` | `9354441037442966bb7207e1a5f50902dcf2366c3dd7b295081ccf79d05164eb` | launch 2–3 and path 2 |
+| `exterior/runs/d4_serial_B.log` | `8836b240a3dbc873f49eb7b36e646b88b799a9efc79b40d888b6730f92f49725` | launch 2–3 and path 2 |
+| `exterior/runs/exterior_replay.log` | `5fb513c5d33b22275f9ed4adac83a60bb457978860ff3ed76de17bc395de52d2` | launch 2–3 and path 2 |
+| `exterior/runs/harmonic_a.log` | `f9463997ceccf7af0cec3e733151895f0906a618ac7b25864c9890c9d797d232` | launch 2–3 and path 2 |
+| `exterior/runs/harmonic_b.log` | `96f791120713326d7a05e24198ff4c94078024e4edb2f1c23c43855e3b589120` | launch 2–3, 5–6 and path 2, 5 |
+| `exterior/runs/incident_a.log` | `12569cf0420b4834435cd5277b103aa53a9eb4e3b946b5c44efb667f91fb4cdf` | launch 2–3 and path 2 |
+| `exterior/runs/incident_b.log` | `7248a0f7cc5266d0a12db8adfcf400d7588c3ca61c6ee82fa001bf7a7978b76c` | launch 2–3 and path 2 |
+| `exterior/runs/inside_a.log` | `8c646ffa49ad1f485358d54ef2269f94f314abef6e1d1ecd7c58e32b025142ad` | launch 2–3, 161–162, 164–165, 323–324, 326–327, 485–486, 488–489, 647–648, 650–651, 809–810, 812–813, 971–972, 1130–1131, 1289–1290, 1292–1293, 1451–1452, 1454–1455, 1613–1614, 1616–1617, 1775–1776, 1934–1935, 1937–1938, 2096–2097, 2099–2100, 2258–2259, 2261–2262, 2420–2421, 2423–2424, 2582–2583, 2741–2742, 2900–2901, 3059–3060, 3062–3063, 3221–3222, 3224–3225, 3383–3384, 3386–3387, 3545–3546, 3548–3549, 3707–3708, 3710–3711, 3869–3870, 3872–3873, 4031–4032, 4190–4191, 4349–4350, 4508–4509, 4511–4512, 4670–4671, 4673–4674, 4832–4833, 4835–4836, 4994–4995, 5153–5154, 5156–5157, 5315–5316, 5318–5319, 5477–5478, 5480–5481, 5639–5640, 5642–5643 and path 2, 4, 161, 164, 166, 323, 326, 328, 485, 488, 490, 647, 650, 652, 809, 812, 814, 971, 973, 1130, 1132, 1289, 1292, 1294, 1451, 1454, 1456, 1613, 1616, 1618, 1775, 1777, 1934, 1937, 1939, 2096, 2099, 2101, 2258, 2261, 2263, 2420, 2423, 2425, 2582, 2584, 2741, 2743, 2900, 2902, 3059, 3062, 3064, 3221, 3224, 3226, 3383, 3386, 3388, 3545, 3548, 3550, 3707, 3710, 3712, 3869, 3872, 3874, 4031, 4033, 4190, 4192, 4349, 4351, 4508, 4511, 4513, 4670, 4673, 4675, 4832, 4835, 4837, 4994, 4996, 5153, 5156, 5158, 5315, 5318, 5320, 5477, 5480, 5482, 5639, 5642, 5644 |
+| `exterior/runs/inside_b.log` | `ab108d3379de18c9f81720a8a3537c2e30cd3c4826fad39d03a28da948f4fb53` | launch 2–3, 5–6, 164–165, 167–168, 326–327, 329–330, 488–489, 491–492, 650–651, 809–810, 812–813, 971–972, 974–975, 1133–1134, 1136–1137, 1295–1296, 1298–1299, 1457–1458, 1460–1461, 1619–1620, 1622–1623, 1781–1782, 1784–1785, 1943–1944, 1946–1947, 2105–2106, 2108–2109, 2267–2268, 2270–2271, 2429–2430, 2432–2433, 2591–2592, 2594–2595, 2753–2754, 2756–2757, 2915–2916, 2918–2919, 3077–3078, 3236–3237, 3395–3396, 3554–3555, 3557–3558, 3716–3717, 3719–3720, 3878–3879, 3881–3882, 4040–4041, 4043–4044, 4202–4203, 4205–4206, 4364–4365, 4367–4368, 4526–4527, 4529–4530, 4688–4689, 4691–4692, 4850–4851, 5009–5010, 5012–5013, 5171–5172, 5174–5175, 5333–5334, 5336–5337, 5495–5496, 5654–5655, 5657–5658 and path 2, 5, 7, 164, 167, 169, 326, 329, 331, 488, 491, 493, 650, 652, 809, 812, 814, 971, 974, 976, 1133, 1136, 1138, 1295, 1298, 1300, 1457, 1460, 1462, 1619, 1622, 1624, 1781, 1784, 1786, 1943, 1946, 1948, 2105, 2108, 2110, 2267, 2270, 2272, 2429, 2432, 2434, 2591, 2594, 2596, 2753, 2756, 2758, 2915, 2918, 2920, 3077, 3079, 3236, 3238, 3395, 3397, 3554, 3557, 3559, 3716, 3719, 3721, 3878, 3881, 3883, 4040, 4043, 4045, 4202, 4205, 4207, 4364, 4367, 4369, 4526, 4529, 4531, 4688, 4691, 4693, 4850, 4852, 5009, 5012, 5014, 5171, 5174, 5176, 5333, 5336, 5338, 5495, 5497, 5654, 5657, 5659 |
+| `exterior/runs/jet_C_replay.log` | `c8f48b8706e0d08ae8d10fc20da9f483803e393275f182b351c77761e577cffd` | launch 2–3 and path 2 |
+| `exterior/runs/joined_b.log` | `27f7b840276750a586800ebb2d9fd8d9d39a1f1f27d60e5cabfbd404c1fcfca8` | launch 2–3 and path 2 |
+| `exterior/runs/link_replay.log` | `b6f488a96e809ba80e791e89e84e829352468b737c5bca6cdbded644d22c4beb` | launch 2–3 and path 2 |
+| `exterior/runs/local_rows_replay.log` | `aaf1dcf1df180f685d76665069a9f98d5c71e19d5e88c264c00a353667a7f8a5` | launch 2–3 and path 2 |
+| `exterior/runs/orbit_a.log` | `3c0b361d949487e27e85f85d729a25baa7a3df9ffb3c89ef7ff58461e31f6f37` | launch 2, 5, 127, 130, 252, 255, 377, 380, 502, 505, 627, 630, 752, 755, 877, 880, 1002, 1005, 1127, 1130, 1252, 1255 and path 2, 5, 127, 130, 252, 255, 377, 380, 502, 505, 627, 630, 752, 755, 877, 880, 1002, 1005, 1127, 1130, 1252, 1255 |
+| `exterior/runs/orbit_b.log` | `c2d0b930d9a069d10fdb45b7b452312fa5fde071dd636047976a0153e51aba55` | launch 2, 5, 127, 130, 252, 255, 377, 380, 502, 505, 627, 630, 752, 755, 877, 880, 1002, 1005, 1127, 1130, 1252, 1255 and path 2, 5, 127, 130, 252, 255, 377, 380, 502, 505, 627, 630, 752, 755, 877, 880, 1002, 1005, 1127, 1130, 1252, 1255 |
+| `exterior/runs/rows_cover.log` | `460f56d268cef76755aee29b344f0fcbd7c1a3f438b6847dfe60fa77daaf59d9` | launch 1–2 and path 1 |
+| `exterior/runs/side_a.log` | `04769e249074ab3e2596cbd33cd44bbe665b1b14b494005a33078fae90dc5849` | launch 2–3, 5–6, 164–165, 323–324, 326–327, 485–486, 488–489, 647–648, 650–651, 809–810, 968–969, 1127–1128, 1286–1287, 1445–1446, 1604–1605, 1763–1764, 1766–1767, 1925–1926, 1928–1929, 2087–2088, 2090–2091, 2249–2250, 2252–2253, 2411–2412, 2414–2415, 2573–2574, 2576–2577, 2735–2736, 2738–2739, 2897–2898, 2900–2901, 3059–3060, 3062–3063, 3221–3222, 3224–3225, 3383–3384, 3386–3387, 3545–3546, 3548–3549, 3707–3708, 3710–3711, 3869–3870, 3872–3873, 4031–4032, 4034–4035, 4193–4194, 4196–4197, 4355–4356, 4358–4359, 4517–4518, 4676–4677, 4679–4680, 4838–4839, 4997–4998, 5000–5001, 5159–5160, 5162–5163, 5321–5322, 5324–5325, 5483–5484, 5486–5487, 5645–5646, 5648–5649, 5807–5808, 5810–5811, 5969–5970, 5972–5973, 6131–6132, 6290–6291, 6449–6450, 6608–6609 and path 2, 5, 7, 164, 166, 323, 326, 328, 485, 488, 490, 647, 650, 652, 809, 811, 968, 970, 1127, 1129, 1286, 1288, 1445, 1447, 1604, 1606, 1763, 1766, 1768, 1925, 1928, 1930, 2087, 2090, 2092, 2249, 2252, 2254, 2411, 2414, 2416, 2573, 2576, 2578, 2735, 2738, 2740, 2897, 2900, 2902, 3059, 3062, 3064, 3221, 3224, 3226, 3383, 3386, 3388, 3545, 3548, 3550, 3707, 3710, 3712, 3869, 3872, 3874, 4031, 4034, 4036, 4193, 4196, 4198, 4355, 4358, 4360, 4517, 4519, 4676, 4679, 4681, 4838, 4840, 4997, 5000, 5002, 5159, 5162, 5164, 5321, 5324, 5326, 5483, 5486, 5488, 5645, 5648, 5650, 5807, 5810, 5812, 5969, 5972, 5974, 6131, 6133, 6290, 6292, 6449, 6451, 6608, 6610 |
+| `exterior/runs/side_b.log` | `75f926ae71bc589a7b48a6092638b60865a9368a14de9e7d7daedc5a336295df` | launch 2–3, 5–6, 164–165, 323–324, 482–483, 641–642, 800–801, 803–804, 962–963, 965–966, 1124–1125, 1127–1128, 1286–1287, 1289–1290, 1448–1449, 1451–1452, 1610–1611, 1613–1614, 1772–1773, 1931–1932, 1934–1935, 2093–2094, 2096–2097, 2255–2256, 2258–2259, 2417–2418, 2420–2421, 2579–2580, 2582–2583, 2741–2742, 2744–2745, 2903–2904, 3062–3063, 3221–3222, 3224–3225, 3383–3384, 3386–3387, 3545–3546, 3548–3549, 3707–3708, 3710–3711, 3869–3870, 3872–3873, 4031–4032, 4034–4035, 4193–4194, 4196–4197, 4355–4356, 4358–4359, 4517–4518, 4520–4521, 4679–4680, 4682–4683, 4841–4842, 5000–5001, 5159–5160, 5318–5319, 5477–5478, 5480–5481, 5639–5640, 5642–5643, 5801–5802, 5804–5805, 5963–5964, 5966–5967, 6125–6126, 6128–6129, 6287–6288, 6290–6291, 6449–6450, 6452–6453, 6611–6612, 6614–6615 and path 2, 5, 7, 164, 166, 323, 325, 482, 484, 641, 643, 800, 803, 805, 962, 965, 967, 1124, 1127, 1129, 1286, 1289, 1291, 1448, 1451, 1453, 1610, 1613, 1615, 1772, 1774, 1931, 1934, 1936, 2093, 2096, 2098, 2255, 2258, 2260, 2417, 2420, 2422, 2579, 2582, 2584, 2741, 2744, 2746, 2903, 2905, 3062, 3064, 3221, 3224, 3226, 3383, 3386, 3388, 3545, 3548, 3550, 3707, 3710, 3712, 3869, 3872, 3874, 4031, 4034, 4036, 4193, 4196, 4198, 4355, 4358, 4360, 4517, 4520, 4522, 4679, 4682, 4684, 4841, 4843, 5000, 5002, 5159, 5161, 5318, 5320, 5477, 5480, 5482, 5639, 5642, 5644, 5801, 5804, 5806, 5963, 5966, 5968, 6125, 6128, 6130, 6287, 6290, 6292, 6449, 6452, 6454, 6611, 6614, 6616 |
+| `exterior/runs/side_direct_b.log` | `fe4d60411751d298721e2debd4d2ded4327471fb46d7e576ac7dc32ed1851f27` | launch 2–3 and path 2 |
+| `exterior/runs/strip_direct_b.txt` | `47af3296ceb687f0c4252dc4ec4652c463e3e1bbad03eea03ae043a480c565e9` | launch 2–3 and path 2 |
+| `exterior/runs/table_exact_b.txt` | `341d6fe0e2efc38066751f9b13eefbb59d9ff20ab4ccf33d5a9c48289a5561b9` | launch 2–3 and path 2 |
+| `linear/runs/boxes-direct.txt` | `c543732f1c55ef8e3575efd39f44355275798cdd6e2563562866caafd7d13448` | launch 2–3 and path 2, 15, 26 |
+| `linear/runs/boxes-replay.txt` | `db0e4f3adc43544dd43ad8310d07378414db8fc20402235dea995bbb677f35b6` | launch 2–3 and path 2, 15, 26 |
+| `linear/runs/mean-again.log` | `797d7b73e0a7f13a8249a48e4cf34b0635616dfd3bb7474f6b414cb73412c688` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/mean-check.log` | `236449805e0a5ac100d5cc76e63abab0701a24371dfedeffdd10ec8abcf335c4` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/mean-common.log` | `1856d97eca3d1d1522800256bbd8e97366fee5c08c46421ce3bd5efb31ceeffb` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/mean-icheck.log` | `5edf2a7dd68772fe79ea60f1986c3fd339682f05704bc65389ef68826f9850dc` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/mean-imag.log` | `bd33fae159def17ead779e6256e1774da3ae06422836fac8cd70c25991033d64` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/mean-primal.log` | `7c563b0678337835deddeb8074fb54ef37c0592c9dc09a57f668c244d6e3e731` | launch 2–3 and path 2 |
+| `linear/runs/minc1.log` | `62d3162c31774881a85045ae7aa0e98822f749bd8db08b3f90c7f1d64b4303fd` | launch 2–3 and path 2 |
+| `linear/runs/minc2.log` | `31109cd1056f2114fe22644b0d4e2155a1a13eb3ed5d993149f20c8c8cbae90e` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/minci1.log` | `6c80154fe395619e42534b868cb3b795352c9649e22398cf99092f5c764d7f10` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/minci2.log` | `fbc7e19ff5117dc731cab4957a582b10a2f9191eb4f53531befcf63dc931f4c1` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/replay174c.txt` | `272abb3dd78df5e7b6c903df97becdc6fe7bd440ba0e581738a50c57b6d5c419` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/replay6400a.txt` | `c72d4ca21eb7c7cf01d7a34e77f6bfff321f2aaaa6758a4b59840110a7694e60` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/replay6400s.txt` | `c6bd31fc4eeadb38c0351ba7f866f80e173dcdbcb9b499e426b5943323b4c828` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/return-corrected-replay.txt` | `326b3187839050902bb28009f6af5f072e58a930a08081e2535bfa74a929e0aa` | launch 2–3 and path 2, 5, 16 |
+| `linear/runs/return-corrected.txt` | `c62a1095aa16348d58265e75c553c27f5a9c5e3c7974797291c0f5ec134e10b8` | launch 2–3 and path 2, 5, 16 |
+| `linear/runs/rig6400a-flux.txt` | `1eec06cae226cb00db1927c296e11ba2f221980086cd34a5fa79f843c613a737` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/rig6400s-E.txt` | `cce417bc9a2d0054abfda62ef18ce9d9d84cb6dc2743214b19068ea1b879c19c` | launch 2–3, 5–6 and path 2, 5 |
+| `linear/runs/source12-direct.txt` | `05f833ef2b58cb6d81c0771e842f086829bc40546a5730ffdce0568a85261c07` | launch 2–3 and path 2 |
+| `linear/runs/source12-replay.txt` | `c56fe7b8d01c00bc3cf546f33b0ca845059a2ac94cec1ae881f507b4552c8815` | launch 2–3 and path 2 |
+| `oscillation/runs/checksharpU.log` | `0d669a9683b7ac2c5ce9c4b8b1be1cdc497c68e740c0fc019d23d2e2bd16d6eb` | launch 2–3 and path 2 |
+| `oscillation/runs/checksharpZ.log` | `cf7753c9f85048a31fcddf859c17b663238307df93a151084e8257ac5a444efc` | launch 2–3 and path 2 |
+| `oscillation/runs/doubleC.log` | `1d0685717b40ea1d5d9c964ce1cd881cb17e062b4e5c69930f88276ab22d92be` | launch 2–3 and path 2 |
+| `oscillation/runs/jetC.log` | `f19bab2c77bea6a8aa1e15a5e9f58dafd0140a2566f790125dd8ccd31eb1884b` | launch 2–3 and path 2 |
+| `oscillation/runs/meanproduct.log` | `342dfdb1c12656ed001f2bba9a7c746bc53f75fb58d802a58cb93eb352d8485b` | launch 2–3, 5–6 and path 2, 5 |
+
+## What the transcriptions support
+
+Paths start under `certificates/`. "Release record" is the record of the shipped program that carries the same statement and that the replay checks.
+
+| Transcriptions | Statement they support | Release record |
+|---|---|---|
+| `exterior/runs/inside_a.log`, `inside_b.log`, `side_a.log`, `side_b.log`, `across_a.log`, `across_b.log`, `anchor_a.log`, `anchor_b.log`, `joined_b.log` | Observation bounds on the central rectangles (Computation 4.3) | `exterior/flux/proof/chart-*.txt`, `gather-central.txt`, `finish.txt` |
+| `exterior/runs/orbit_a.log`, `orbit_b.log`, `cross_a.log`, `cross_b.log` | Observation bounds on the four starting circles (Computation 4.3) | `exterior/flux/proof/chart-*.txt`, `gather-circles.txt`, `finish-circles.txt` |
+| `exterior/runs/incident_a.log`, `incident_b.log` | Incident observations on 18 shells (Computation 4.3) | `exterior/flux/proof/incident-18.txt` |
+| `exterior/runs/exterior_replay.log` | Off-axis observations on 27 shells (Computation 4.3) | `exterior/flux/proof/off-27.txt` |
+| `exterior/runs/harmonic_a.log`, `harmonic_b.log` | Harmonic power tests (Computation 4.3) | `exterior/flux/proof/harmonic.txt` |
+| `exterior/runs/jet_C_replay.log` | Jet tube comparison (Computation 4.3) | `exterior/flux/proof/jet.txt` |
+| `exterior/runs/link_replay.log` | Links between the observation tables and their producers (Computation 4.3) | `exterior/flux/proof/links.txt` |
+| `exterior/runs/side_direct_b.log`, `collar_b.log`, `compare_b.log` | Side rectangles, collar and circle comparison (Computation 4.3) | `exterior/flux/proof/side_direct_a.log`, `collar_a.log`, `compare_a.log` |
+| `exterior/runs/d4_serial_A.log`, `d4_serial_B.log` | Lift norms D_4 and D_R (Computation 4.3) | `exterior/serial/checks/serial.log.gz`, `serial-check.log` |
+| `exterior/runs/rows_cover.log`, `local_rows_replay.log` | None. They record the floating-point sweep that proposed the 180 caps of `exterior/runs/local_rows.txt`; their cell counts belong to that sweep. | The caps Q_k are proved by the second and third coverage tests of Computation 3.2: `exterior/far3/checks/spatial-check.log` |
+| `exterior/runs/strip_direct_b.txt` | Open strip at the inner circle (Computation 3.2) | `exterior/far3/checks/strip.log`, `strip-ratios.log` |
+| `exterior/runs/table_exact_b.txt` | An earlier exact check of the kernel tables at degree 96 (Computation 3.2) | `exterior/far3/checks/tables.log` (degree 80) |
+| `linear/runs/replay6400s.txt`, `rig6400s-E.txt` | Negative squares, symmetric fields (Computation 4.1) | `linear/runs/verified/even.txt` |
+| `linear/runs/replay6400a.txt`, `rig6400a-flux.txt` | Negative squares, antisymmetric fields (Computation 4.1) | `linear/runs/verified/odd.txt` |
+| `linear/runs/source12-direct.txt`, `source12-replay.txt` | Source tables (Computation 4.3) | `linear/runs/verified/source10.txt`, `source1800.txt`, `grad1600.txt` |
+| `linear/runs/return-corrected.txt`, `return-corrected-replay.txt` | Return table (Computation 4.4) | `linear/runs/verified/returnrows.txt` |
+| `linear/runs/boxes-direct.txt`, `boxes-replay.txt` | Sharpened return and box (Computation 4.4) | `linear/runs/verified/boxes.txt` |
+| `linear/runs/replay174c.txt` | None. The check ends `OUTSIDE or unproved`. | - |
+| `linear/runs/mean-primal.log`, `mean-imag.log`, `mean-check.log`, `mean-icheck.log`, `mean-common.log`, `mean-again.log`, `minc1.log`, `minc2.log`, `minci1.log`, `minci2.log` | Mean traversals (Computation 7.1) | `linear/runs/verified/mean-primal.log`, `mean-real.log`, `mean-imag.log`, `mean-gate.txt` |
+| `oscillation/runs/checksharpU.log`, `checksharpZ.log` | Trial residuals for U and Z (Computation 6.2) | `oscillation/proof/test-U.txt`, `test-Z.txt` |
+| `oscillation/runs/doubleC.log` | Second-harmonic residual (Computation 7.1) | `oscillation/proof/test-double.txt` |
+| `oscillation/runs/jetC.log` | Jet residuals (Computation 6.2). Its quadrature line is also read by `oscillation/tools/scalars.py`, a cross-check outside the replay. | `oscillation/proof/test-jet.txt` |
+| `oscillation/runs/meanproduct.log` | Mean products (Computation 7.1). `oscillation/proof/chain.py` replaces the reader of this log by fixed caps enclosed by `oscillation/proof/output.txt` and `fixed.txt`. | `oscillation/proof/output.txt`, `fixed.txt`, `chain.txt` |
+
+The earlier joining programs `exterior/flux/assemble.py` and `link_inputs.py` (its `main`) read some of these transcriptions. They are kept for the comparisons of the next section and are not part of the replay.
+
+## Grouped chart reports
+
+Paths here start at `certificates/exterior/flux/`. The two `joined` reports retain the original embedded digests, including the digest for the earlier coverage reader. No embedded digest has been substituted. For these reports `assemble.py` checks the historical header and the distributed file against the corresponding pair. A fresh build can instead supply the actual file digest. For the incident test compare `recorded/incidents.cpp` and `incidents.cpp`. The latter guards the driver for reuse. The link test checks the earlier bytes and the transformation.
+
+| File | Historical digest | Distributed digest |
+|---|---|---|
+| `cover.py` | `8526062672bbfac177ed4e25eee643708f8bec6ca4d14ed5b30f2e5e1a4b46a0` | `423fd1fb08cf398a997aaa6174cf6f69de8d5dca1ab1995fb3bd7b353df1a421` |
+| `../runs/inside_a.log` | `8c646ffa49ad1f485358d54ef2269f94f314abef6e1d1ecd7c58e32b025142ad` | `318c9e8f7669c84f024d4a572a707b526cc1207e9c0ae7a2168025d9e2400e5b` |
+| `../runs/side_a.log` | `04769e249074ab3e2596cbd33cd44bbe665b1b14b494005a33078fae90dc5849` | `f55cb8542005e5cb6f0f7be8a55f5f599d556598327dd5067da78388b24f1538` |
+| `../runs/across_a.log` | `32502ff22ef11f3df5ab7ac334993edcad71c430bba0ccfe91e7c8a98b8c6110` | `73007dad091201a10e8f1929a104606e591e2319f0f04f192260d531eaf4f741` |
+| `../runs/anchor_a.log` | `20cb3357d8120571fbc5df0dc30f311991d4f97ae5180835f2dba8b7d0ae02e8` | `c6bdedeada7eb9ff724d44acc75d10fd8214a27df7a8566b02f028871d1d5ed8` |
+| `../runs/inside_b.log` | `ab108d3379de18c9f81720a8a3537c2e30cd3c4826fad39d03a28da948f4fb53` | `7540f7cdd796127449a606b693ea352c3947a9b57426ff28101abb9887061d53` |
+| `../runs/side_b.log` | `75f926ae71bc589a7b48a6092638b60865a9368a14de9e7d7daedc5a336295df` | `fb1595b375e38c3724e4edb130b43205d7f9fee8a4f01befa66e0596b69b61eb` |
+| `../runs/across_b.log` | `8f06604255004f9609163bbc2425f407157e0ccb6c0af162a2173e593afcb585` | `d7cd75b1217b9793078937e57404f0a6239f082e7d93034b2b26cb8093ecc0c6` |
+| `../runs/anchor_b.log` | `95463f2cbda9a242a01e6bb1ea52587a17f5dac91cdd033bfcc101b9db35ca14` | `4f03f1130d7fa8bda0961f242f52dc9ab0644477697f84ac1c067996e62fb9ab` |
+
+## Source conventions
+
+For byte-pinned sources and historical output the original comments or labels can refer to earlier working documents that are not part of this distribution. The mathematical specifications are in the paper. Use Section 9 for the wake polynomials, Sections 10–11 for energy, incidence and return estimates, Section 12 for the exterior kernel and the tail programs, Section 13 for the observation and serial tests, Section 14 for the oscillation tests and Section 15 for both mean calculations. The older comparison on line 2 of `tail/runs/tail_phi_800.txt` is historical only. Its sample has no role in the positive bound.
+
+## Historical array identifiers
+
+These two unused arrays have no producer or consumer in the distribution. The two-region weights are in the compact sharp records. Neither array is a replay input.
+
+```
+fa4a708818d16010b68389b4d770a2980f9601ca67ee2d94edbfe19ac5e50599  runs/sharpU_split.npy
+2991734da198c898f688a5a0570d7b662dd01cdc30774b8f95d8ce9eadd66202  runs/sharpZ_split.npy
+```

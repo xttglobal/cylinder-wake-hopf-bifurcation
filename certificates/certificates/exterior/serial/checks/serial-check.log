@@ -1,0 +1,9 @@
+Euler constant bracket OK
+chi norms bounded, fourth and second powers 187.05381359896174 1.7187740837591667
+constants PASS
+uncompressed SHA256 f6c68055bf02c7a7e8350e78c3d555c27eb09b8541eac42d208ed2ea95c2a56d
+40391 target leaves, 7285 radial slices plus analytic tail
+exact maxima 7086080219356055/8796093022208 3242505034489513/18014398509481984
+D4, DR (nearest) 805.5940519802851 0.17999518733766223
+missing first leaf rejected
+serial PASS

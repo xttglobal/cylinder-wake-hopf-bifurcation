@@ -1,0 +1,45 @@
+archive checks/restricted.zip fff76cc01b3f2e0c874bf9a735d217f551e10843047a5390619d81163deb81a5
+archive checks/spatial.zip 991c660046502c68b47a78c8c35115a609ca76cc5b9ff4cc9f0f7cf634e66420
+cover ring 1600.005 1600.00501
+cover n1+n1t 1600.005 6400.0
+cover o1 6400.0 100000000000.0
+cover ee_ring 1600.005 1601.0
+cover ee_ann 1601.0 6400.0
+cover qe1 6400.0 1070000000000000.0
+targets 24972 source predictors {'far': 643565974, 'near': 124045064, 'cut': 131512457} 899123495
+Q bins 180 bound 770 in thousandths
+first band 18320 targets 4132564 angular cells archive 7e238df2921777b7bdf7546abcf2a715c3791050d2e2acb23f9da07d4dfada22
+maximum separate corrections 0.0001292822729018822 0.00013538077112166234 0.00017501780411449515 2.0720333028570505e-06 7.604127827738135e-05 4.984390403207441e-05 5.2194367242466345e-05 6.749466269571345e-05 1.5575602408555322e-06 2.932483665009985e-05
+missing target and reduced first cap rejected
+missing target and reduced first cap rejected
+without supplements 3678 uncovered targets including 34 recorded primary misses and 3644 others
+refine1 assigned 20 needed 20 also covered by primary {}
+refine2 assigned 951 needed 951 also covered by primary {}
+refine3 assigned 2735 needed 2706 also covered by primary {42: 11, 44: 1, 50: 2, 51: 7, 53: 4, 54: 4}
+refine4 assigned 1 needed 1 also covered by primary {}
+jobs {'spatial': 94, 'refine1': 26, 'refine2': 40, 'refine3': 42, 'refine4': 1} leaves {'spatial': 22189, 'refine1': 199, 'refine2': 1271, 'refine3': 2963, 'refine4': 16}
+missed while steering 34 {'spatial-17.log': 1, 'spatial-20.log': 6, 'spatial-21.log': 11, 'spatial-22.log': 1, 'spatial-23.log': 3, 'spatial-24.log': 3, 'spatial-25.log': 1, 'spatial-26.log': 2, 'spatial-27.log': 3, 'spatial-28.log': 2, 'spatial-63.log': 1}
+interrupted 22 ['spatial-17.log', 'spatial-22.log', 'spatial-23.log', 'spatial-24.log', 'spatial-25.log', 'spatial-26.log', 'spatial-28.log', 'spatial-29.log', 'spatial-30.log', 'spatial-31.log', 'spatial-34.log', 'spatial-36.log', 'spatial-37.log', 'spatial-39.log', 'spatial-42.log', 'spatial-44.log', 'spatial-49.log', 'spatial-50.log', 'spatial-51.log', 'spatial-52.log', 'spatial-53.log', 'spatial-54.log']
+94 primary members 24972 targets 2322545437 evaluations on V lines including retries
+cover ring 149 leaves, relative slack >= 411820334192 e-15
+absolute slack >= 115721513908 e-15
+maxima in 1e-12 units, rounded up 168092400185 231699063486 159640799063 9583798944 87611233857 280884278487 278604759157 159658721637 9658660153 87622925508
+cover n1+n1t 15621 leaves, relative slack >= 5972402602 e-15
+absolute slack >= 4067206172 e-15
+maxima in 1e-12 units, rounded up 761886115735 769990713302 769994535898 623174962404 655452456366 919782091460 919993755803 770421323656 350118007443 538613135933
+cover o1 4216 leaves, relative slack >= 24661017505 e-15
+absolute slack >= 2702313806 e-15
+maxima in 1e-12 units, rounded up 449161074455 769688599399 769972951144 769374872796 662056567899
+cover ee_ring 581 leaves, relative slack >= 21706435565001 e-15
+absolute slack >= 13023861339 e-15
+maxima in 1e-12 units, rounded up 586976139 165536056 1185 3627 918
+cover ee_ann 966 leaves, relative slack >= 17908512328926 e-15
+absolute slack >= 42980429589 e-15
+maxima in 1e-12 units, rounded up 2357019571 1505885730 2035150 8482901 1518323
+cover qe1 5105 leaves, relative slack >= 17880174110 e-15
+absolute slack >= 1072810446 e-15
+maxima in 1e-12 units, rounded up 39670411058 55578969192 141465868640 66298425340 100251222649
+max/cap 0.9999940275973973 at ('spatial-48.log', ('048_far', 'd2400', 61, 1, '0x1.5cab7fb81df42p-1', '6810'))
+Q source 43beab6e401c3fd77b917995c84ddf104467fba742a5ee04af556efb459d474d mesh 0f3f279a463ff8878d0936e132ce387ba9f174733974453e32a988dd40e6a673
+seconds 3.32 peak KiB 76196
+END OK

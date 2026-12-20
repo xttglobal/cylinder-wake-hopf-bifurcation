@@ -1,0 +1,9 @@
+D4 below 805.6 by more than .0059480
+DR below .18 by more than .0000048126
+patch U below .00003467 by more than 5.2968e-9
+patch Z below .00002262 by more than 6.8045e-9
+double before shifting centre below 3.922e-9 by more than 1.5859e-12
+double including centre shift below 3.922e-9 by more than 1.1037e-12
+mprod.radius below 1.161e-7 by more than 3.5664e-12
+hTail below 4.16094e-7 by more than 6.527e-14
+PASS strict margins

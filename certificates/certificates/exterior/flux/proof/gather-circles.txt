@@ -1,0 +1,4 @@
+proof/orbit_a.log 115 126 c56ade285cf662cf7d45dd39da2b23971d87258daa7caf8a520a62c8be978b7e
+proof/cross_a.log 126 137 f3e700ee3ce70ba62cf1812b75c3e0a5ee0df1d864c79f3ae0308df118215c36
+a 110 BOUND c73574c9f4c35c93c1bda1a26cd0b467177af2a51c0308e02d72bdfa75aaa4d7
+missing prices and full kernel rejected

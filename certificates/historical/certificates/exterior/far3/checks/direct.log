@@ -1,0 +1,12 @@
+refine4-0.log 6b2680793312eb81584866675681026e36f911a5b4bc3802cee925d301dfb4cf
+htab.bin fe4c54205fbd039da4d16273bada0689e6d3322cd2beadbf9bfd74e18ddaa756
+k2tab.bin 93c4e27ad157d96b76465b13e6bc0f53f3fd9a5f1ccf9782b7bb855b8cc16e2e
+enclosed.cpp 097774d76b4954e5f34e220d3030b931246ecda4e439467612be5f5c31569f86
+enclosed.h 7d8387a99925a5709f039409eef2e235d867dab3fc5c68490cdde4fef8ed4c1e
+far3.cpp ae11e36228f3aaa070bef53af1f40271e7dc7241698d8fdc52210abbefb403f4
+near3.cpp 7e8f69125418aed44fe9efbad8422bb09ed80bf5603fd28f29211fa63b21b6ad
+enclosed_pair.inc c01d855f618273d7eddacb0c5dbebe20e89eb4b49e37662525db8c20da5af94e
+enclosed_pair.py 50c2a7b6b3b7737c88d3e11da81951b7a089d72ff0267af029dbb5f665480a1e
+clang++ -O3 -ffp-exception-behavior=maytrap -std=c++17 -Wno-psabi -ffp-contract=off -mavx2 -I. ./certificates/exterior/far3/tmptq98rhnp/paired.cpp -o ./certificates/exterior/far3/tmptq98rhnp/member
+seconds 2.3 peak KiB 165680
+refine4-0.log 16 V records match exactly in 355209 calls

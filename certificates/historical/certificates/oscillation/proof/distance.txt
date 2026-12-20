@@ -1,0 +1,9 @@
+trial runs/sharpU 8eceef0af90f2891ae2e7a2593d5825b0897daddca0afc9901daf23aeab6c050
+rule 8 degrees 0 to 7 univariate Gram error < 9.77089e-15 tensor relative error < 1e-12
+COMPLETE 1109 99 109791 cells
+distance U 1.9869046064765316e-05 < 1.987218919429887e-05
+PASS distance-U seconds 6.06 peak KiB 1048792
+trial runs/sharpZ ca64330eb74fa32d90b5cd975f9cc30c3a4b92852136db63dddadf68123117c7
+COMPLETE 815 102 83130 cells
+distance Z 1.2008780626485962e-05 < 1.2015089265900513e-05
+PASS distance-Z seconds 4.85 peak KiB 1090076

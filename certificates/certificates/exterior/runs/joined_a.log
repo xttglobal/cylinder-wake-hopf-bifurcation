@@ -1,0 +1,173 @@
+eba73ae6afa70c174d327e0b6e1fbc96147374dc2e07a02496246c68a317531d  joined.sh
+8526062672bbfac177ed4e25eee643708f8bec6ca4d14ed5b30f2e5e1a4b46a0  cover.py
+8c646ffa49ad1f485358d54ef2269f94f314abef6e1d1ecd7c58e32b025142ad  ../runs/inside_a.log
+04769e249074ab3e2596cbd33cd44bbe665b1b14b494005a33078fae90dc5849  ../runs/side_a.log
+32502ff22ef11f3df5ab7ac334993edcad71c430bba0ccfe91e7c8a98b8c6110  ../runs/across_a.log
+20cb3357d8120571fbc5df0dc30f311991d4f97ae5180835f2dba8b7d0ae02e8  ../runs/anchor_a.log
+7842eb97baf78f8cfba92f39b2c99bf80ad8f4a7704fd079a8b6050c943f1efd  rings.py
+98416f3c010827d1970be2c30cf7c2dcaae997f86fce530a2be4db4578dc9a36  ring_tables.py
+681a0fd9e5d86bf3815459a6bc9391d4ec0cff42920ab929703821701b191678  central.sh
+ef8a4d11500f631942bc92bdf139a1d0f71dc69abbe518ace64c6949fd4d7572  wake.sh
+b47ce323ee25aad1697446858c46c1791b95ee0d9d34b852da3675ea1a518f78  interpolate.cpp
+2c2be627c9037c8749b782ecacadbafdd6018235701ab8ca00e493c7abe7ec65  integrate.cpp
+cf82170132829834c87120d284993d3a8097d91d8af30bb4d1e137f2a9295348  offwake.cpp
+fae20c20b07e7037bea2df3985a44485dcfbd7c10c809d1aa13c261f65b2bd2b  prices.h
+6d84b9d45b280fabbd2c97015ad1d5e16e2f76227bddd1c6a504935e6e197e78  incidents.cpp
+e15dc0b7f757e3f55642768b3d121a83800f1ad71f6b9284a7cea63aaf1b7e3b  sweep.inc
+9fef2d80a524e403a1a5ee1ba5ddf7bfb5a094d9087341bdeba723cb1314261f  ../tpc/d4c.cpp
+43beab6e401c3fd77b917995c84ddf104467fba742a5ee04af556efb459d474d  ../runs/local_rows.txt
+inside records 756
+flanks records 882
+across records 576
+anchor records 12
+../runs/prices_a.txt 840 b4d4008e810f6acd3e015a1acf13fa6977ef435a5a2c50c6e314a2f167da172e
+../runs/long_a.txt 567 dd41b9faa55a5e3c5cc9cf4b8b2bc6b287b9819fc780212e2e57a4d4f829e09f
+PASS k 2 d [0.0024999000000000002,0.0060010000000000003] width [0,1.8] max 24.1197279 limit 24.25 tests 25 leaves 16 cpu 0.06
+PASS k 2 d [0.0059998999999999999,0.040001000000000002] width [0,2.55] max 23.6858808 limit 24.25 tests 234 leaves 124 cpu 0.07
+PASS k 2 d [0.039999,0.30000100000000002] width [0,3.88] max 24.2417333 limit 24.25 tests 1009 leaves 512 cpu 0.09
+PASS k 2 d [0.29999900000000002,25.00001] width [0,5.1] max 24.2498861 limit 24.25 tests 1564 leaves 798 cpu 0.12
+PASS k 2 d [24.99999,60] width [0,4.8] max 24.2485194 limit 24.25 tests 205 leaves 106 cpu 0.14
+PASS k 3 d [0.047999,60] width [0,4.2] max 24.243 limit 24.25 tests 1279 leaves 655 cpu 0.17
+END OK
+PASS k0 y [0,60.6] d [0,60] max 11.78896887 at y 17 d 0 limit 24.25 pair 24.25 tests 58072 failed 0 cpu 0.535
+PASS k1 y [0,60.6] d [0,60] max 8.177501444 at y 0 d 19.8242479 limit 24.25 pair 24.25 tests 58072 failed 0 cpu 0.962
+END OK
+FAIL k2 d 0.25 0.2500003101 a 0 2.441406e-05 price 16.6872986
+bad gap k2 i 36 d 0.25 0.271172535
+FAIL k2 d 0.271172535 0.2711726676 a 0 2.441406e-05 price 13.0745333
+bad gap k2 i 37 d 0.271172535 0.28
+FAIL k 2 d [0.25,0.28000000000000003] width [0,0.2] max 0 limit 2 tests 60 leaves 0 cpu 0.07
+END NOT-OK
+bad value k0 y 0 1 q0 0.085625 d 0 max 7.71876235
+bad value k0 y 1 2 q0 0.17125 d 0 max 7.88522353
+bad value k0 y 2 3 q0 0.256875 d 0 max 8.10046859
+bad value k0 y 3 4 q0 0.3425 d 0 max 8.34973884
+bad value k0 y 4 5 q0 0.428125 d 0 max 8.63203504
+bad value k0 y 5 6 q0 0.51375 d 0 max 8.94207663
+bad value k0 y 6 7 q0 0.599375 d 0 max 9.26099408
+bad value k0 y 7 8 q0 0.685 d 0 max 9.59643891
+bad value k0 y 8 9 q0 0.770625 d 0 max 9.95989814
+bad value k0 y 9 10 q0 0.85625 d 0 max 9.14007095
+bad value k0 y 10 11 q0 0.941875 d 0 max 9.49607756
+bad value k0 y 11 12 q0 1.0275 d 0 max 9.86761885
+bad value k0 y 12 13 q0 1.113125 d 0 max 10.2149694
+bad value k0 y 13 14 q0 1.19875 d 0 max 10.5525943
+bad value k0 y 14 15 q0 1.284375 d 0 max 10.8776983
+bad value k0 y 15 16 q0 1.37 d 0 max 11.1857789
+bad value k0 y 16 17 q0 1.455625 d 0 max 11.4904023
+bad value k0 y 17 18 q0 1.54125 d 0 max 11.7889689
+bad value k0 y 18 19 q0 1.626875 d 0 max 7.1555904
+bad value k0 y 19 20 q0 1.7125 d 0 max 7.11619496
+bad value k0 y 20 21 q0 1.798125 d 0 max 7.06755396
+bad value k0 y 21 22 q0 1.88375 d 0 max 7.00258057
+bad value k0 y 22 23 q0 1.969375 d 0 max 6.93139377
+bad value k0 y 23 24 q0 2.055 d 0 max 6.86576537
+bad value k0 y 24 25 q0 2.140625 d 0 max 6.79935987
+bad value k0 y 25 26 q0 2.22625 d 0 max 6.7152219
+bad value k0 y 26 27 q0 2.311875 d 0 max 6.10054325
+bad value k0 y 27 28 q0 2.3975 d 0 max 5.95400004
+bad value k0 y 28 29 q0 2.483125 d 0 max 5.83510774
+bad value k0 y 29 30 q0 2.56875 d 0 max 6.6236677
+bad value k0 y 30 31 q0 2.654375 d 0 max 6.55153696
+bad value k0 y 31 32 q0 2.74 d 0 max 6.50364857
+bad value k0 y 32 33 q0 2.825625 d 0 max 6.47492768
+bad value k0 y 33 34 q0 2.91125 d 0 max 6.46385783
+bad value k0 y 34 35 q0 2.996875 d 0 max 6.3186001
+bad value k0 y 35 36 q0 3.0825 d 0 max 3.01014785
+bad value k0 y 36 37 q0 3.168125 d 0 max 2.98478606
+bad value k0 y 37 38 q0 3.25375 d 0 max 2.97419394
+bad value k0 y 38 39 q0 3.339375 d 0 max 2.97176176
+bad value k0 y 39 40 q0 3.425 d 0 max 2.98356339
+bad value k0 y 40 41 q0 3.510625 d 0 max 3.00265875
+bad value k0 y 41 42 q0 3.59625 d 0 max 3.02669862
+bad value k0 y 42 43 q0 3.681875 d 0 max 3.03292951
+bad value k0 y 43 44 q0 3.7675 d 0 max 2.19614777
+bad value k0 y 44 45 q0 3.853125 d 0 max 2.21878428
+bad value k0 y 45 46 q0 3.93875 d 0 max 2.77716132
+bad value k0 y 46 47 q0 4.024375 d 0 max 2.72559216
+bad value k0 y 47 48 q0 4.11 d 0 max 2.74787356
+bad value k0 y 48 49 q0 4.195625 d 0 max 2.76730514
+bad value k0 y 49 50 q0 4.28125 d 0 max 2.78236416
+bad value k0 y 50 51 q0 4.366875 d 0 max 2.79196073
+bad value k0 y 51 52 q0 4.4525 d 0 max 2.79594487
+bad value k0 y 52 53 q0 4.538125 d 0 max 2.64574391
+bad value k0 y 53 54 q0 4.62375 d 0 max 3.25061656
+bad value k0 y 54 55 q0 4.709375 d 0 max 3.27354155
+bad value k0 y 55 56 q0 4.795 d 0 max 3.34802786
+bad value k0 y 56 57 q0 4.880625 d 0 max 3.4496815
+bad value k0 y 57 58 q0 4.96625 d 0 max 3.54851247
+bad value k0 y 58 59 q0 5.051875 d 0 max 3.64474137
+bad value k0 y 59 60 q0 5.1375 d 0 max 3.73951615
+bad value k0 y 60 60.6 q0 5.188875 d 0 max 3.7728034
+FAIL k0 y [0,60.6] d [0,60] max 11.78896887 at y 17 d 0 limit 2 pair 24.25 tests 58072 failed 39901 cpu 0.536
+bad value k1 y 0 1 q0 0.085625 d 19.82424793 max 8.17750144
+bad value k1 y 1 2 q0 0.17125 d 19.82424793 max 8.17394262
+bad value k1 y 2 3 q0 0.256875 d 19.82424793 max 8.16901962
+bad value k1 y 3 4 q0 0.3425 d 19.82424793 max 8.1633116
+bad value k1 y 4 5 q0 0.428125 d 19.82424793 max 8.15548517
+bad value k1 y 5 6 q0 0.51375 d 19.82424793 max 8.14585468
+bad value k1 y 6 7 q0 0.599375 d 19.82424793 max 8.13512405
+bad value k1 y 7 8 q0 0.685 d 19.82424793 max 8.12192356
+bad value k1 y 8 9 q0 0.770625 d 19.82424793 max 7.77707428
+bad value k1 y 9 10 q0 0.85625 d 21.35634518 max 7.62357589
+bad value k1 y 10 11 q0 0.941875 d 21.35634518 max 7.62552871
+bad value k1 y 11 12 q0 1.0275 d 21.35634518 max 7.61693295
+bad value k1 y 12 13 q0 1.113125 d 21.67669036 max 6.87460694
+bad value k1 y 13 14 q0 1.19875 d 21.67669036 max 6.86949142
+bad value k1 y 14 15 q0 1.284375 d 21.67669036 max 6.85879278
+bad value k1 y 15 16 q0 1.37 d 59.66008213 max 6.42300365
+bad value k1 y 16 17 q0 1.455625 d 59.66008213 max 6.4097171
+bad value k1 y 17 18 q0 1.54125 d 59.66008213 max 6.39239745
+bad value k1 y 18 19 q0 1.626875 d 22.66684635 max 5.7903068
+bad value k1 y 19 20 q0 1.7125 d 22.66684635 max 5.76146163
+bad value k1 y 20 21 q0 1.798125 d 23.00684904 max 5.75511169
+bad value k1 y 21 22 q0 1.88375 d 23.00684904 max 5.75317355
+bad value k1 y 22 23 q0 1.969375 d 59.66008213 max 5.58796106
+bad value k1 y 23 24 q0 2.055 d 59.66008213 max 5.60604796
+bad value k1 y 24 25 q0 2.140625 d 59.66008213 max 5.45737612
+bad value k1 y 25 26 q0 2.22625 d 59.66008213 max 5.4970852
+bad value k1 y 26 27 q0 2.311875 d 59.66008213 max 5.51232671
+bad value k1 y 27 28 q0 2.3975 d 59.66008213 max 5.18611598
+bad value k1 y 28 29 q0 2.483125 d 59.66008213 max 5.25591792
+bad value k1 y 29 30 q0 2.56875 d 0 max 5.44211666
+bad value k1 y 30 31 q0 2.654375 d 59.66008213 max 5.40042899
+bad value k1 y 31 32 q0 2.74 d 0 max 5.14334158
+bad value k1 y 32 33 q0 2.825625 d 0 max 5.00987219
+bad value k1 y 33 34 q0 2.91125 d 59.66008213 max 5.02503595
+bad value k1 y 34 35 q0 2.996875 d 59.66008213 max 5.03967488
+bad value k1 y 35 36 q0 3.0825 d 59.66008213 max 5.93720671
+bad value k1 y 36 37 q0 3.168125 d 59.66008213 max 5.13510082
+bad value k1 y 37 38 q0 3.25375 d 59.66008213 max 5.14257198
+bad value k1 y 38 39 q0 3.339375 d 59.66008213 max 5.14492838
+bad value k1 y 39 40 q0 3.425 d 59.66008213 max 4.90124362
+bad value k1 y 40 41 q0 3.510625 d 59.66008213 max 4.84988834
+bad value k1 y 41 42 q0 3.59625 d 59.66008213 max 4.80193792
+bad value k1 y 42 43 q0 3.681875 d 59.66008213 max 4.74091805
+bad value k1 y 43 44 q0 3.7675 d 59.66008213 max 4.66854065
+bad value k1 y 44 45 q0 3.853125 d 59.66008213 max 4.52758435
+bad value k1 y 45 46 q0 3.93875 d 0 max 5.19002913
+bad value k1 y 46 47 q0 4.024375 d 0 max 5.01214812
+bad value k1 y 47 48 q0 4.11 d 0 max 4.93370893
+bad value k1 y 48 49 q0 4.195625 d 0 max 4.85895597
+bad value k1 y 49 50 q0 4.28125 d 59.66008213 max 4.84227384
+bad value k1 y 50 51 q0 4.366875 d 59.66008213 max 4.97510044
+bad value k1 y 51 52 q0 4.4525 d 59.66008213 max 5.11565415
+bad value k1 y 52 53 q0 4.538125 d 59.66008213 max 5.36197564
+bad value k1 y 53 54 q0 4.62375 d 0 max 5.88084053
+bad value k1 y 54 55 q0 4.709375 d 0 max 5.79978889
+bad value k1 y 55 56 q0 4.795 d 59.66008213 max 5.94571698
+bad value k1 y 56 57 q0 4.880625 d 59.66008213 max 6.11011929
+bad value k1 y 57 58 q0 4.96625 d 59.66008213 max 6.26445871
+bad value k1 y 58 59 q0 5.051875 d 59.66008213 max 6.39395214
+bad value k1 y 59 60 q0 5.1375 d 59.66008213 max 6.49678852
+bad value k1 y 60 60.6 q0 5.188875 d 59.66008213 max 6.51208129
+FAIL k1 y [0,60.6] d [0,60] max 8.177501444 at y 0 d 19.8242479 limit 2 pair 24.25 tests 58072 failed 29723 cpu 0.908
+END NOT-OK
+BOTH CONTROLS REJECTED
+k 0 radial spans 29
+k 1 radial spans 29
+k 2 radial spans 45
+k 3 radial spans 34
+REJECT k 2 gap 1600.0 1600.0009765625 0.0 431.0
+REJECT k 3 gap 2400.0 2600.0 0.0 431.0
+COVER OK a

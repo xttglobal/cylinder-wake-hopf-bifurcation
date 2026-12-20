@@ -1,0 +1,21 @@
+archive checks/restricted.zip 99e7d4a6e8a8990ff0e4d8a44746f92db0179cb00324527ed2367f2bc0b90c65
+cover ring 1600.005 1600.00501
+cover n1+n1t 1600.005 6400.0
+cover o1 6400.0 100000000000.0
+cover ee_ring 1600.005 1601.0
+cover ee_ann 1601.0 6400.0
+cover qe1 6400.0 1070000000000000.0
+targets 24972 source predictors {'far': 643565974, 'near': 124045064, 'cut': 131512457} 899123495
+Q bins 180 bound 770 in thousandths
+missing target and reduced first cap rejected
+jobs {'spatial': 14} leaves {'spatial': 6652}
+targets missed by the subdivision search 0 {}
+members run on a prefix of their targets 0 []
+14 primary members 6652 targets 131944397 evaluations on V lines including retries
+cover ee_ring 581 leaves, relative slack >= 21706435565001 e-15
+cover ee_ann 966 leaves, relative slack >= 17908512328926 e-15
+cover qe1 5105 leaves, relative slack >= 17880174110 e-15
+max/cap 0.9999821198258898 at ('spatial-85.log', ('085_cut', 'qe2', 96, 3, '0x1.eb82dec25ffc5p-5', '600'))
+Q source 43beab6e401c3fd77b917995c84ddf104467fba742a5ee04af556efb459d474d mesh 0f3f279a463ff8878d0936e132ce387ba9f174733974453e32a988dd40e6a673
+seconds 1.24 peak KiB 36560
+RESTRICTED SOURCES ONLY OK

@@ -1,0 +1,59 @@
+# Parameters used to obtain the partition records, in dependency order.
+# Partial sweeps end at the last C record. Use recheck.sh for a finite replay.
+sh sweep3.sh a .77 .92 1850 2600 2 .08 .1 1e-3 runs/a_d1000.txt
+sh sweep3.sh a .77 .92 1917.7 2600 2 .08 .1 1e-3 runs/a_d1000b.txt
+sh sweep3.sh a .77 .92 1601 1620 2 .3 .1 1e-3 runs/a_d20.txt
+sh sweep3.sh a .77 .92 1604.26 1620 2 .3 .1 1e-3 runs/a_d20b.txt
+sh sweep3.sh a .77 .92 2600 4000 2 .1 .1 1e-3 runs/a_d2400.txt
+sh sweep3.sh a .77 .92 1680 1850 2 .08 .1 1e-3 runs/a_d250.txt
+sh sweep3.sh a .77 .92 4000 6400 2 .1 .1 1e-3 runs/a_d4800.txt
+sh sweep3.sh a .77 .92 1620 1680 2 .12 .1 1e-3 runs/a_d80.txt
+sh sweep3.sh a .01 - 1600.005 1601 2 .3 .1 1e-3 runs/a_ee_ring.txt -DRECUT
+sh sweepn.sh a .77 .92 1600.005 1600.05 2 .3 .3 1e-3 runs/a_n1.txt 3
+sh onen.sh a .77 .92 1600.0349585600011 1600.05 1 1e-3 3 runs/a_n1t.txt 1.7091452547985477 1.7539092360107742 1.7986732172230007 1.8434371984352271 1.8882011796474534 1.9329651608596798 1.9777291420719063 2.022493123284133 2.0672571044963592 2.1120210857085855 2.156785066920812 2.2015490481330384 2.2463130293452647 2.2910770105574914 2.335840991769718 2.3806049729819443 2.4253689541941705 2.4701329354063972 2.5148969166186235 2.5596608978308497 2.6044248790430764 2.6491888602553026 2.6939528414675293 2.7387168226797556 2.7834808038919823 2.8282447851042085 2.8730087663164348 2.9177727475286614 2.962536728740888 3.007300709953114 3.0520646911653406 3.0968286723775673 3.1415926535897936
+sh sweepn.sh a .77 .92 1600.05 1601 2 .3 .3 1e-3 runs/a_n2.txt 3
+sh sweepn.sh a .77 .92 1600.34 1601 2 .3 .3 1e-3 runs/a_n2b.txt 3
+sh onen.sh a .77 .92 1600.2467258457225 1600.3454161840116 1 1e-3 3 runs/a_n2t.txt 2.8770309970756234 2.910101204139895 2.943171411204166 2.9762416182684373 3.0093118253327082 3.0423820323969797 3.075452239461251 3.108522446525522 3.1415926535897936
+sh sweep3.sh a .77 - 6400 20000 2 .1 .1 1e-2 runs/a_o1.txt
+sh sweep3.sh a .77 - 20000 1e5 2 .1 .1 1e-2 runs/a_o2.txt
+sh sweep3.sh a .77 - 1e5 1e6 2 .1 .1 1e-2 runs/a_o3.txt
+sh sweep3.sh a .77 - 1e6 1e8 2 .2 .1 1e-2 runs/a_o4.txt
+sh sweep3.sh a .77 - 1e8 1e9 2 .3 .1 1e-2 runs/a_o5p.txt - .001
+sh sweep3.sh a .77 - 978825618 1e11 2 .3 .1 1e-2 runs/a_o7lo.txt - .001 2e6
+sh sweep3.sh a .15 - 6400 1e9 2 .3 .1 1e-3 runs/a_qe1.txt -DRECUT 1e-5 2e6
+sh sweep3.sh a .15 - 1e9 1e13 2 .3 .1 1e-3 runs/a_qe2.txt -DRECUT 1e-5 2e6
+sh sweep3.sh a .15 - 1e13 1.07e15 2 .3 .1 1e-3 runs/a_qe3.txt -DRECUT 1e-5 2e6
+sh sweepn.sh a .28 .28 1600.005 1600.00501 1.1 .25 .5 1e-4 runs/a_ring.txt 3
+sh chk.sh b far3 .77 .92 runs/a_d1000.txt runs/b_chk_d1000.txt -
+sh chk.sh b far3 .77 .92 runs/a_d1000b.txt runs/b_chk_d1000b.txt -
+sh onef.sh b .77 .92 runs/b_chk_d1000b.txt runs/b_chk_d1000bx.txt .005
+sh chk.sh b far3 .77 .92 runs/a_d20.txt runs/b_chk_d20.txt -
+sh chk.sh b far3 .77 .92 runs/a_d20b.txt runs/b_chk_d20b.txt -
+sh onef.sh b .77 .92 runs/b_chk_d20b.txt runs/b_chk_d20bx.txt .005
+awk '$1=="FAILED" && $2<1604.27' runs/b_chk_d20.txt >runs/b_chk_d20_f.txt
+sh onef.sh b .77 .92 runs/b_chk_d20_f.txt runs/b_chk_d20x.txt
+sh chk.sh b far3 .77 .92 runs/a_d2400.txt runs/b_chk_d2400.txt -
+sh chk.sh b far3 .77 .92 runs/a_d250.txt runs/b_chk_d250.txt -
+sh onef.sh b .77 .92 runs/b_chk_d250.txt runs/b_chk_d250x.txt
+sh chk.sh b far3 .77 .92 runs/a_d4800.txt runs/b_chk_d4800.txt -
+sh onef.sh b .77 .92 runs/b_chk_d4800.txt runs/b_chk_d4800x.txt
+sh chk.sh b far3 .77 .92 runs/a_d80.txt runs/b_chk_d80.txt -
+sh onef.sh b .77 .92 runs/b_chk_d80.txt runs/b_chk_d80x.txt
+sh chk.sh b near3 .77 .92 runs/a_n1.txt runs/b_chk_n1.txt 3
+sh chk.sh b near3 .77 .92 runs/a_n2.txt runs/b_chk_n2.txt 3
+sh chk.sh b near3 .77 .92 runs/a_n2b.txt runs/b_chk_n2b.txt 3
+sh chk.sh b near3 .77 .92 runs/a_n2t.txt runs/b_chk_n2t.txt 3
+sh onen.sh b .77 .92 1600.0650000000001 1600.0899146668085 0 1e-5 3 runs/b_chk_n2x.txt 0.29999999999999999 0.45 0.59999999999999998
+sh chk.sh b far3 .77 - runs/a_o1.txt runs/b_chk_o1.txt -
+sh onef.sh b .77 - runs/b_chk_o1.txt runs/b_chk_o1x.txt
+sh chk.sh b far3 .77 - runs/a_o2.txt runs/b_chk_o2.txt -
+sh chk.sh b far3 .77 - runs/a_o3.txt runs/b_chk_o3.txt -
+sh chk.sh b far3 .77 - runs/a_o4.txt runs/b_chk_o4.txt -
+sh chk.sh b far3 .77 - runs/a_o7lo.txt runs/b_chk_o7lo.txt - - .001 2e6
+sh chk.sh b near3 .28 .28 runs/a_ring.txt runs/b_chk_ring.txt 3
+sh sweep3.sh b .01 - 1600.005 1601 2 .3 .1 1e-3 runs/b_ee_ring.txt -DRECUT
+sh onen.sh b .77 .92 1600.0349585600011 1600.05 1 1e-3 3 runs/b_n1t.txt 1.7091452547985477 1.7539092360107742 1.7986732172230007 1.8434371984352271 1.8882011796474534 1.9329651608596798 1.9777291420719063 2.022493123284133 2.0672571044963592 2.1120210857085855 2.156785066920812 2.2015490481330384 2.2463130293452647 2.2910770105574914 2.335840991769718 2.3806049729819443 2.4253689541941705 2.4701329354063972 2.5148969166186235 2.5596608978308497 2.6044248790430764 2.6491888602553026 2.6939528414675293 2.7387168226797556 2.7834808038919823 2.8282447851042085 2.8730087663164348 2.9177727475286614 2.962536728740888 3.007300709953114 3.0520646911653406 3.0968286723775673 3.1415926535897936
+sh sweep3.sh b .77 - 1e8 1e9 2 .3 .1 1e-2 runs/b_o5p.txt - .001
+sh sweep3.sh b .15 - 6400 1e9 2 .3 .1 1e-3 runs/b_qe1.txt -DRECUT 1e-5 2e6
+sh sweep3.sh b .15 - 1e9 1e13 2 .3 .1 1e-3 runs/b_qe2.txt -DRECUT 1e-5 2e6
+sh sweep3.sh b .15 - 1e13 1.07e15 2 .3 .1 1e-3 runs/b_qe3.txt -DRECUT 1e-5 2e6

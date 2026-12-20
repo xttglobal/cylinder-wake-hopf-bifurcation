@@ -1,0 +1,6 @@
+Poincare projection 1 39.478417 certified, control fails
+Poincare projection 2 80.762914 certified, control fails
+Poincare projection 3 132.869847 certified, control fails
+Poincare projection 4 195.324774 certified, control fails
+exterior 0.00024472463811790133 0.0004878983722008287 0.030237305577773068
+result 4 e sig 0.18 upper 0.055247192107230024 target floor 0.06500325383502946 off mesh -0.3753976671289752

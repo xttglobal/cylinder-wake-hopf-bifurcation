@@ -1,0 +1,5 @@
+
+htab.bin fe4c54205fbd039da4d16273bada0689e6d3322cd2beadbf9bfd74e18ddaa756
+k2tab.bin 93c4e27ad157d96b76465b13e6bc0f53f3fd9a5f1ccf9782b7bb855b8cc16e2e
+degree 96 nodes 9217 checked 36868 adjacent controls rejected 73736
+PASS

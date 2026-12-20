@@ -1,0 +1,7 @@
+a_ring 149 cells, full rows 0.16956 0.23726 0.16036 0.00976 0.08776
+b_chk_ring 149 cells, full rows 0.16916 0.23726 0.16036 0.00986 0.08776
+scaled axial columns, tiny and remaining t 0.1148431032785109 0.13536005905493786
+omitting J in the off-diagonal at c=0 rejected
+row k=2, strip sources 0.11632889693739046 inner and outer 0.09524045926294221 0.021087594294196793
+radial integral 0.2081907034169046 full rows 0.28239 0.3094 0.30032 0.02137 0.2665998775676779
+PASS .34, reduced .25 comparison and .06 column control rejected

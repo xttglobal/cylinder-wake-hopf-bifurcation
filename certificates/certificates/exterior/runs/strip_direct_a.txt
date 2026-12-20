@@ -1,0 +1,8 @@
+52c69aae180e269218743671af6d45c286416de014d0d606683d23a5311f347f  strip_direct.sh
+ce761b59faf5d8a5c879c7fb7bc91fc71ed2bcd6c6a5f76a822133c803873f9d  strip_direct.cpp
+clang version 23.1.5
+small-kernel upper 0.168266588901
+cells 393 x (1+2*506)
+body row 2 0.0863600268742 row 3 0.00182159001812 control no edge 38.9068290312
+maxrss KiB 3976
+PASS

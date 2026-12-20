@@ -1,0 +1,6 @@
+constants OK, logarithm split, 8 sine/cosine reductions, factorials through 20
+atanh relative, rounded argument 3.084123307824945 < 4 units
+cos absolute 3.675367440254576 < 4 units
+sin divided by argument 3.646990300094521 < 4 units
+exp absolute 3.813270390169291 < 5 units
+controls rejected

@@ -1,0 +1,18 @@
+trial runs/sharpU 8eceef0af90f2891ae2e7a2593d5825b0897daddca0afc9901daf23aeab6c050
+source 8f0ee1280f2c550eac1417890697c8e86410b2f526e95dccb1fbd17ec15e8c80 orders 6 mesh 186 end 174
+shared 988432a9b2d23a8209e9886bc8984a57d26dadf65a0c976c75b3a3e7ee820d36 blend 167
+file 262dc8e1493f38cca4c8ffa02f351a08e0d9d06aa3f090b8f89d21190bd894f4
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+strips 0 seconds 4.54 rss 1.383 GiB
+strips 100 seconds 8.76 rss 1.383 GiB
+strips 200 seconds 13.22 rss 1.383 GiB
+strips 300 seconds 17.54 rss 1.383 GiB
+strips 400 seconds 22.19 rss 1.383 GiB
+strips 500 seconds 26.42 rss 1.383 GiB
+strips 600 seconds 30.72 rss 1.383 GiB
+strips 700 seconds 34.92 rss 1.383 GiB
+strips 766 seconds 37.63 rss 1.383 GiB
+max fraction of norm allowance 0.24759750303843694
+weights [12.395380525548921, 3.121351652229868e-06, 2.8442056758603474e-08, 1.4789858075828346e-08] max ratio 0.9999999999809154
+strips 766 seconds 38.01 rss 1.383 GiB
+COMPLETE U 766 51 39066

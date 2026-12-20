@@ -1,0 +1,93 @@
+Run in certificates/certificates/exterior/far3 with Python assertions enabled.
+The two large binary tables are release arrays pinned in the index.
+The node check reads the actual bytes of both. The Q grid comes from
+../runs/local_rows.txt and is checked against the six spatial covers.
+
+    sh check_nodes.sh
+    python3 -B enclosed_cells.py
+    python3 -B balance_check.py
+    python3 -B enclosed_check.py restricted checks/restricted.zip
+    python3 -B enclosed_check.py checks/restricted.zip checks/spatial.zip
+    (cd .. && sh strip_direct.sh clang++ far3/checks/strip && python3 -B strip_ratios.py)
+    (cd ../tail && python3 -B tail_exact.py)
+    (cd ../serial && python3 -B verify.py checks/serial.log.gz)
+
+The restricted command covers just the last three tests. The command
+with both archives requires all six. The scripts balance_check.py
+and enclosed_check.py check the retained dyadic outputs, build and
+table identities, row caps and coverage. The full check also reports
+the number of holes if all supplements are dropped, then the relative
+and absolute slack and the maxima for each cover. The slacks are
+rounded down in units of 1e-15 and the maxima up in units of 1e-12.
+Rows 0 to 4 are ordinary, rows 5 to 9 where present are weighted.
+The second and third covers each require at least 1e-6 of absolute
+slack for the parameter continuation.
+
+Full run of the members
+
+The archives hold 203 member logs: spatial 0 to 93 and the members of
+refine1 to refine4. Each member is one process on one core; on a
+current machine half take under three minutes, nine in ten under ten,
+and the longest about forty, about fourteen core-hours in all. For a fresh run make a
+disposable copy of this directory inside the repository, keeping the
+relative path to ../runs. In that copy, the following extracts the
+small auxiliary meshes from the archive and prints the index ranges.
+
+    python3 -B -c "from zipfile import ZipFile as Z; z=Z('checks/spatial.zip'); [z.extract(f) for f in z.namelist() if f.endswith('.zip')]"
+    python3 -B -c "from zipfile import ZipFile as Z; from pathlib import Path; [print(f,'0-'+str(len(Z(f).namelist())-1)) for f in [Path('enclosed_mesh.zip'),*sorted(Path().glob('refine*.zip'))]]"
+
+The environment variable MEMBER selects the member. For spatial member
+55, writing to a fresh file,
+
+    MEMBER=55 python3 -B enclosed_pair.py B enclosed_mesh.zip htab.bin k2tab.bin enclosed.cpp enclosed.h far3.cpp near3.cpp enclosed_pair.inc >members/spatial-55.log
+
+For refineN member K use refineN.zip in place of enclosed_mesh.zip and
+the file name refineN-K.log. Members spatial 17, 22 to 26, 28 to 31,
+34, 36, 37, 39, 42, 44 and 49 to 54 cover only a prefix of their
+targets; the remaining targets of those members are covered by the
+refine members. Set TARGETS=n for these members, with n the number of
+targets in the archived log, so that the run stops at the same place.
+Such a member returns 1 because its last target is missed. A member
+can also return 1 when the subdivision search fails on a target that
+another member covers. Check the entire union, never infer success
+from the return codes of the members.
+
+Then, in the copy, regenerate every check record of this folder from
+the fresh logs with
+
+    (cd .. && bash checks.sh members)
+
+Every auxiliary input mesh is included in the archived proof. The
+heuristic enclosed_refine.py was used for scheduling and is not needed
+to reproduce any of the member inputs. Only its exact gaps function
+enters the final check. For the independent lift replay use the
+instructions in ../serial/replay.txt.
+
+Short route for one member
+
+An optional short route recomputes a retained member and omits
+rejected trial tolerances, abandoned target subdivisions and unvisited
+suffixes. Set MEMBER, the run name (spatial or refineN) and the archive
+to select a member. The first command below repeats all 16 rectangles
+filling the last gap in target 63/71; its retained output is
+checks/direct.log. The second uses the restricted archive.
+
+    MEMBER=0 python3 -B enclosed_replay.py refine4 checks/spatial.zip enclosed_mesh.zip htab.bin k2tab.bin enclosed.cpp enclosed.h far3.cpp near3.cpp enclosed_pair.inc enclosed_pair.py
+    MEMBER=90 python3 -B enclosed_replay.py spatial checks/restricted.zip enclosed_mesh.zip htab.bin k2tab.bin enclosed.cpp enclosed.h far3.cpp near3.cpp enclosed_pair.inc enclosed_pair.py
+
+The executable is the same paired build used in the main proof. Its
+input is a list of successful rectangles with their actual tolerances
+and original caps. Each rejected trial and each subdivision leaves RW
+unchanged. A V record updates RW, a MISS resets it, and so does a tag
+change. The replay therefore splits into fresh processes on MISS and
+follows the same rule at changes of tag. It compares every V rectangle,
+tolerance and row value byte for byte. It deliberately ignores only
+the old target index and the cost including unsuccessful trials. The
+short route has no role in the exact comparison and coverage proof.
+
+To repeat all the retained comparisons in that form, use the ranges
+printed above. Select spatial with checks/spatial.zip for 0-79 and
+with checks/restricted.zip for 80-93. For every refineN select that
+name with checks/spatial.zip. The mesh argument stays enclosed_mesh.zip
+in each command. The script reads the other meshes directly from the
+archive.

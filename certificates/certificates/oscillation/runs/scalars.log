@@ -1,0 +1,10 @@
+baseRows.hex SHA-256 b725d0479ee1cf11035907bfeea6050ca4ffd516c07c277fed6315fcf331f244
+baseKnots.hex SHA-256 39574a78c7e1e69a00393a3485a17eba4ab04b181934e31a5cbde76f83a57d6d
+baseSpline.hex SHA-256 5c4b9bf6c12165453225251e298f7195b2d1603c2356e23fd37db02da39b593f
+baseExterior.hex SHA-256 afc675c8883d680da6dcdaffd8eff408a24bc9213cb8ba4579849dc9fb7d85ae
+jet.hex SHA-256 e5514d00beffb3a2e896cdbaa5390e17647473a946a731cdc0472b045aa97b3b
+hA hB hOther hLow hDegree pass
+hc hf hcDisc hcTotal pass
+hRadius hShift hComp pass
+hKap hShiftMass hWeights hCol hTotal hScalar pass
+hQuad hGram pass for the 18 generated nodes and weights

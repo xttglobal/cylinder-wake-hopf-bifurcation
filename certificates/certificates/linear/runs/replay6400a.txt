@@ -1,0 +1,19 @@
+
+
+rig.py a 6400.0 1000000.0 2 eta=.25 al=.5 tv=.0625 tw=.0625 tube=1 extended=1 stream=1 sym=1 tails=g0,0;v0,0 yt=4 circ=2
+reference 52147b7246940a77dd4c26eb6566efb11202a08056f83eb929c4eef7175fe2c3 derivatives dbd52c0dc255f1484a0569b3f8945ea398e2a1e46c583da4e29fed73edb0b835 shape 101 336 seconds 190.46 peak MiB 116
+cells 261 78 interior columns 241 edges and vertices 488853 dim W 82794 setup 201.4
+tube c3925c3491571b8de107027275a006fa903e2cd6c2b7ba86657ea849b41455bf factor 1.0 energy prices 0.0625 0.0625 sym 1
+CONTROL lambda 80 REJECTED cell 4 31: gamma lo [-0.00801231  0.93000198  0.92969893], trace 0.9359001706468603, sigma 1821.014050379042
+tube c3925c3491571b8de107027275a006fa903e2cd6c2b7ba86657ea849b41455bf factor 1.0 energy prices 0.0625 0.0625 sym 1
+column 32 of 261 elapsed 270 s factor 49 s peak MiB 567
+column 64 of 261 elapsed 515 s factor 73 s peak MiB 594
+column 96 of 261 elapsed 849 s factor 181 s peak MiB 748
+column 128 of 261 elapsed 1127 s factor 229 s peak MiB 748
+column 160 of 261 elapsed 1477 s factor 353 s peak MiB 981
+column 192 of 261 elapsed 1748 s factor 395 s peak MiB 981
+column 224 of 261 elapsed 2092 s factor 524 s peak MiB 981
+column 256 of 261 elapsed 2447 s factor 563 s peak MiB 981
+fronts {'maxfront': 4486, 'storage_MiB': 378.9, 'nnz_M': 288.96, 'Gflop': 366.72, 'elapsed_s': 2601.5, 'neg': 82794, 'maxshift': 3.167428566193691e-11, 'minpivot': 2.5532060261486606e-06, 'factor_s': 608.6} negative W block {'maxfront': 1768, 'storage_MiB': 59.4, 'nnz_M': 31.37, 'Gflop': 19.98, 'elapsed_s': 2601.4, 'neg': 0, 'maxshift': 1.789638435517535e-11, 'minpivot': 4.843343892668703e-09, 'factor_s': 37.9}
+b 2 excess 0 check 2 True gamma min 0.45355, dim W 82794 elapsed 2805.6 peak MiB 981
+PASS a R 6400.0 b 2 on E

@@ -1,0 +1,41 @@
+partition 1480 seconds 1.5860333661548793
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+cells 1 e order 4 rows 1476 gamma 3.8723134306555795e-09 seconds 2.02 peak 0.756 GiB
+nodes 46399 rows 1476 pivots 2505001 max n,k [4348 1200] peak full GiB 0.593
+leaf 23200 G entries 0.6069 G complex MAC 12.99
+small 21495 G entries 1.172 G complex MAC 21.98
+big 1704 G entries 1.786 G complex MAC 267.7
+elapsed 1.087s
+max n*k 5217600 peak estimate GiB 2.370315596461296
+partition 748 seconds 0.6126402809750289
+cells 2 e order 4 rows 873 gamma 1.1163740239776734e-09 seconds 0.75 peak 0.801 GiB
+nodes 9919 rows 873 pivots 371691 max n,k [2222  620] peak full GiB 0.152
+leaf 4960 G entries 0.07202 G complex MAC 1.036
+small 4735 G entries 0.1961 G complex MAC 3.533
+big 224 G entries 0.1732 G complex MAC 17.37
+elapsed 0.212s
+max n*k 1377640 peak estimate GiB 1.3574308007955551
+partition 614 seconds 0.5461360288318247
+cells 3 e order 2 rows 591 gamma 5.037614249555236e-10 seconds 0.67 peak 0.801 GiB
+nodes 9919 rows 591 pivots 237833 max n,k [1759  496] peak full GiB 0.091
+leaf 4960 G entries 0.03631 G complex MAC 0.3079
+small 4828 G entries 0.1432 G complex MAC 2.368
+big 131 G entries 0.08926 G complex MAC 7.944
+elapsed 0.199s
+max n*k 872464 peak estimate GiB 1.2207774221897125
+partition 136 seconds 0.4755682300310582
+cells 11 e order 0 rows 99 gamma 3.7287310640090536e-11 seconds 0.54 peak 0.801 GiB
+nodes 9919 rows 99 pivots 133735 max n,k [1129  372] peak full GiB 0.039
+leaf 4960 G entries 0.01581 G complex MAC 0.06116
+small 4873 G entries 0.08513 G complex MAC 1.17
+big 86 G entries 0.03901 G complex MAC 2.65
+elapsed 0.193s
+max n*k 419988 peak estimate GiB 1.1015309542417526
+partition 158 seconds 0.47963178995996714
+cells 12 e order 1 rows 138 gamma 1.0977341747317383e-11 seconds 0.52 peak 0.801 GiB
+nodes 9919 rows 138 pivots 237833 max n,k [1488  496] peak full GiB 0.068
+leaf 4960 G entries 0.03602 G complex MAC 0.305
+small 4847 G entries 0.1462 G complex MAC 2.506
+big 112 G entries 0.07737 G complex MAC 6.729
+elapsed 0.207s
+max n*k 738048 peak estimate GiB 1.1782880425453186

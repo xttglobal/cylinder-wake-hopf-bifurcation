@@ -1,0 +1,17 @@
+trial runs/sharpZ ca64330eb74fa32d90b5cd975f9cc30c3a4b92852136db63dddadf68123117c7
+source 8f0ee1280f2c550eac1417890697c8e86410b2f526e95dccb1fbd17ec15e8c80 orders 6 mesh 186 end 174
+shared 988432a9b2d23a8209e9886bc8984a57d26dadf65a0c976c75b3a3e7ee820d36 blend 167
+file 262dc8e1493f38cca4c8ffa02f351a08e0d9d06aa3f090b8f89d21190bd894f4
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+strips 0 seconds 4.20 rss 1.273 GiB
+strips 100 seconds 8.81 rss 1.273 GiB
+strips 200 seconds 14.46 rss 1.273 GiB
+strips 300 seconds 19.77 rss 1.273 GiB
+strips 400 seconds 24.59 rss 1.273 GiB
+strips 500 seconds 28.85 rss 1.273 GiB
+strips 600 seconds 33.76 rss 1.273 GiB
+strips 652 seconds 35.84 rss 1.273 GiB
+max fraction of norm allowance 0.37371705691631196
+weights [1.228731933263425, 1.2176442013047993e-05, 1.8281097708620948e-11, 4.831539468943242e-07] max ratio 0.9999999999779338
+strips 652 seconds 36.22 rss 1.273 GiB
+COMPLETE Z 652 55 35860

@@ -1,0 +1,36 @@
+partition 1480 seconds 1.7160126299131662
+rule 18 degrees 0 to 17 univariate Gram error < 1.0970932e-13 tensor relative error < 1e-12
+cells 1 e order 4 rows 1476 gamma 3.8723134306555795e-09 seconds 2.16 peak 0.763 GiB
+mesh 464 50 p 7 eta 0.35 c 0.3 kap 0.034901162609676274 delta 0.010877592239353997 om 8.5561
+elements 1000 max pass/price [0.0e+00 1.5e-14] elapsed 14.76
+elements 2000 max pass/price [0.0e+00 1.5e-14] elapsed 31.28
+elements 3000 max pass/price [0.0e+00 1.5e-14] elapsed 54.70
+elements 4000 max pass/price [0.0e+00 1.5e-14] elapsed 71.95
+elements 5000 max pass/price [0.0e+00 1.5e-14] elapsed 90.89
+elements 6000 max pass/price [0.0e+00 1.5e-14] elapsed 121.15
+elements 7000 max pass/price [0.0e+00 1.5e-14] elapsed 141.17
+elements 8000 max pass/price [0.0e+00 1.5e-14] elapsed 163.05
+elements 9000 max pass/price [0.0e+00 1.5e-14] elapsed 187.60
+elements 10000 max pass/price [0.0e+00 1.5e-14] elapsed 203.80
+elements 11000 max pass/price [0.0e+00 1.5e-14] elapsed 225.22
+elements 12000 max pass/price [1.e+00 6.e-14] elapsed 284.24
+elements 13000 max pass/price [1.e+00 6.e-14] elapsed 300.70
+elements 14000 max pass/price [1.e+00 6.e-14] elapsed 322.28
+elements 15000 max pass/price [1.e+00 6.e-14] elapsed 351.05
+elements 16000 max pass/price [1.e+00 6.e-14] elapsed 373.77
+elements 17000 max pass/price [1.e+00 6.e-14] elapsed 390.93
+elements 18000 max pass/price [1.e+00 6.e-14] elapsed 425.81
+elements 19000 max pass/price [1.e+00 6.e-14] elapsed 445.49
+elements 20000 max pass/price [1.e+00 6.e-14] elapsed 461.34
+elements 21000 max pass/price [1.e+00 6.e-14] elapsed 485.30
+elements 22000 max pass/price [1.e+00 6.e-14] elapsed 504.69
+elements 23000 max pass/price [1.e+00 6.e-14] elapsed 518.64
+nodes 46399 rows 1476 pivots 2505001 max n,k [4348 1200] peak full GiB 0.593
+leaf 23200 G entries 0.6069 G complex MAC 12.99
+small 21495 G entries 1.172 G complex MAC 21.98
+big 1704 G entries 1.786 G complex MAC 267.7
+elapsed 539.751s
+max pass/price [1.e+00 6.e-14]
+numerical eigenvalues [1.16710876 0.16049225 0.13520351 0.13475858 0.12258851] verified 0.1604922479400779
+COMPLETE 1 e 7 q 1 upper 0.1605245068819139 gamma 3.8723134306555795e-09
+seconds 548.766 peak 1.841 GiB

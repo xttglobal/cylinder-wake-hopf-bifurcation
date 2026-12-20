@@ -1,0 +1,29 @@
+# Computation 4.4, I=[23.44,23.49], L=1800. Sources are paths under certificates/.
+# CERT is a numerical bound with the stated written premises.
+X           1.33e-8     CHOSEN
+M           8.7e-7      CHOSEN
+b_obs       2           CERT    4.1 linear/runs/verified/even.txt, odd.txt (energy)
+b_s         2.06        CHOSEN  relaxation for first output and symmetric differences
+b           2.4         CHOSEN  relaxation for first output of full J
+m           1e-8        CERT    3.1 verified/base/repaired/inner.log, outer.log, sharp.log, blend.log
+m_a         2.35e-9     CERT    3.1 verified/base/repaired/inner.log, outer.log, sharp.log, blend.log
+rho         6.16e-10    CERT    3.1 verified/base/repaired/inner.log, outer.log, sharp.log, blend.log
+rho_w       4.26e-9     CERT    3.1 verified/base/repaired/inner.log, outer.log, sharp.log, blend.log
+q_f         .77         CERT    3.2 exterior/far3/checks/spatial-check.log with exterior/runs/local_rows.txt
+q_a         .92         CERT    3.2 exterior/far3/checks/spatial-check.log with exterior/runs/local_rows.txt
+kappa_a     .0044       CERT    3.2 written comparison on A_12 (Section 3.2 of the paper)
+D_star      24.25       CERT    4.3 exterior/flux/proof/finish.txt, finish-circles.txt (observation)
+T_s         .00571      CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+T           .00794      CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+D1          .03         CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+T0          .06252      CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+D0          .9          CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+D4          805.6       CERT    4.3 exterior/serial/checks/serial-check.log (lift)
+DR          .18         CERT    4.3 exterior/serial/checks/serial-check.log (lift)
+t_P         .00085      CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+t_0         .02842      CERT    4.3 linear/runs/verified/source10.txt, source1800.txt, grad1600.txt; exterior/flux/proof/incident-18.txt
+lam         23.49       CERT    Sections 3 and 4, interval endpoint, embedding or weight definition
+C4          1.631       CERT    Sections 3 and 4, interval endpoint, embedding or weight definition
+R1          1600        CERT    Sections 3 and 4, interval endpoint, embedding or weight definition
+sigma       .02         CERT    Sections 3 and 4, interval endpoint, embedding or weight definition
+GRe         937.5       CERT    Sections 3 and 4, interval endpoint, embedding or weight definition

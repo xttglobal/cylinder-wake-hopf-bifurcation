@@ -1,0 +1,9 @@
+Rejected enable assertions
+Rejected proof manifest does not match verifier
+Rejected certificates/linear/runs/verified/even.txt
+Rejected rows[-1]
+Rejected int(q)==
+Rejected capture('leaf')
+Rejected Fraction(float(fem.Cells.MUP[m]))
+Rejected prior derivative charge at strip 72 span 9 by rational comparison
+PASS assertion, manifest, count, chart, codimension, leaf, Poincare constant and derivative controls

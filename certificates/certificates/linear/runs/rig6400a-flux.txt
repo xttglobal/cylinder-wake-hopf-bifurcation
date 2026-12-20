@@ -1,0 +1,14 @@
+
+
+a R 6400 Ro 1e+06 cells 261 (241 inside) x 78, edge unknowns 488853, dim W 82792, flow 52147b7246940a77, setup 12 s {'p': 5, 'k': 5, 'mu': 2, 'nq': 14, 'h0': 0.35, 'gx': 1.5, 'y0': 0.06, 'ypi': 0.06, 'ymax': 0.3, 'gy': 1.5, 'eta': 0.25, 'K2': 1000.0, 'lam': 23.465, 'zf': 0.8, 'kap': 0.2, 'sg': 0.6, 'fl': 0.0003, 'oe': 1.0, 'tp': 1.0, 'tails': 'g0,0;v0,0', 'ring': 1.5, 'yt': 4.0, 'sh': 0.0, 'kt': 0.005, 'gpen': 0.0, 'th1': 0.001, 'gof': 0.0, 'stream': 1, 'sym': 1, 'extended': 1, 'anchor': 0, 'circ': 2, 'meshorder': 1, 'al': 0.5, 'tube': 1.0, 'tv': 0.0625, 'tw': 0.0625, 'et': 0.01, 'flip': 0.0, 'lamx': 0.0, 'chunk': 16.0, 'thw': 1e-10, 'thg': 1e-12}
+tube c3925c3491571b8de107027275a006fa903e2cd6c2b7ba86657ea849b41455bf factor 1.0 energy prices 0.0625 0.0625 sym 1
+column 32 of 261 elapsed 275 s factor 34 s peak MiB 613
+column 64 of 261 elapsed 531 s factor 49 s peak MiB 613
+column 96 of 261 elapsed 854 s factor 123 s peak MiB 763
+column 128 of 261 elapsed 1147 s factor 170 s peak MiB 779
+column 160 of 261 elapsed 1504 s factor 296 s peak MiB 952
+column 192 of 261 elapsed 1780 s factor 344 s peak MiB 952
+column 224 of 261 elapsed 2090 s factor 435 s peak MiB 979
+column 256 of 261 elapsed 2439 s factor 479 s peak MiB 979
+fronts {'maxfront': 4486, 'storage_MiB': 378.9, 'nnz_M': 288.96, 'Gflop': 366.72, 'elapsed_s': 2549.5, 'neg': 82794, 'maxshift': 3.167428566193691e-11, 'minpivot': 2.5532060261486606e-06, 'factor_s': 497.8} negative W block {'maxfront': 1768, 'storage_MiB': 59.4, 'nnz_M': 31.37, 'Gflop': 19.98, 'elapsed_s': 2549.5, 'neg': 0, 'maxshift': 1.789638435517535e-11, 'minpivot': 4.843343892668703e-09, 'factor_s': 30.3}
+  b 2.000: excess 0, check 2 True   gamma min 0.45355, dim W 82794, lambda 23.465, peak 1.0 GB

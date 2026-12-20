@@ -1,0 +1,19 @@
+serial prefix identical, Q rows 180 row 4 <= row 2
+REJECT swapped cut
+candidate, flow, jet 262dc8e1493f38cca4c8ffa02f351a08e0d9d06aa3f090b8f89d21190bd894f4 52147b7246940a77dd4c26eb6566efb11202a08056f83eb929c4eef7175fe2c3 0b33e16fe6e46a65aeb591b29f3431a89eb477fb89eeac8e11145c1cd8d20e18
+sources checked mesh and positive ranges 209 396 6
+density checked mesh and positive ranges 215 679 4
+incident-18.txt verified hashes 19
+END OK shells 0 to 18 tests 4253 leaves 2304 bad 0 max 0.998600098 cpu 126.19
+off-27.txt verified hashes 22
+END OK shells 0 to 27 tests 3754 leaves 2093 bad 0 max 19.9906339 cpu 15.59 peak KiB 18552
+side_direct_a.log verified hashes 13
+side_direct_a.log rectangles 5 peak 24.2354149
+collar_a.log rectangles 17 peak 19.9581474
+harmonic.txt verified hashes 26
+powers 120 max ratio 499/581
+endpoint 24.25 increase 4.970151278624058e-10
+endpoint .03 increase 7.105134606891764e-13
+endpoint .9 increase 1.8538135860750837e-11
+endpoint .00216 increase 1.4002954388720323e-13
+LINKS OK

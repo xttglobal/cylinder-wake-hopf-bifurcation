@@ -1,0 +1,3620 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\newcommand{\certrepo}{\url{https://github.com/xttglobal/cylinder-wake-hopf-bifurcation}}
+\hypersetup{pdftitle={A Hopf bifurcation in the wake of a circular cylinder},pdfauthor={Julius Chandler}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem*{theoremAx}{Theorem A}
+\makeatletter
+\newenvironment{theoremA}{\begin{theoremAx}\phantomsection\def\@currentlabel{A}}{\end{theoremAx}}
+\makeatother
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\upshape\ttfamily}\Urlmuskip=0mu\relax}
+\newcommand{\verif}{\par\smallskip\noindent\emph{Verification.}\ }
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rd}{\mathrm{Re}_D}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\la}{\lambda}
+\newcommand{\om}{\omega}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\smallnorm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dx}{\dd x}
+\newcommand{\dual}[2]{\langle #1,#2\rangle}
+\newcommand{\grad}{\nabla}
+\newcommand{\Om}{\Omega}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathcal T}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ten}[1]{\,10^{#1}}
+\begin{document}
+\title[A Hopf bifurcation in the wake of a circular cylinder]{A Hopf bifurcation in the wake of a circular cylinder}
+\author{Julius Chandler}
+\address{XTT, Dubai, United Arab Emirates}
+\email{contact@xtt.com}
+\urladdr{https://orcid.org/0009-0002-4023-0380}
+\renewcommand{\urladdrname}{{\itshape ORCID}}
+\thanks{The results, proofs and Lean formalisation in this paper were produced by AI systems in research directed by the author at XTT}
+\date{19 December 2026}
+\subjclass[2020]{35Q30, 76D05, 76D25, 35B32, 65G30, 68V20}
+\keywords{cylinder wake, Navier--Stokes equations, Hopf bifurcation, exterior domain, Strouhal number, computer-assisted proof}
+\begin{abstract}
+We prove that the steady flow past a circular cylinder undergoes a Hopf bifurcation. For the two-dimensional Navier--Stokes equations outside a disc, with a uniform stream at infinity, we construct a reflection-symmetric steady solution for diameter Reynolds numbers from 46.88 to 46.98. A simple pair of eigenvalues of its linearisation crosses the imaginary axis at a Reynolds number between 46.9279214 and 46.9279524, with Strouhal number between 0.11607050 and 0.11607069. Near the crossing, time-periodic solutions exist exactly on the side of higher Reynolds number. They are unique up to time translation, and their frequency increases with the Reynolds number. The proof verifies Galdi's conditions, in a form stated here, and carries out the bifurcation reduction. It combines an explicit approximate wake, an energy estimate near the cylinder coupled to the far Oseen integral equation, a scalar reduction for the crossing eigenvalue and adjoint estimates for the second-order responses. The proof is computer-assisted. Lean checks that the theorem follows from two published theorems, certified computations, data checks and analytic steps proved here.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The oscillating wake behind a circular cylinder, the K\'arm\'an vortex
+street, is the standard example of a Hopf bifurcation in fluid
+mechanics. Experiments and computations have located the onset of
+periodic shedding near diameter Reynolds number 47 since the
+1980s~\cite{PMB,Jackson}. Galdi~\cite{Galdi} reduced the existence of
+the bifurcation to conditions on a steady solution: its linearisation
+must be invertible, must have a simple pair of imaginary eigenvalues
+with no resonance at their multiples, and this pair must cross the
+imaginary axis with nonzero speed. We are not aware of a verification
+of these conditions at any Reynolds number. Even a steady solution of the no-slip problem that
+attains the prescribed stream at infinity was known only at small
+Reynolds number~\cite{FS,KR}; for other boundary data with nonzero
+velocity at infinity see~\cite{HW}. We prove that the conditions hold near
+diameter Reynolds number $46.928$, and we determine the side and the
+frequency of the bifurcating periodic flows. Section~\ref{formal} describes a Lean
+formalisation, which checks that Theorem~A follows from two published
+theorems, the certified computations, checks of stored data and the
+analytic steps proved in the paper, taken as hypotheses.
+
+Three features make this hard. The domain is unbounded, and in the
+plane a finite Dirichlet integral does not control the velocity at
+infinity. The wake decays slowly and anisotropically, so that the
+steady solution must be estimated in weighted norms all the way to
+infinity. The crossing must be located exactly, as the zero of an
+analytic function, and the frequency of the periodic flow differs from
+that of the linear mode already at first order.
+
+\subsection{Setting and result}
+The fluid occupies the plane outside a disc of radius $R$, with
+kinematic viscosity $\nu_{\rm kin}$ and stream speed $U_\infty$ at
+infinity. Our length, speed and time units are $R$, $U_\infty$ and
+$R^2/\nu_{\rm kin}$, as in~\cite{Galdi}. With $f_{\rm Hz}$ the
+frequency in cycles per second, $\la$ Galdi's Reynolds number and $\om$
+the dimensionless angular frequency,
+\[
+ \Rd=2RU_\infty/\nu_{\rm kin}=2\la,\qquad
+ \St=2Rf_{\rm Hz}/U_\infty=\om/(\pi\la),\qquad
+ \om=2\pi f_{\rm Hz}R^2/\nu_{\rm kin}.
+\]
+Write $K_{\rm osc}$ for half the time average of the squared spatial
+$L^2$ norm of the velocity minus its time mean.
+
+Galdi's three conditions at a steady solution, stated precisely in
+Section~\ref{criterion}, are: (H1) the linearisation about the steady
+flow has trivial kernel on the steady space; (H2) the linearisation in
+$L^2$ has an algebraically simple eigenvalue $\ii\om_0$, $\om_0>0$, and
+$\ii k\om_0$ is not in its spectrum for any integer $k\ge2$; (H3) the
+real part of this eigenvalue has nonzero derivative along the steady
+branch. Section~\ref{criterion} gives the version of these conditions
+used here, (H1$'$)--(H3$'$), with the sign conventions of the
+derivative of Galdi's equation. The steady flow below is written as an
+explicit field $C$ plus a correction $g$; the field $C$ is a spline on
+$1<r<5\times10^5$ joined to an asymptotic wake expansion beyond, and is
+specified completely in Section~\ref{base}.
+
+\begin{theoremA}\label{main}
+For the no-slip problem in the exterior of the unit disc the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For $46.88\le\Rd\le46.98$, that is, $\la\in I=[23.44,23.49]$,
+there is a real analytic branch of reflection-symmetric steady
+solutions, extending locally beyond both ends, at which \textup{(H1$'$)}
+holds. For each $1<q<6/5$ the disturbance $w=C+g$ and the pressure
+gradient are analytic in $X^{2,q}\times L^q$ (Section~\ref{criterion}),
+and $\sup_{|x|>a}|w(x)|\to0$ uniformly on $I$ as $a\to\infty$. The
+total velocity is $e_1+w$ and, with $r=|x|$,
+\[
+ \norm{\grad g}_{L^2(1<r<1600)}<1.437\ten{-8},\qquad
+ \norm{g}_{L^\infty(r>1600)}\le3.045\ten{-7}.
+\]
+\item On $46.9216\le\Rd\le46.9342$, that is, $\la\in J=[23.4608,23.4671]$,
+the $L^2$ linearisation has an algebraically simple conjugate pair of
+eigenvalues $\mu,\bar\mu$, with $\Im\mu>0$ and $\Re(\dd\mu/\dd\la)>.007$.
+This pair crosses the imaginary axis exactly once on $J$. At the
+crossing $\mu(\la_0)=\ii\om_0$ and
+\begin{align*}
+ 46.9279214&<\Rd<46.9279524,& .11607050&<\St<.11607069,\\
+ 23.4639607&<\la_0<23.4639762,&8.5560509&<\om_0<8.5560587 .
+\end{align*}
+Conditions \textup{(H1$'$)--(H3$'$)} hold at $\la_0$, and nonconstant
+time-periodic solutions bifurcate from this branch there.
+\item Locally in flow, parameter and frequency, such solutions exist
+precisely for $\la>\la_0$. For each such $\la$ they are unique up to
+time translation. Both $\om$ and $\St$ increase with $\Rd$.
+The right derivatives along the periodic family at the crossing satisfy
+\[
+ .001342<\frac{\dd\St}{\dd\Rd}<.006739,\quad
+ .5625<\frac{\dd\om}{\dd\la}<1.3581,\quad
+ 17.87<\frac{\dd K_{\rm osc}}{\dd\la}<51.40 .
+\]
+\end{enumerate}
+\end{theoremA}
+
+\emph{What is not proved.} We prove nothing about the stability of the
+steady flow or of the periodic flows. We do not show that this crossing
+is the first or the only instability along the steady branch. Its
+location is consistent with the observed onset of shedding near
+$\Rd=47$, and no more is claimed. Here and below \emph{supercritical}
+means only that the periodic family lies on the side $\la>\la_0$. The
+flow is two-dimensional, in the unbounded plane. We do not prove that
+the steady solution is unique outside the box~\eqref{box},
+nor that it coincides with the solutions of~\cite{FS} or with Leray's
+construction. The proof is
+computer-assisted; Section~\ref{arithmetic} and Appendix~\ref{rounding}
+state the arithmetic used.
+
+\subsection{What was known}
+Finn and Smith~\cite{FS} solved the planar exterior problem with a
+prescribed nonzero stream for small Reynolds number. Another approach,
+due to Leray, prescribes zero wall velocity and the outer velocity on
+expanding circles. Amick~\cite[Theorem~29(c)]{Amick} proved
+nontriviality of the limit for the symmetric construction. Korobkov,
+Pileckas and Russo proved uniform convergence at infinity of planar
+exterior solutions of finite Dirichlet integral~\cite[Theorem~1.2]{KPR1}
+and nontriviality of the expanding-domain limit without
+symmetry~\cite[Theorem~1.1]{KPR2}. Identifying the limit with the
+prescribed stream is a separate step; Korobkov and Ren~\cite[Theorem~1]{KR}
+did so for small Reynolds number depending on the geometry. Van Baalen's
+downstream analysis~\cite{VB} and Guillod and Wittwer's vorticity
+asymptotics~\cite{GW} describe the far field of a given flow. We need
+instead a bound on the defect of an explicit field throughout the
+exterior.
+
+Galdi~\cite{Galdi} gave sufficient conditions for a time-periodic
+bifurcation past a cylinder. The mean flow may have a wake too large
+for $L^2$, whereas the oscillation can be sought in $L^2$; treating the
+two separately avoids asking for a spectral gap at zero. Computer-assisted
+proofs for the Navier--Stokes equations include a Hopf bifurcation for
+a forced flow on a square with Navier boundary conditions~\cite{AK},
+periodic orbits of the forced equations on the three-torus~\cite{BBLV}
+and steady flows on bounded three-dimensional domains~\cite{LNO}.
+Spectral methods also give such proofs for semilinear equations on
+unbounded domains~\cite{CLN}. We are not aware of one for an obstacle
+in an unbounded domain with a nonzero stream at infinity.
+
+Experiments and computations put the onset near $\Rd=47$~\cite{PMB,Jackson,Williamson,KM},
+and identify the sensitive region of the wake~\cite{GL}.
+Barkley~\cite{Barkley} distinguished the frequency of the linearisation
+about the steady flow from that obtained from the time-mean flow.
+Sipp and Lebedev~\cite[eqs.~(2.29), (2.35)]{SL} give, in units
+$U_\infty/(2R)$, the angular frequency $.74+(3.3+31)\eps$ of the
+periodic flow, where $\eps=1/46.6-1/\Rd$. This gives $\St_c\simeq.1178$, about $1.5\%$ above our value, and
+$\St'_c\simeq.00251$, inside our interval.
+
+\subsection{Idea of the proof}
+We write down an explicit approximate steady flow: a spline near the
+cylinder, joined far downstream to a potential flow plus a Gaussian wake
+and its corrections. Its residual is small in norms adapted to the
+wake. The exact steady flow is found by a contraction near it. Close to
+the cylinder an energy estimate controls the correction; it is proved by
+showing that a finite quadratic form has the right number of negative
+squares, so that no small singular value can be missed. Far from the
+cylinder the correction solves the Oseen integral equation, with
+explicit bounds on the convolution against the wake. The two regions
+communicate only through finitely many observations of the inner
+solution at the outer points. Differentiating the construction in the
+Reynolds number gives the speed of the branch.
+
+For the crossing, a rotated and shifted quadratic form is coercive up
+to a finite-rank correction. Counting the eigenvalues of the correction
+shows that the linearisation has at most one small singular value near
+the expected frequency, and none near its multiples. A scalar Schur
+complement then reduces the eigenvalue problem to the zero of one
+analytic function, located by Rouch\'e's theorem. The side and the
+frequency of the periodic flows follow from the third-order coefficient
+of the bifurcation equation. It depends on the forced mean flow and the
+forced second harmonic, which we estimate through adjoint equations
+rather than by solving them accurately.
+
+We use Galdi's Proposition~3.1~\cite{Galdi} only at zero background, and
+give the argument corresponding to his Theorem~4.1 for the derivative
+of his equation~(1.1). The other imported results are the Helmholtz
+decomposition, Stokes regularity, the de Rham pressure theorem, the
+Calder\'on--Zygmund inequality and the analytic implicit function
+theorem. For~\cite{Galdi} we use the numbering and text of
+arXiv:1506.02945v1, its only arXiv version; we have not compared the
+numbering with the journal version.
+
+\emph{Computations.} Each numerical step is stated as a numbered
+Computation: the exact inequality, for which parameters and on which
+set. Each is followed by how it was verified: the arithmetic,
+what the program tests and the size of the cover. All roundings are
+enclosed, by exact integer or rational arithmetic, interval and ball
+arithmetic, directed rounding, or an a-posteriori check of a
+floating-point proposal whose stored values then enter the test.
+Section~\ref{arithmetic} lists the computations and
+Appendix~\ref{rounding} gives the rounding model once. The programs
+and records are at
+\begin{center}\certrepo.\end{center}
+The 46 input arrays of the programs (1.44~GB) are in a separate data
+deposit (\href{https://doi.org/10.5281/zenodo.25445345}{doi:10.5281/zenodo.25445345}); their SHA-256 digests are listed in the
+repository.
+
+
+\section{Equations and bifurcation criterion}\label{criterion}
+Let $\Om=\{x\in\R^2:r>1\}$. In wake coordinates the total velocity
+$U_b=e_1+w$ satisfies
+\begin{equation}\label{NS}
+ \partial_t w-\Delta w+\la(e_1+w)\cdot\grad w+\grad P=0,\qquad
+ \diver w=0,\quad w|_{r=1}=-e_1,\quad w(\infty)=0.
+\end{equation}
+Symmetry means that reflection in the first coordinate axis acts on
+the value as on the argument. Galdi's disturbance is $u(x)=-w(-x)$.
+It has wall value $e_1$, and its drift velocity in the equation is
+$u-e_1$. Pressure is taken modulo spatial constants, which may depend on time.
+
+For $1<q<\infty$ write $H_q$ for the $L^q$ closure of solenoidal test
+fields, $\mathbb P_q$ for the Helmholtz projection and $D^{1,q}$
+for distributions with gradient in $L^q$. For $1<q<6/5$ in $X^{2,q}$ require
+\[
+ v\in L^{3q/(3-2q)},\quad v_2\in L^{2q/(2-q)},\quad
+ \grad v\in L^{3q/(3-q)},\quad
+ \partial_1v,\ \grad v_2,\ \grad^2v\in L^q .
+\]
+Use the sum norm and impose divergence zero and zero trace for
+$X^{2,q}_0$. The steady assertion is in $X^{2,q}\times D^{1,q}$ for
+every such $q$. The sum norm on $X^{2,q}$ is equivalent to the one on pp.~7--8 of~\cite{Galdi},
+which uses only $v_1$ in the first term. On unit patches the local
+$W^{2,q}$ estimate and embedding bound $v_2$ uniformly by its
+$L^{2q/(2-q)}$ norm, its gradient in $L^{3q/(3-q)}$ and its second
+derivatives in $L^q$. Interpolation supplies the first exponent.
+The same patch argument gives decay at infinity from the tails.
+Let $\mathcal Z=H^2(\Om)^2\cap H^1_0(\Om)^2\cap H_2$ be the space of solenoidal
+$H^2$ fields with zero trace on the wall $r=1$.
+Equivalently $\mathcal Z=W^{2,2}\cap\mathcal D^{1,2}_0$, where the second factor
+is the Dirichlet completion of solenoidal tests. Its elements are
+functions, not classes modulo constants, since the tests vanish at the wall.
+Indeed the completion gives local $H^1$ convergence up to the wall by
+radial Poincar\'e. Conversely cut off a zero-trace field at radius $a$,
+correcting the divergence on $a<r<2a$ by the scaled Bogovski\u{\i}
+operator. The divergence has integral zero by the wall flux and the
+gradient cost is $O(a^{-1}\norm v_{2,r>a})$. On the bounded annulus
+use solenoidal $H^1_0$ density, then let $a$ tend to infinity.
+We complexify the spaces when taking Fourier coefficients. Pairings
+are linear in their first slot. With $U_b$ now steady, set
+\begin{align}
+ A v&=\mathbb P_2[\Delta v-\la(U_b\cdot\grad v+v\cdot\grad U_b)],
+ &D(A)&=\mathcal Z,\label{lin}\\
+ N(v,h)&=\mathbb P((v\cdot\grad)h).
+\end{align}
+Use $A_s:X^{2,q}_0\to H_q$ for the corresponding steady operator.
+The projection in $N$ is taken in the target space. In Galdi's frame
+the convection in the generator is
+$\la(\partial_1v-u\cdot\grad v-v\cdot\grad u)$. Both minus signs follow
+by differentiating (1.1), as in (3.18) of~\cite{Galdi}, which reads
+$L(\la)v=\mathbb P[\Delta v+\la(\partial_1v-u(\la)\cdot\grad v-v\cdot\grad u(\la))]$.
+Equation (3.1) there prints
+$v\mapsto\mathbb P[\Delta v+\la_0(\partial_1v-u_0\cdot\grad v+v\cdot\grad u_0)]$,
+with a plus on $v\cdot\grad u_0$; so does (3.2), and (3.5) refers
+back to (3.1). Reflection sends $w$ to $u$ and $e_1+w$ to $u-e_1$,
+preserving the bilinear sign. We use (3.18) for the continuation
+also where p.~21 refers to (3.21), the periodic operator.
+
+\subsection{The three conditions}
+At a steady solution the conditions used here are
+\begin{description}[leftmargin=14mm,style=multiline]
+\item[(H1$'$)] $\ker A_s=0$ on the full zero-wall space.
+\item[(H2$'$)] $\ii\om_0$, $\om_0>0$, is an algebraically simple eigenvalue
+of $A$ and $\ii k\om_0$ is in its resolvent for every integer $k\ge2$.
+\item[(H3$'$)] $\Re\mu'(\la_0)\ne0$ for the continuation of that eigenvalue
+along the steady branch.
+\end{description}
+Here $A'$ differentiates the steady solution too. For $\tau=\om t$
+write the perturbation as $m+W(\tau)$, with $m\in X_0^{2,q}$ and
+\[
+ W\in\mathcal W=
+ H^1_{\per}(0,2\pi;H_2)\cap L^2_{\per}(0,2\pi;\mathcal Z),\qquad
+ \overline W^{\,t}:=(2\pi)^{-1}\int_0^{2\pi}W\dd\tau=0 .
+\]
+The neighbourhood in Theorem~A uses these norms and $|\om-\om_0|$,
+$|\la-\la_0|$. We prove the local assertion in these four variables
+for the derivative just specified. Index zero upgrades exclusion
+of eigenvalues at the higher multiples to a resolvent assertion.
+
+\subsection{The oscillatory inverse}
+Let $\V_\kappa$ be the solenoidal subspace of $H^1_0(\Om)^2$ with
+$\norm v_{\V_\kappa}^2=\norm{\grad v}_2^2+\kappa\norm v_2^2$,
+$\kappa>0$. Write $\mathcal M:\V_\kappa\to\V_\kappa^*$ for the
+velocity mass pairing and $L(\mu)$
+for the weak form of $\mu-A$. For $\mu=\ii b$, $b\ne0$, the uniform
+stream form multiplied by $1-\ii\eta\operatorname{sgn} b$ has real
+part at least
+\[
+ d^2+\eta |b|n^2-\eta\la dn\ge (d^2+\eta |b|n^2)/2,\qquad
+ d=\norm{\grad v}_2,\quad n=\norm v_2,\quad 0<\eta\le |b|/\la^2 .
+\]
+The unrotated drift has purely imaginary diagonal. Lax--Milgram
+therefore gives an isomorphism. The perturbation is the divergence
+of $\la(v\otimes w+w\otimes v)$. Multiplication by $w$ into $L^2$ is
+compact by local Rellich compactness and uniform decay. This proves
+index zero. For data $j\in H_2$ the Stokes right hand side is
+$F=j-\ii b v-\la(U_b\cdot\grad v+v\cdot\grad U_b)$.
+Here $U_b$ is bounded and
+$\norm{v\cdot\grad U_b}_2\le\norm v_{q/(q-1)}
+\norm{\grad U_b}_{2q/(2-q)}$. The first factor is bounded by the
+planar $H^1$ norm. Uniformly in $b$,
+\[
+ \norm{\grad^2v}_2+\norm{\grad p}_2
+ \le C_\Om(\norm F_2+\norm v_{H^1}).
+\]
+Indeed normalise the pressure to mean zero on $2<r<4$.
+Testing with a bounded divergence right inverse controls its $L^2$
+norm there by the right hand side. The same argument on $1<r<5$
+with this normalisation and local Dirichlet Stokes regularity
+up to the smooth wall~\cite[Ch.~IV]{Book} give the estimate inside $r=4$.
+For a cutoff $\chi$ rising from zero to one on $2<r<4$ the plane
+equations for $\chi v,\chi p$ have data
+$\chi F-2\grad\chi\cdot\grad v-v\Delta\chi+p\grad\chi$
+and divergence $d_\chi=\grad\chi\cdot v\in H^1$. Take curl first
+as in Section~\ref{regsteady}. Away from frequency zero the second
+derivatives of $\chi v$ are order-zero multipliers of the data
+and of $\grad d_\chi$, hence bounded in $L^2$. Any polynomial
+difference vanishes by dilation since $\chi v\in L^2$. Recover
+the pressure gradient from the equation.
+This proves the estimate and gives $\mathcal Z$ successively along a chain.
+
+For large $|b|$ take $\eta=1$. The perturbation costs at most
+$2\sqrt2\la\norm w_\infty nd$, which can be absorbed. Testing against
+$v$ now gives $|b|n+|b|^{1/2}d\le C\norm{L(\ii b)v}_2$ on operator
+data. Stokes regularity gives the same bound for $\norm{\grad^2v}_2$
+on the left, with a changed constant. Thus Fourier inversion is bounded
+into $\mathcal W$ after removing the two simple resonant directions.
+For the first harmonic let $p,z$ be right and left null vectors at
+$\ii\om_0$ and $d_p=(p,z)_2$. Simplicity gives $d_p\ne0$, since otherwise
+$\mathcal M p$ would be in the range and there would be a chain of length two.
+Project onto $p$ by $(\,\cdot\,,z)_2/d_p$. Use the conjugate projection
+at $-1$.
+Thus $A^*z=-\ii\om_0 z$. Write $\Pi$ for the sum of the two
+Fourier projections. By Parseval and the preceding uniform estimate,
+$\om_0\partial_\tau-A$ maps $(1-\Pi)\mathcal W$ isomorphically onto
+$(1-\Pi)L^2_{\mathrm{per},0}(0,2\pi;H_2)$, where the last zero denotes
+zero time mean.
+
+\subsection{What has to be computed at third order}\label{reduction}
+The equation for $v=m+W$ is
+$\om\partial_\tau v-Av+\la N(v,v)=0$, interpreted on the mean with
+$A_s$. The products are analytic between the indicated spaces.
+Use the consistent Helmholtz projections on intersections and project
+the difference from the time mean into the zero-mean target.
+The trace theorem for $H^1_\tau L^2_x\cap L^2_\tau H^2_x$
+gives time continuity into $(L^2,H^2)_{1/2,2}=H^1$ by extension.
+The mean space embeds
+in $L^\infty$ with gradient in $L^{2q/(2-q)}$, and
+$W\cdot\grad W$ belongs to $L^2_\tau L^2_x$ by the $L^4$ product
+estimate and to $L^1_\tau L^q_x$ by pairing $L^{2q/(2-q)}$ with
+$L^2$. For the mixed products use boundedness of $m$ and pair
+$W\in L^\infty_\tau L^{q/(q-1)}_x$ with $\grad m$.
+For steady products use the two component exponents defining
+$X^{2,q}$ and boundedness. These are the estimates behind the split
+in~\cite{Galdi}.
+
+Once $A_s$ is invertible, the analytic implicit function theorem
+solves the complementary equation with prescribed leading term
+$\Re(a p\e^{\ii\tau})$, $a\in\C$. The projection of the first Fourier
+equation, $(\,\cdot\,,z)_2/d_p$, is then real analytic in
+$(a,\bar a,\la,\om)$. Translation in $\tau$ multiplies $a$ and this
+projection by the same unit complex number. Hence only monomials
+$a^{j+1}\bar a^j$ occur, and the projection equals
+$\tfrac a2F(\sigma,\la,\om)$, $\sigma=|a|^2$, with $F$ real analytic
+(\cite[Ch.~VIII]{GS}). At the crossing
+\[
+ F_\la=-\mu',\qquad F_\om=\ii .
+\]
+Indeed the terms with differentiated complementary vector pair to
+zero and differentiation of the eigenvalue equation gives
+$\mu'=(A'p,z)_2/d_p$. Thus the real Jacobian of
+$(\la,\om)\mapsto(\Re F,\Im F)$ at $\sigma=0$ is
+$\left(\begin{smallmatrix}-\Re\mu'&0\\-\Im\mu'&1\end{smallmatrix}\right)$,
+with determinant $-\Re\mu'\ne0$ by (H3$'$).
+The zero-amplitude complementary solution is zero. This proves the
+assertion about the local family, including the exhaustion of nearby
+nonconstant solutions, directly with the signs of~\eqref{NS}.
+The translated family depends analytically on phase in $\mathcal W$
+by the action on $a$. Its phase derivative is therefore in
+$L^2_\tau\mathcal Z$. Hence $W\in C_\tau\mathcal Z$ and compactness of its time
+image in $C_0(\overline\Om)$ gives uniform spatial decay.
+
+At $(\la_0,\om_0)$ expand the solution as
+\[
+ v=\Re(ap\,\e^{\ii\tau})+\sigma M+(a^2h\,\e^{2\ii\tau}+\bar a^2\bar h\,\e^{-2\ii\tau})+O(|a|^3),
+\]
+so that $a^2h$ is the coefficient of $\e^{2\ii\tau}$. The first
+Fourier coefficients are $v_{1}=ap/2$ and $v_{-1}=\bar a\bar p/2$.
+In $\la_0N(v,v)$ the coefficients of $\e^{0}$ and $\e^{2\ii\tau}$ at
+order $|a|^2$ are $\tfrac{\la_0\sigma}2\Re N(p,\bar p)$ and
+$\tfrac{\la_0a^2}4N(p,p)$. Hence
+\begin{equation}\label{responses}
+ -A_s M=-\tfrac{\la_0}2\Re N(p,\bar p),\qquad
+ (2\ii\om_0-A)h=-\tfrac{\la_0}4 N(p,p).
+\end{equation}
+The coefficient of $\e^{\ii\tau}$ in $\la_0N(v,v)$ at order $a|a|^2$ is
+$\tfrac{\la_0a\sigma}2\{N(M,p)+N(p,M)+N(h,\bar p)+N(\bar p,h)\}$.
+The complementary part of the first coefficient pairs to zero with $z$,
+because $(\ii\om_0-A)^*z=0$. Set $\B(f,g;z)=(N(f,g)+N(g,f),z)_2$.
+Projecting by $(\,\cdot\,,z)_2/d_p$ and dividing by $a/2$ gives
+$F_\sigma$ below. Differentiating $F(\sigma,\la(\sigma),\om(\sigma))=0$
+at $\sigma=0$ gives the second identity:
+\begin{equation}\label{F}
+ F_\sigma=\frac{\la_0}{d_p}\{\B(M,p;z)+\B(h,\bar p;z)\},\qquad
+ \mu'\la_\sigma=\ii\om_\sigma+F_\sigma .
+\end{equation}
+Also $K_{\rm osc}=\sigma\norm p_2^2/4+O(\sigma^2)$, since the time
+average of $\norm{\Re(ap\,\e^{\ii\tau})}_2^2$ is $\sigma\norm p_2^2/2$.
+This explains why an approximation to the eigenvalue alone is
+insufficient. In particular a small pairing $d_p$ amplifies errors in
+both forced solves. We shall estimate the outputs of these solves
+directly by using adjoint equations.
+
+\subsection{Notation}
+Some letters carry more than one meaning. The table lists them with
+the section where each meaning is introduced. Other subscripted
+constants are defined where they first occur.
+\[
+\begin{array}{lll}
+ \text{symbol}&\text{meaning}&\text{section}\\\hline
+ \kappa&\text{mass weight of }\V_\kappa&\ref{criterion},\ \ref{spectest}\\
+ \kappa_w&\text{lower wake weight }.0044&\ref{base}\\
+ \mathcal Z,\ Z&\text{domain of the Stokes operator; adjoint trial field}&\ref{criterion};\ \ref{cross}\\
+ q&\text{Lebesgue exponent; the symbol }|\zeta|^2-\ii\la\zeta_1&\ref{criterion};\ \ref{steady}\\
+ q_f,q_a,\ q_b&\text{convolution caps; Bernoulli variable}&\ref{steady};\ \ref{base}\\
+ M,\ \mathcal M&\text{mean response, also radii of balls; mass operator}&\ref{criterion},\ \ref{steady};\ \ref{criterion}\\
+ h,\ h_\la,\ h_k&\text{second harmonic; }\la-\la_c\text{; velocity factors}&\ref{criterion};\ \ref{base}\\
+ P,\ P(\zeta),\ P_b&\text{pressure; Fourier projection; base pressure}&\ref{criterion};\ \ref{steady};\ \ref{base}\\
+ \B,\ B,\ B_i&\text{bilinear form; operator in }a(u,z)\text{; spline basis}&\ref{criterion};\ \ref{steady};\ \ref{base}\\
+ D&\text{region }1<r<1600&\ref{base}
+\end{array}
+\]
+
+
+\section{From residuals to solutions}\label{base}
+We fix the approximate field throughout, including in the tests of
+the linear problems, and state every estimate in terms of errors in
+that field.
+
+\subsection{A field specified to infinity}
+Put $\xi=\log r$, $\theta=\arg x$ and $h_\la=\la-\la_c$, where
+$\la_c$ is the nearest binary64 number to $23.465$.
+We use a stream function $\Psi$ for the \emph{total} velocity
+$\grad^\perp\Psi=(\partial_2\Psi,-\partial_1\Psi)=e_1+C$ and a
+Bernoulli variable $q_b=P_b+\la(|e_1+C|^2-1)/2$. Thus if
+\[
+ f=-\Delta C+\la(\partial_1C+C\cdot\grad C)+\grad P_b,\quad
+ Z_b=\e^{-2\xi}(\Psi_{\xi\xi}+\Psi_{\theta\theta}),
+\]
+then in the polar frame
+\begin{equation}\label{rf}
+ rf=(q_{b,\xi}-\la Z_b\Psi_\xi-Z_{b,\theta},
+       q_{b,\theta}-\la Z_b\Psi_\theta+Z_{b,\xi}).
+\end{equation}
+The coefficients defining $C,P_b$ are exact binary numbers, stored
+in the array \code{base_spline.npz} of the data deposit; its SHA-256
+digest is listed in the repository, and \code{DATA.md} there gives
+its layout. Use $-\pi\le\theta\le\pi$ and extend the stream oddly and $q_b$ evenly.
+
+On $0\le\theta\le\pi$ the inner formula for $\Psi$ is
+\[
+ (\e^\xi-(1+2\xi)\e^{-\xi})\sin\theta+
+             \sum_{i,j} c_{ij}(h_\la) B_i(\xi) B_{ij}(\theta).
+\]
+For $q_b$ use the same tensor sum with the Bernoulli coefficients,
+all radial rows and no added term. Both are tensor splines of
+degree 12 on the stored knots, and each coefficient is a polynomial
+of degree 5 in $h_\la$. The array also stores a wake force
+$F_{\rm wake}$ as such a polynomial; write $F=F_{\rm wake}(h_\la)$.
+This construction imposes both wall traces. Farther out we replace
+the spline by a sum of a harmonic function off the positive axis and a function concentrated
+in the wake. With $t=r^{-1/2}$ and $y=\sqrt{\la}\theta/(2t)$, the
+leading terms of $\Psi-r\sin\theta$ are
+\[
+ \frac{F}{2\la}(1-\theta/\pi)-\frac{F}{2\la}\operatorname{erfc} y .
+\]
+The first term accounts for transport outside the wake. The second
+cancels its jump. A term proportional to
+$r^{-1}(\log r\sin\theta+(\pi-\theta)\cos\theta)$ is needed even
+for good matching of the first few orders.
+Blend the two scalar fields on the single interval from radial
+knot 167 to knot 174 with weight $\chi=10z^3-15z^4+6z^5$,
+$z=(\xi-\xi_{167})/(\xi_{174}-\xi_{167})$. Recover
+$P_b=q_b-\la(|\grad\Psi|^2-1)/2$. The first two derivatives of
+$\chi$ vanish at both ends. Thus divergence is preserved,
+and no surface force occurs at either end. The axis
+conditions in Section~\ref{basecheck} give a $C^2$ stream, piecewise
+$C^3$, and locally Lipschitz pressure. In particular the residual is
+a function. Generating the coefficients by least squares plays no
+part in the estimates.
+
+The harmonic velocity and its first two derivatives are
+$O(r^{-1-j})$, $j=0,1,2$. In the concentrated part, up to a factor
+$C_n(1+|\theta|/t)^{-n}$ for any fixed $n$, the orders in $t$ are
+one for velocity, two for its second component and the gradient,
+three for the longitudinal derivative, the gradient of the second
+component and all second derivatives. Indeed differentiation across
+the wake costs $t$, along it $t^2$, using $|\sin\theta|\le|\theta|$.
+The leading term in $q_b$ cancels $\la C_1$ in forming $P_b$, so
+the pressure gradient has order three plus $O(r^{-2})$. The area
+element in $(r,\theta/t)$ is $\sqrt r\dd r\dd(\theta/t)$. Thus order
+$d$ suffices in $L^p$ if $dp>3$. These bounds give membership in
+the spaces of Section~\ref{criterion}. They hold locally uniformly
+for complex $\la$ as well, since the cutoffs are independent of
+$\la$ and $\Re\la>0$. Hence the field is analytic in those spaces
+and in bounded velocity and gradient norms.
+
+\subsection{Measuring the error}
+The equation for $g$ is
+\begin{equation}\label{cor}
+ -\Delta g+\la\partial_1g+\la Bg+\grad p=-f-\la g\cdot\grad g,
+ \qquad Bv=C\cdot\grad v+v\cdot\grad C.
+\end{equation}
+The energy solve reaches $R_2=6400$ and the integral equation starts
+at $R_1=1600$. We prove equality on the overlap.
+
+Write $D_a=\{1<r<a\}$, $D=D_{R_1}$, $A_{12}=\{R_1<r<R_2\}$ and
+$O=\{r>R_1\}$. Subscripts on integrals can also specify sets by
+inequalities. The plane Oseen tensor $E$ is defined by
+\[
+ \widehat E(\zeta)=\frac{I-\zeta\zeta^T/|\zeta|^2}
+                              {|\zeta|^2+\ii\la\zeta_1}.
+\]
+Sources in convolutions are extended by zero. Count the following
+five rows from zero, taking Euclidean length in the third row:
+\[
+ [v]=(v_1,v_2,\partial_1v,\partial_2v_1,\partial_2v_2).
+\]
+In $O$ set $L=\la(r-x_1)$ and
+\[
+ W_k=(1+r)^{-a_k}(1+L)^{-b_k},\quad w_k^*=\alpha_k W_k,\qquad
+ \begin{array}{c|ccccc}
+ k&0&1&2&3&4\\\hline
+ a_k&1/2&1&3/2&1&3/2\\
+ b_k&1/2&0&1/2&1&1/2\\
+ \alpha_k&1&.5085&5.2205&6.4201&5.8808
+ \end{array}
+\]
+The extra powers on $\partial_1$ express the slow evolution along
+the wake. Put
+\[
+ G=\max(1,\min(r,5\ten6)/R_2),\quad
+ \gamma=\min(1,(r/R_2)^{3/2}),\quad \eta_k=G h_k w_k^*.
+\]
+The fixed factors $h_k$ below allow for differentiation close to
+the cut and for angular variation away from the wake. Let
+$d=r-R_1$, $m_L=\min(1,L/900)$, $e_d=\exp(-d/20000)$.
+Let $p_d$ be log-linear in $\log d$ (that is, interpolate $\log p_d$)
+through $(.05,80),(1,4.5),(80,1)$, continued with logarithmic slope
+$-.6$ to the left and zero to the right. Put
+$u_d=\max(1,40m_L/\sqrt{\max(d,1)})$ for $d\le1601$, and one after.
+Use
+\begin{align*}
+ h_0&=\max(1,5m_L e_d),&
+ h_1&=1.2\max(1,\min(6,4d^{-.3})),\\
+ h_2=h_4&=1.1 p_du_d,&
+ h_3&=\max(p_du_d,2500m_L\max(d,1)^{-.3}e_d\max(1,d^{-.6})).
+\end{align*}
+For $d>120000$ replace these by $(1,1.2,1.1,1,1.1)$.
+The space $\mathcal U$ consists of measurable tuples with finite
+norm $\max_k\operatorname {ess\,sup}|v_{[k]}|/\eta_k$. The rows are
+independent. In particular $Bv$ and $v\cdot\grad u$ on this space
+mean the indicated algebraic products.
+
+For $F_*=33.1$ set
+\begin{align*}
+ \widehat w_k&=F_* |[Ee_1]_k|+1.1 F_*^2 c_k r^{-1/2}W_k
+                +d_k+\mathbf1_{r>R_2}\,.02w_k^*,\\
+ c&=(.002836,.000545,.004296,.027554,.004296),\\
+ d_k&=7/r^2\quad(k<2),\qquad d_k=14/r^3\quad(k\ge2).
+\end{align*}
+For positive row bounds $a$ write
+\[
+ \Phi_i[a]=\widehat w_0 a_2+\widehat w_1 a_{i+2}
+               +\widehat w_2 a_0+\widehat w_{i+2}a_1,\quad i=1,2 .
+\]
+Thus $\Phi$ bounds $B$ given the envelope for $C$. Let $N_k[a]$
+denote the absolute convolution bound for $[E*F]_k$ obtained with
+$|F_i|\le\la\Phi_i[a]\mathbf1_O$. Take absolute values of each
+kernel entry before integrating and combine the two bounds for row
+2 in Euclidean norm.
+
+\[
+\begin{array}{c|c|l}
+\text{set}&\text{radii}&\text{control}\\\hline
+D&1<r<1600&\text{energy, zero trace at 1}\\
+A_{12}&1600<r<6400&\eta,\ \gamma\eta\\
+O&r>1600&\eta,\ d=r-1600\downarrow0\text{ from outside}\\
+\text{filled disc}&0\le r<1600&\text{plane potentials and lifts only}
+\end{array}
+\]
+The inverse derivative weights vanish at the cut from outside.
+Use essential bounds, taking the appropriate one-sided limits on
+each side of any weight break.
+\begin{computation}\label{basecomp}
+For $\la\in I$, $|[C]_k|\le\widehat w_k-\mathbf1_{r>R_2}\,.02w_k^*$
+in $O$. With $\rho=6.16\ten{-10}$ and $\rho_w=4.26\ten{-9}$,
+\[
+ \left|\int_D f\cdot v\right|\le\rho\norm{\grad v}_{2,D},\qquad
+ 2\norm{r(1+\log r) f}_{2,D}\le\rho_w
+\]
+for $v$ vanishing on the cylinder. In $O$,
+$|f_i|\le m\la\Phi_i[\eta]$, $m=10^{-8}$, with
+$m_a=2.35\ten{-9}$ in place of $m$ on $A_{12}$. More strongly, on
+$I'=[23.4401,23.4899]$ the residual at one parameter is bounded by the
+envelope at any other: $|f_{\la,i}|\le m\,l\,\Phi_{l,i}[\eta_l]$ in $O$
+for independent $\la,l\in I'$.
+\end{computation}
+\verif The test of~\eqref{rf} uses angular primitives in $D$ and
+pointwise polynomial bounds beyond it (Section~\ref{basecheck}). The
+base programs expand the field on every cell of the
+common refinement of the spline meshes, in exact integer fixed point
+with Lemma~\ref{onestep} for the derivatives (A.1), and integrate the
+residual norms with upward rounding (A.2). They cover 17\,378 cells on
+the 112 strips inside $r=1600$, 29\,082 cells on all 174 strips, the
+1\,490 cells of the join, the 72 compact charts of the wake beyond the
+spline and the analytic tail. The records give $\rho<6.147730\ten{-10}$,
+$\rho_w<4.237790\ten{-9}$, $m<7.63\ten{-9}$ and $m_a<2.297\ten{-9}$. In
+$O$ each spatial cell compares the supremum of the residual over the
+parameter interval with the infimum of the envelope over it, which gives
+the independent-parameter form. A separate exact rational test reconstructs the spline coefficients
+from the stored data and checks the derivative enclosures on 527 cells
+(40\,722 coefficients).
+
+Put $K_b=[2\,{\rm fl}(11.72),2\,{\rm fl}(11.745)]$ with nearest
+binary64 rounding. Each of the 180 lines beginning with \code{q}
+in \code{exterior/runs/local_rows.txt} gives a closed radial interval,
+a closed interval for $|\theta|\sqrt{\la r/2}$ and five bounds in
+thousandths. Define $Q_k(x)$ at fixed physical $x$ by the maximum
+over all bins met for \emph{any} $\la\in I\cup K_b$, taking both
+neighbours on faces and $.77$ wherever no improvement is available.
+Thus the function used in the comparison is independent of the
+evaluation parameter. On angular sectors the comparison takes a further
+maximum over the outward bounds for both coordinates.
+\begin{computation}\label{conv}
+On $I$ one has, at every target in $O$,
+\[
+ N_k[\eta]\le (Q_k(x)+10^{-9})\eta_k,\quad 0\le Q_k(x)\le .77,\qquad
+ N_k[\gamma\eta]\le(.92+10^{-9})\gamma\eta_k.
+\]
+On $A_{12}$, $\widehat w_k\ge\kappa_w\eta_k$ for $k=0,1$,
+$\kappa_w=.0044$. Beyond $R_2$, $Gh_k\le937.5$ for $k=0,1$.
+Throughout $O$, $(\eta_0^2+\eta_1^2)^{1/2}\le.35$.
+\end{computation}
+The small additions cover the decimal endpoints of $I$ and may be
+dropped on $I'$. The velocity bound follows from $h_0^2\le1+L$,
+$h_1\le7.2$ up to $d=120000$ and the cap in $G$.
+On $A_{12}$ the second summand in $\widehat w_k$ gives the lower
+ratio $1.1F_*^2 c_k/(\alpha_k h_k\sqrt r)$. For $k=0$ even
+$h_0\le5$ gives more than $.0085$. For $k=1$ use $7.2$ up to
+$d=(2/3)^{10/3}$, giving more than $.00448$. Then
+$d^{.3}/\sqrt r$ increases up to $4^{10/3}$, and afterwards
+$h_1=1.2$ gives more than $.0134$.
+\verif The convolution bounds are reduced in Section~\ref{farcheck} to
+upper bounds of integrals of explicit majorants over cells. On bounded
+target ranges the programs evaluate them in
+binary64 with outward rounding and their own elementary functions
+(A.2), on 24\,972 target rectangles in six coverage tests, accepting
+26\,638 leaves; an exact rational sweep checks that the accepted leaves
+cover each target domain. The smallest slack against $Q_k$ is
+$2.70\ten{-6}$. The open strip at $r=1600$ uses
+$393(1+2\cdot506)$ cells, and the unbounded range uses exact
+rational interval tests.
+The two pointwise bounds on $A_{12}$ and beyond $R_2$ are the rational
+comparisons above.
+
+\section{The steady solution}\label{steady}
+\subsection{An energy solve with a prescribed far field}
+Let $H=H^1_{0,\sigma}(\Om)$ be the solenoidal zero-trace space,
+$V$ its completion for $\norm{v}_V=\norm{\grad v}_2$. Radial
+integration from the wall controls every local $L^2$ norm.
+With $u\in H$, $z\in V$, use
+\[
+ a(u,z)=\int_\Om\grad u:\grad z-\la\int_\Om u\cdot\partial_1z
+                      +\la\int_{D_{R_2}}Bu\cdot z .
+\]
+For $u\in V$ and $z\in H$ integrate the drift the other way.
+The conventions agree on their common domain.
+
+\begin{computation}\label{inf}
+For every $\la\in I$ there is a finite list $\psi_j\in V$, each
+equal outside a disc to the adjoint Oseen convolution of a compactly
+supported finite vector measure, with the following property. For
+each $u\in H$ one can take $z=a_0u+\sum a_j\psi_j$ with
+$0\le a_0\le c$, $|a_j|\le c\norm u_V$, $c$ independent of $u$, so that
+\[
+ a(u,z)\ge\norm u_V^2,\qquad \norm z_V\le2\norm u_V .
+\]
+\end{computation}
+\verif Section~\ref{energycheck} reduces this to a lower bound for a
+quadratic form on cells of a mesh in $(\log r,\theta)$, separately for
+symmetric and antisymmetric fields, and to a count of negative squares.
+The programs assemble the cell forms in ball arithmetic
+(A.3) on $261\times72$ and $261\times78$ cells and eliminate with the
+signed rule of A.4. The counts are $76\,504$ and $82\,794$ negative
+squares, equal to the test dimensions, and zero for the negated test
+blocks. Combine the orthogonal parity forms before rescaling to obtain
+one common coefficient of $u$.
+
+\begin{lemma}\label{S}
+There is a linear map $S:V^*\to V$, of norm at most two, with
+$a(Sb,z)=b(z)$ for $z\in H$ of bounded support. It commutes with
+reflection. For $\ell\in V^*$ define
+\[
+ d(\ell)=\inf_z\{\norm z_V+2\norm{\ell-a(\cdot,z)}_{V^*}\}
+\]
+over these same tests. Then $|\ell(Sb)|\le d(\ell)\norm b_{V^*}$.
+\end{lemma}
+\begin{proof}
+Fix $\la$. The tests, constants and all little-oh estimates in
+this proof refer to this fixed parameter.
+Add $\eps(u,z)_2$ to $a$ on $H$, $\eps>0$. With $B$ omitted the
+form is coercive. The local term is compact by Rellich compactness
+and the trace theorem, integrating $C\cdot\grad u$ by parts with
+its outer boundary term. Thus the perturbed problem has index zero.
+
+The tests can have infinite $L^2$ norm. With
+$q=|\zeta|^2-\ii\la\zeta_1$, replace the adjoint multiplier $P(\zeta)/q$
+on the measure $m$ of a test by $P(\zeta)/(q+\eps)$, $P$ the projection
+onto $\zeta^\perp$. The change $-\eps P\widehat m/(q(q+\eps))$ tends to
+zero in $L^1$ in frequency and, multiplied by $|\zeta|$, in $L^2$, and
+smoothly on an annulus outside the measure and $D_{R_2}$; splicing it in
+by cutting off its stream there gives $\psi_j^\eps\in H$ converging in
+$V$, with $|a(u,\psi_j^\eps-\psi_j)+\eps(u,\psi_j^\eps)_2|\le
+o(1)\norm u_V$ by the two adjoint equations outside the splice annulus.
+The mass term on
+$a_0u$ has favourable sign. Consequently testing the regularised
+problem with the modified $z$ gives injectivity and the bound
+$\norm{u_\eps}_V\le(2+o(1))\norm b_{V^*}$. Solve by index zero.
+Take a diagonal weak limit on a countable dense linear span in
+$V^*$. The uniform norm bound gives convergence on that same
+subsequence for every fixed datum by approximation, and gives
+linearity. Reflection commutes by uniqueness before passage to the
+limit. Compact tests pass to the limit, so $S$ is a bounded right
+inverse on these tests.
+The stated estimate follows on adding and subtracting $a(Sb,z)$.
+\end{proof}
+
+\subsection{Information passed across the overlap}
+For a solenoidal field $y$ smooth in $r\le2$ let
+$L_y=\grad^\perp(\chi\psi_y)$, where
+$\grad^\perp\psi_y=y$, $\psi_y(0)=0$ and $\chi$ is one up to
+$r=1$, zero from $r=2$, with the decreasing quintic of
+Section~\ref{base} between. For a target $x\in O$ choose a scalar
+row of $E(x-z)$, allowing any unit combination for row 2. Regard
+it as a field $\phi_x(z)$ in the source variable. Write
+\begin{align*}
+ \ell_x(v)&=\la\int_D Bv\cdot\phi_x-a(v,L_{\phi_x}),\\
+ s_b[y](z)&=-\la\int_{D_b}By\cdot z+a(L_y,z),\qquad b=R_1,\ 1800 .
+\end{align*}
+In forms with a lift use $\partial_1$ on the first argument.
+These functionals on $V$ have bounded support. We also evaluate
+$\ell_x$ on local zero-wall fields.
+
+Suppose the datum in Lemma~\ref{S} has compactly supported density
+$b_0\in L^{4/3}$ and $c=Sb_0$. On $O$ its row is
+\begin{equation}\label{rep}
+ [c]_k=-\la[E*(\mathbf1_{A_{12}}Bc)]_k-\ell_x(c)
+                    +\int_\Om b_0\cdot(\phi_x-L_{\phi_x}).
+\end{equation}
+To see this, pair with a smooth compact target density in $O$.
+Use its adjoint Oseen convolution with mass $\eps$, minus the
+lift, as test against $u_\eps$. The zero extension of $u_\eps$
+is solenoidal in the plane, so the free terms on the convolution
+give exactly the desired pairing. The multiplier bound $1/|q|$
+against a rapidly decreasing transform gives uniform convergence
+of the tests and derivatives on compact sets. The mass term on
+the lift vanishes. Fubini gives~\eqref{rep}, first for velocities
+and then distributionally for derivatives, since $E,\grad E$ are
+locally integrable.
+
+For $y=E*F$ with the source bounds below, $s_{R_1}[y]$ has density
+$-\la\mathbf1_D By-\Delta L_y+\la\partial_1L_y+\la BL_y$. Its
+last term in~\eqref{rep}, meaning the integral of this whole
+density against $\phi_x-L_{\phi_x}$, is exactly
+\begin{equation}\label{cancel}
+ -\ell_x(y-L_y).
+\end{equation}
+Indeed after cancellation the difference is
+$a_{\rm free}(L_y,\phi_x)-a_{\rm free}(y,L_{\phi_x})$, omitting
+$B$. Both terms equal minus the free integral on $r<1$ of $y$
+against $\phi_x$, by the direct and adjoint equations on $r<2$
+and equality of traces. For $s_{1800}$ there is the additional
+term $-\la\int_{R_1<r<1800}By\cdot\phi_x$. All these operations
+are local. Near $R_1$, $F=O(1+d^{-.6})$ is locally in $L^{8/5}$.
+The bound $|\grad E(z)|\le c/|z|$ locally and fractional integration
+give $\grad y\in L^8_{\loc}$. The remote part is smooth locally
+by the Oseen bounds below.
+
+Let $\mathcal Y_1$ consist of $E*F$ with $F$ supported on $r\ge1800$
+and $|F_i|\le\la\Phi_i[\gamma\eta]$, and $\mathcal Y_0$ of those
+supported as sources on $r\ge R_1$ with $|F_i|\le\la\Phi_i[\eta]$.
+Use $b_1=1800$, $b_0=R_1$ as cut radii. Define the observation
+weight
+\[
+ \beta_k(x)=.23/(1-Q_k(x)),\qquad
+ |R|_\beta=\sup_{k,x}\beta_k(x)|R_{[k]}(x)|/\eta_k(x),
+\]
+using essential suprema for measurable fields. A large observation
+at a target with small feedback costs less.
+
+\begin{computation}\label{obs}
+For $\la\in I$ the following are upper bounds. In the lower table
+multiply each quantity by $\beta_k/\eta_k$ before taking the supremum
+over targets and unit combinations. Add $10^{-6}$ to each entry of
+that table on $I$ outside $I'$.
+The first table holds for all indicated sources at their respective
+cuts, with symmetry required only in the middle column. In the lower
+table the incident field can be generated at any independent
+parameter in $I$ within its stated source class. Only the sharpened
+return estimate following the tables requires the stated equation
+at the same parameter.
+\[
+\begin{array}{c|ccc}
+ y&\norm{s_{b_i}[y]}_{V^*}&\text{same, symmetric }y&
+             \norm{\grad(y-L_y)}_{2,D}\\\hline
+ \mathcal Y_1&T=.00794&T_s=.00571&t_1=.00085\\
+ \mathcal Y_0&T_0=.06252&.06252&t_0=.02842
+\end{array}
+\]
+\[
+\begin{array}{llr}
+ d(\ell_x)&&D_*=24.25\\
+ |\ell_x(y-L_y)|&y\in\mathcal Y_1&D_1=.03\\
+ |\ell_x(y-L_y)|&y\in\mathcal Y_0&D_0=.9\\
+ \norm{\phi_x-L_{\phi_x}}_{4,D}&&D_4=805.6\\
+ \tfrac12\norm{(\phi_x-L_{\phi_x})/(r(1+\log r))}_{2,D}&&D_R=.18
+\end{array}
+\]
+On $I'$ one may use $T=.00337$, $T_s=.00169$ for $y\in\mathcal Y_1$
+whose source on $1800<r<R_2$ is exactly $-\la By$.
+\end{computation}
+\verif Sections~\ref{sourcecheck}--\ref{endpoint} reduce the tables to
+integrals of the kernel majorants against the source envelopes, a
+flux construction and a lift. All are evaluated in binary64 with
+directed or outward rounding and the programs' own elementary functions
+(A.2). The source integrals dominate the
+4\,283, 2\,923 and 5\,133 records of three source tables and give
+$T<.0079214$, $T_s<.0057034$, $t_1<.000846$, $T_0<.062497$ and
+$t_0<.0284182$. The sharpened return uses 5\,113 linked records and
+3\,018 further rectangles and gives $.003113164$ and $.001638433$. The
+incident observations cover 18 shells with
+2\,304 accepted leaves, with ratios below $.998601$ and $.997674$ to
+$D_1,D_0$. The dual witness for $D_*$ uses 58\,072 tests in each of
+two anchored integrations and 137 chart records. The lift norms use 40\,391 leaves and 403\,920 exact rational
+comparisons and give $805.5940$ and $.1799952$. The second table uses
+the Euclidean row in its last two entries.
+
+\subsection{The two incident fields}
+We seek $c\in V$, $u\in\mathcal U$ with norms at most $X,M$,
+respectively. Use symmetric fields for existence. For given $u$ solve
+the following two equations, writing $A_b=\{1800<r<R_2\}$:
+\begin{align}
+ y_1&=-E*\{\mathbf1_{r>R_2}(f+\la Bu+\la u\cdot\grad u)
+                           +\la\mathbf1_{A_b}By_1\},\label{y1}\\
+ y_0&=-E*\{\mathbf1_{A_{12}}(f+\la u\cdot\grad u+\la By_0)\}.
+ \label{y0}
+\end{align}
+Set $q_f=.77+10^{-9}$, $q_a=.92+10^{-9}$, omitting the additions
+on $I'$. Use the bounds of Computation~\ref{obs} with the indicated
+additions understood. Put
+\[
+ \vartheta=2M/\kappa_w,\quad C_f=(1-q_f(1+\vartheta))^{-1},
+ \qquad P_1=M+m,\qquad P_0=C_f(m_a+M^2/\kappa_w).
+\]
+Here and below $2M\cdot937.5<.02$ and $q_f(1+\vartheta)<1$.
+Outside $R_2$ the slack in the velocity envelope absorbs both
+terms of the difference of two quadratic products, by putting the
+undifferentiated factor in the slack. On the annulus the corresponding
+cost is $\vartheta\Phi[\eta]$ per unit difference, or
+$M^2\Phi[\eta]/\kappa_w$ for a single product. In~\eqref{y1} the
+source outside $R_2$ and the returning term have disjoint supports.
+Thus iteration of the rows on $A_b$ in the $\gamma\eta$ norm
+preserves the ball of radius $P_1$ and contracts with factor $q_a$.
+The analogous argument with $\eta$ on $A_{12}$ uses $q_f$. It gives
+\[
+ y_i\in P_i\mathcal Y_i,\qquad
+ \delta y_1\in\delta M\,\mathcal Y_1,\quad
+ \delta y_0\in C_f\vartheta\delta M\,\mathcal Y_0 ,
+\]
+where $\delta M$ denotes the norm of the input difference. The
+restricted-source property is preserved for $y_1$ and its differences.
+
+\subsection{Closing the two estimates}
+Put $y=y_1+y_0$, $v=c+y-L_y$, $F_D=-\mathbf1_D(f+\la v\cdot\grad v)$.
+Define the new pair by
+\begin{align}
+ c'&=S(s_{1800}[y_1]+s_{R_1}[y_0]+F_D),\label{cp}\\
+ R_{[k]}&=-\ell_x(c')-\ell_x(y-L_y)+\int_D F_D\cdot(\phi_x-L_{\phi_x})
+                         -[E*(\mathbf1_O f)]_k,\label{R}\\
+ u'&=R-\la[E*(\mathbf1_O(Bu'+u'\cdot\grad u'))].\label{up}
+\end{align}
+The brackets in~\eqref{up} mean all five rows. The implicit solve
+contracts on the ball of radius $M$ if $C_f|R|_\beta\le M$.
+Indeed $\beta_k(1-Q_k)=.23$, $\beta_k\le1$ imply
+\[
+ \beta_k[1-(Q_k+10^{-9})(1+\vartheta)]\ge 1/C_f.
+\]
+Use the same choice of additions on both sides. Subtracting the two
+equations and taking the supremum gives the difference bound
+$C_f|\delta R|_\beta$.
+Indeed the loss on the left is
+$\beta_k10^{-9}+\beta_k(Q_k+10^{-9})\vartheta
+\le10^{-9}+q_f\vartheta$ since $\beta_k\le1$.
+
+For zero trace at one,
+$\norm v_{4,D}\le C_4\sqrt{R_1}\norm{\grad v}_{2,D}$, $C_4=1.631$.
+Indeed with radial and angular energies $E_r,E_\theta$,
+$\int|v(r,\theta)|^2\dd\theta\le\log r\, E_r$ and
+$\norm v_2^2\le c_2^2 R_1^2 E_r$, where
+$c_2^2=(\log R_1)/2-1/4+1/(4R_1^2)$. On a circle $\sup|v|^2$
+is at most the mean plus $\int|v||\partial_\theta v|\dd\theta$,
+by integrating in both directions. Multiply by the circle integral
+and integrate radially. The required fourth power is at most
+\[
+ \log R_1\max_{0\le t\le1}t
+       \left(c_2^2 t/(2\pi)+c_2\sqrt{t(1-t)}\right)<1.631^4
+\]
+with $t=E_r/(E_r+E_\theta)$.
+
+Let $H_4=23.49 C_4^2R_1$, $K_4=23.49 C_4\sqrt{R_1}D_4$.
+H\"older's inequality, Lemma~\ref{S} and Computation~\ref{obs} give
+successive bounds for the inner gradient, the data, and the outputs:
+\begin{align}
+ E_*&=X+t_1P_1+t_0P_0,\qquad
+ B_*=T_sP_1+T_0P_0+\rho+H_4 E_*^2,\nonumber\\
+ X'&=2B_*,\qquad
+ M'=C_f(D_*B_*+D_1P_1+D_0P_0+q_fm+D_R\rho_w+K_4 E_*^2).
+ \label{box}
+\end{align}
+The term $q_fm$ uses the residual in all of $O$. For differences,
+including nonsymmetric ones, take the positive linear map
+\begin{align}
+ e&=\delta X+(t_1+t_0 C_f\vartheta)\delta M,\nonumber\\
+ b&=(T+T_0 C_f\vartheta)\delta M+2H_4 E_* e,\nonumber\\
+ \mathcal J(\delta X,\delta M)&=
+ (2b,C_f[D_* b+(D_1+D_0 C_f\vartheta)\delta M+2K_4 E_*e]).
+ \label{dif}
+\end{align}
+All entries are monotone in the upper bounds used.
+
+\begin{computation}\label{boxes}
+On $I$, $(X,M)=(1.33\ten{-8},8.7\ten{-7})$ gives
+$X'<1.308\ten{-8}$, $M'<8.662\ten{-7}$, $E_*<1.437\ten{-8}$,
+and $\norm{\mathcal J}<.997$ for $\max(50\delta X,\delta M)$.
+On $I'$ one may take $(3.62\ten{-9},3.12\ten{-7})$ and
+$E_*<4.2\ten{-9}$.
+\end{computation}
+\verif This is a finite set of scalar inequalities in the constants of
+Computations~\ref{basecomp}--\ref{obs}, evaluated in exact rational
+arithmetic (A.5).
+For $I$ substitute in~\eqref{box}--\eqref{dif} with $2.06$ on the
+symmetric image and $2.4$ on unrestricted differences, retaining
+two in $d(\ell_x)$. With both endpoint additions this gives image
+$(1.307663\ten{-8},8.661040\ten{-7})$ rounded up,
+$\det(1-\mathcal J)>.0036788$ and
+$\max(j_{11}+50j_{12},j_{21}/50+j_{22})<.996546$ for the entries
+of $\mathcal J$. On $I'$ the returning source gives $.00169$ for
+the image and $.00337$ for differences. A third exact evaluation
+bounds the image and $E_*$ by
+$3.61412\ten{-9},3.09958\ten{-7},4.18696\ten{-9}$.
+Both closed boxes in the reflection-invariant subspace of
+$V\times\mathcal U$ are complete. The smaller box also gives a
+contraction by entrywise domination in~\eqref{dif}. Banach's theorem
+gives a fixed point, common to both boxes on $I'$ by uniqueness
+in the larger one.
+
+\subsection{Agreement and the linearised equation}
+Initially $u$ has five independent rows. At a fixed point
+$v=c+y-L_y$ is a single local $H^1$ field. In~\eqref{rep} the
+lifted $y_1$ datum contributes
+$-\ell_x(y_1-L_{y_1})-\la\int_{R_1<r<1800}By_1\cdot\phi_x$.
+Together with the $1800<r<R_2$ term of~\eqref{y1} this covers
+$A_{12}$. Add~\eqref{y0} using~\eqref{cancel} and subtract
+\eqref{up}. Only the source on $A_{12}$ remains for $e=[v]-u$,
+\[
+ e=-\la[E*(\mathbf1_{A_{12}}Be)].
+\]
+On the bounded annulus $e\in L^{8/5}$ since $.6(8/5)<1$.
+The local kernel is dominated by $C/|x|$, so $I_1:L^{8/5}\to L^8$
+and then the local $L^{8/7}$ kernel norm give bounded rows.
+The weights are bounded below here. In $\mathcal U$ the restricted
+equation has norm at most $.77+10^{-9}$ and kills all five rows,
+first on the annulus and then on $O$. Testing the sum of the weak
+equations across both circles gives~\eqref{cor}, including the
+flux condition. Thus $g=v$ has zero wall trace. The exterior velocity
+bound $.35M$ is $3.045\ten{-7}$ or $1.092\ten{-7}$. Beyond the cap,
+$|g_1|\le781.25M/\sqrt{1+r}$ and
+$|g_2|\le937.5(.5085)M/(1+r)$, uniformly. Local continuity below
+upgrades these essential bounds to pointwise ones.
+
+We need an inverse at zero even for perturbations that break symmetry.
+Fix any solenoidal zero-wall field $v$ satisfying the two bounds
+$\norm{\grad v}_{2,D}\le E_*$, $\norm{[v]}_{\mathcal U}\le M$,
+with local $H^1$ regularity. In the construction replace $-f$ by a
+smooth compactly supported forcing and each quadratic term by
+$v\cdot\grad n+n\cdot\grad v$ with $n$ the corresponding unknown,
+using its tuple outside. For the prescribed exterior forcing one
+can use a separate solution of~\eqref{y0} with that forcing on
+all of $O$ and return on $A_{12}$ only. Its source is a finite
+multiple of the class defining $\mathcal Y_0$. The constant term
+of the resulting affine map is finite. Its differences satisfy
+precisely~\eqref{dif}, since both placements of $v$ were allowed.
+The implicit linear solve in~\eqref{up} has a Neumann inverse on $\mathcal U$.
+Agreement follows by the same homogeneous annulus equation. Thus
+the linearised problem at $C+v$ is solvable for every such forcing.
+Here the affine contraction is on $V\times\mathcal U$. It need only
+handle compact smooth forces.
+
+
+\subsection{Regularity, index and identification}\label{regsteady}
+In each case local $H^1$ and the planar Sobolev
+inequality put the right side of the Stokes equation locally in
+$L^q$, including at the wall. Distributional de Rham and local
+Dirichlet regularity give $W^{2,q}$ there. On the tail the
+integrability criterion for $W_k$ in $L^p$ is
+$p a_k+\min(p b_k,1/2)>2$, by integration in angle, with a logarithm
+at $pb_k=1/2$. Thus the first component belongs to every $L^p$ with
+$p>3$, the second for $p>2$, the longitudinal derivative and
+$\partial_2 v_2$ for $p>1$, and $\partial_2 v_1$ for $p>3/2$.
+These conclusions apply to the unknown in each solve. They give
+the required first-order spaces and all the products in $L^q$.
+
+For clarity, no pressure estimate at infinity is needed here. Cut
+off the stream on a bounded annulus to get a bounded solenoidal
+field $W$ on the plane, unchanged outside. A stream exists by the
+zero flux. Cut off the pressure as well. In
+$-\Delta W+\grad\widetilde p=F$ all commutators are supported on
+the annulus and $F\in L^q$. Take curl and use divergence. Off
+frequency zero,
+\[
+ \widehat{\partial_i\partial_j W}=
+ -\frac{\zeta_i\zeta_j}{|\zeta|^2}P(\zeta)\widehat F .
+\]
+The right side represents an $L^q$ function by the Riesz transform
+theorem. The polynomial difference vanishes since on tests
+$R^{-2}\varphi(x/R)$ the two terms are $O(R^{-2})$ and
+$O(R^{-2/q})$. This proves $X^{2,q}$ regularity and the equation
+recovers the pressure gradient.
+Only the curl equation was transformed. Equivalently recover the
+$L^q$ gradient as the gradient part in the exterior Helmholtz
+splitting once all velocity terms are in $L^q$.
+The steady field $\la(e_1+C+g)$ solves the stationary Navier--Stokes
+equations with zero forcing and zero wall value, so it is smooth up to
+the wall on every bounded part of $\Omega$ \cite[Ch.~IX]{Book}; this is
+the regularity used when the correction is evaluated pointwise.
+
+For a background $w=C+v$ in $X^{2,q}$ satisfying the bounds just
+used, $-A_s$ has index zero. Indeed reflect and apply
+\cite[Proposition~3.1]{Galdi} at zero background. That proposition
+states, for $\la_0>0$, $1<q\le6/5$ and $u_0\in X^{2,q}$, that the
+operator of its (3.1), displayed in Section~\ref{criterion}, maps the
+solenoidal zero-trace space $X^{2,q}_0$
+into $H_q$ as a Fredholm operator of index zero. At $u_0=0$ it is the
+Oseen operator; we use only this case. On bounded
+annuli the added terms are compact by the embeddings of $W^{2,q}$
+into continuous functions and $W^{1,q}$. On the tail the four
+H\"older pairs for the fixed and varying factors are
+\[
+ (\infty,q),\quad(3,3q/(3-q)),\quad(3/2,3q/(3-2q)),\quad
+ (2,2q/(2-q)),
+\]
+in order for $w_1,w_2,\partial_1w,\partial_2w$. The fixed norms
+tend to zero. The linear solve covers the dense projected compact forces, so closed range
+and index zero give an isomorphism. In particular (H1$'$) holds.
+Use throughout the larger convex box on $I$, also at the endpoints
+of $I'$.
+Moreover two solutions in this convex set coincide, since their
+difference solves the homogeneous linear equation at their midpoint.
+
+To see continuity take $\la_j\to\la$, write $w_j=w(\la_j)$,
+$z_j=w_j-w(\la)$, and use the single inverse at $\la$ on
+\[
+ -A_s z_j=-(\la_j-\la)\mathbb P_q(\partial_1w_j+w_j\cdot\grad w_j)
+                           -\la\mathbb P_q(z_j\cdot\grad z_j).
+\]
+The products before projection are uniformly bounded in $L^q$
+with uniformly small tails. Use the inner energy bound, integrability
+of $d^{-.6q}$ at the cut, and the common wake estimates. Thus
+$z_j$ is bounded in $X^{2,q}_0$. Local compactness in $H^1$ and $L^{2q/(2-q)}$ gives
+a subsequence for which the last product is Cauchy in $L^q$.
+The same inverse gives strong convergence. The bounds pass to
+the limit by local convergence and almost everywhere convergence
+of the rows and convergence of their weights. Midpoint uniqueness identifies the limit, proving
+continuity on the closed interval.
+
+The convection product is continuous from $X^{2,q}\times X^{2,q}$
+to $L^q$. Pair $\partial_1$ with $L^\infty$ and $\partial_2$ in
+$L^2$ with $L^{2q/(2-q)}$. The $L^2$ gradient bound follows by
+local Sobolev estimates on a bounded-overlap cover of fixed size,
+since the gradient and second-derivative exponents in the estimates
+are both below two. The same local estimates give bounded velocity.
+Subtract a fixed smooth compact boundary lift. The projected equation
+is polynomial in parameter and unknown, with derivative $-A_s$ in
+the unknown. The analytic implicit function theorem, continuity
+and pressure recovery now give (i). Only the local continuation,
+not the numerical bounds, extends beyond $I$.
+
+\section{Speed of the steady branch}\label{vary}
+A value enclosure on the real axis does not control an eigenvalue
+derivative. We shall use
+\begin{equation}\label{speed}
+ \norm{\grad g'}_{2,D}\le 6.84\ten{-6},\qquad
+ \norm{g'}_{\infty,O}\le .000466 \qquad(\la\in J).
+\end{equation}
+The only complex continuation used to obtain these numbers is of
+explicit functions.
+
+\subsection{The data for a difference}
+Here $X,M,H_*$ are $3.62\ten{-9},3.12\ten{-7},4.2\ten{-9}$.
+Use the smaller bounds of Computations~\ref{obs} and~\ref{boxes}.
+For $r_e=5\ten6$ call the subclass of $\mathcal Y_0$ with source
+on $r>r_e$ the distant class. Write $B_b$ for the two transport
+terms with coefficient $b$.
+
+\begin{computation}\label{variation}
+On $I'$ the four bounds for $\partial_\la f$, in order for the
+inner dual norm, inner weighted norm, outer factor and factor
+beyond $r_e$, are
+\[
+ 3.87\ten{-10},\quad 5.17\ten{-9},\quad
+ 1.028\ten{-7},\quad 4.01\ten{-9}.
+\]
+On all of $O$, for independent $l,\la\in I'$,
+$|[\partial_l C(l)]_k|\le11\widehat w_k(\la)$. The dual norm of
+$\la\mathbf1_{D_{R_2}} B_{C'}(c+Y)$ for the old $c$ and
+$Y=y-L_y$ is bounded by $17.85(X+Y_*)$, where
+\[
+ Y_*=\max\{1.005(P_1/80+.77P_0/40),\
+                      .00008P_1+.00076P_0\}.
+\]
+We also require the uniform operator bound
+\begin{equation}\label{uniformtransport}
+ \norm{l\mathbf1_{D_{R_2}}B_{\partial_\tau C(\tau)}v}_{V^*}
+ \le17.85\norm v_V\qquad(l,\tau\in I',\ v\in V).
+\end{equation}
+For the distant class, the annular row bound in $\eta$ units
+is $.0024$, and the bounds $T_0,t_0,D_0$ may each be multiplied
+by $.0024$.
+\end{computation}
+\verif The four bounds on $\partial_\la f$ come from the base programs
+of Computation~\ref{basecomp}, which carry the parameter derivative
+through the same cells (A.1, A.2). The records give
+$2.122826\ten{-10}$, $1.542597\ten{-9}$, $7.104\ten{-8}$ and
+$40\times1.001\ten{-10}$ against the four stated bounds. Two
+programs with directed rounding (A.2) evaluate the
+derivative of the explicit field and the transport operator on the
+annulus, the exterior sum and both joins. The independent bound is
+below $11.602351201+2\cdot3.111322131<17.824996$, the far part below
+$8.167005$ and the annular part below $3.555094$. Each run has a
+negative control that must be rejected.
+The distant price $.0024$ comes from the exterior programs of
+Section~\ref{farcheck}. For $Y_*$ the first
+entry uses $(\eta_0^2+\eta_1^2)^{1/2}\le1.005/\sqrt r$ on the
+annulus and the factor $\gamma$ for $y_1$. The second bounds the
+lifted fields inside.
+Here $\gamma/\sqrt r\le1/80$. The two lifted supremum bounds
+are $.00008,.00076$ per unit incident field, respectively.
+
+The force for $y$ has sum of component $L^1$ norms bounded by
+$J_y=781.25\cdot2.89(P_1+P_0)$ by the mass estimate in
+Section~\ref{farcheck}. On its support $|y|\le U_y=.35\cdot.77
+(P_1+P_0)$. The same holds after truncating the force. Since
+$\Re\widehat E=|\zeta|^2\widehat E^*\widehat E$, Plancherel gives
+$\norm{\grad y}_2^2\le J_y U_y$. First use smooth compact sources,
+approximate in $L^{8/5}$ on compact sets using the logarithmic
+singularity for uniform convergence of velocities, then truncate
+and use weak compactness. This avoids squaring the singular row
+bound at the cut. Consequently
+\[
+ K_g=(H_*+X+\sqrt{J_yU_y})/23.44+17.85(X+Y_*)
+\]
+bounds the change per unit parameter in the diffusion and local
+transport terms after the rescaling below.
+
+The energy test also applies to a given solution $U$ with finite
+energy, zero trace and $U\in L^4$, satisfying $a(U,z)=b(z)$ on compact
+tests; each $\psi_j$ lies in $L^4$ by the plane $L^4$ bound on $E$.
+Cut its stream, zero on the wall, to zero between $R$ and $2R$.
+Since $\norm U_2=o(\sqrt R)$ and the stream is $O(R^{3/2})$ in $L^2$
+there, the cut fields converge in $V$ and moving the cutoff across the
+drift costs $o(1)$, by integration by parts and skew symmetry. Applying
+Computation~\ref{inf} to the cut fields and passing to the limit gives
+$\norm U_V\le2\norm b_{V^*}$ and the observation estimate of
+Lemma~\ref{S}.
+
+\subsection{A derivative with the velocity fixed}
+At the old solution freeze $v=g|_D$ and $u=[g]|_O$ in the formula
+\begin{align*}
+ Z_l(v,u)={}&-\ell_{x,l}(v)-\int_D(f_l+l v\cdot\grad v)
+                                  \cdot(\phi_{x,l}-L_{\phi_{x,l}})\\
+ &-[E_l*(\mathbf1_O(f_l+lB_{C(l)}u+l u\cdot\grad u))].
+\end{align*}
+By~\eqref{R}--\eqref{up}, $u=Z_\la(v,u)$. In particular it is the
+whole inner field that is held fixed. We claim
+\begin{equation}\label{frozen}
+ \limsup_{l\to\la}|Z_l(v,u)-Z_\la(v,u)|_{\beta,l}/|l-\la|
+                                                   \le .000196.
+\end{equation}
+
+Here $J+[-.0206,.0206]=[23.4402,23.4877]\subset I'$.
+Freeze $f$ as well, and freeze $C$ in the outer convolution only.
+For one row multiplied by $\beta/\eta(\la)$, the inner and outer
+parts have bounds $a+b|l-\la|$ for $|l-\la|\le h=.0206$ real.
+Writing $r_0=1.01$, $U=r_0M$, use
+\begin{align*}
+ a_i&=r_0(D_*X/2+D_1P_1+D_0P_0+D_R\rho_w+K_4 H_*^2),\\
+ b_i&=r_0D_*X(18+2/23.44),\\
+ a_o&=r_0\cdot.77(m+U+U^2/\kappa_w),\qquad b_o=r_0\cdot.77 U\cdot11 .
+\end{align*}
+In $a_l(c,\cdot)-(l/\la)a_\la(c,\cdot)$ the drift cancels.
+The diffusion costs at most $X/23.44$ per unit change. The remaining
+term is
+\[
+ l\mathbf1_{D_{R_2}}B_{C(l)-C(\la)}c
+ =\int_\la^l l\mathbf1_{D_{R_2}}B_{\partial_\tau C(\tau)}c\dd\tau .
+\]
+By~\eqref{uniformtransport} its dual norm is at most
+$17.85X|l-\la|$, within the $18X$ allowance per unit change.
+The input to $S$ satisfies $B_*\le X/2$ by~\eqref{box}. Use the observation
+witnesses at $l$, including the incident bounds for independent
+source and target parameters. The ratio of weights is at most
+$(23.49/23.44)^2<r_0$. The outer data contain the frozen residual
+$f_\la$, while the convolution and its envelope use $l$. The term $m$
+in $a_o$ is justified by the independent-parameter clause of
+Computation~\ref{basecomp}, $|f_{\la,i}|\le m\,l\,\Phi_{l,i}[\eta_l]$;
+a ratio of weights alone would not compare the Oseen columns. In the
+outer bound add back the change of transport from $C(l)$ to $C(\la)$
+by Computation~\ref{variation}.
+
+\begin{computation}\label{complexbound}
+For complex $l$ with $|l-\la|\le12$ the inner and outer parts of
+the row above are holomorphic in $l$ and bounded by $10^{30}$ and
+$10^{23}$. The corresponding observation functional is bounded by
+$10^{37}$.
+\end{computation}
+\verif The bounds follow from the comparisons below. Their finite
+inputs (coefficient sums of the spline, knot widths, the force and
+slope sums and the resulting fractions of the three majorants) are
+recomputed in exact rational arithmetic (A.5) from the stored
+spline. The record gives the stream sum
+$1.352727739803$ and fractions $.021601512$, $.234072$, $.06912$ and
+$.1$ of the respective majorants.
+
+In the Oseen formula of Section~\ref{farcheck} one has
+$\Re(l/2)>5$ and $|l/2|<18$. For distance $p\ge1$ the exponential
+terms in each row are at most $500(1+s)p^{-a_k}\exp(-5s)$, $s=p-x_1$,
+by the integral for $K_j$ with $K_1,K_0$ subtracted before
+differentiation and $|\sin\theta|\le\sqrt{2s/p}$; potential terms
+cost $2/p$ and $2/p^2$. Hence $10^4W_k$ bounds a kernel row, and
+$10^4(1+|\log p|)$, $10^4/p$ for $p<1$. On $D$ the coefficient sums of
+the active radial splines in powers of 13 are below $1.353$ and the knot
+widths give at most 48\,000 per flat derivative, so $|C|,|\grad C|<10^{11}$.
+For $r_x>3200$ and $|y|\le1600$ the shift of the weight is controlled
+by $\sqrt{L(x)}\le\sqrt{L(x-y)}+1600\sqrt{\la/(2(r_x-1600))}$, which
+gives a ratio at most $2\cdot18794/6.4201$ in row 3 and
+$2^{3/2}\sqrt{18794}/.5085$ in the others. With $\norm v_4<10^{-6}$,
+$\norm v_2<6\ten{-5}$ inside and the loose convolution of
+Section~\ref{farcheck} outside, these integrable comparisons give the
+majorants and justify holomorphy.
+
+Use the Bernstein ellipse of parameter $R=1100$ on the segment,
+contained in that disc. For bound $B$ and degree $n$, truncation
+of the Laurent series in $z$ with $l=\la+h(z+1/z)/2$ costs at most
+\[
+ E_n=\frac{2BR^{-n-1}}{1-1/R},\qquad
+ E_n'=\frac{2BR^{-n-1}(n+1)^2}{h(1-4/R)}
+\]
+in value and derivative by $|T_j'|\le j^2$. At the centre the
+absolute Lobatto differentiation weights for odd $n$ sum to $n$
+and their second moment is one. Indeed at $x_j=\cos(j\pi/n)$
+their magnitudes are $1/(n c_j x_j^2)$, $c_j=2$ at the ends
+and one elsewhere, with alternating signs up to a common sign.
+Apply to $T_n$ for the sum. The first absolute moment is thus
+at most $\sqrt n$. Take $n=13,11$ respectively. Add
+$n(a+E_n)/h+4b+E_n'$ for each and restore the frozen data at cost
+$.18\cdot5.17\ten{-9}+.77(1.028\ten{-7}+11M)$. This gives
+\eqref{frozen}. Cauchy's inequality gives uniform remainders and
+the real weight ratios tend uniformly to one.
+The separate contributions for orders 13 and 11 and the restoration
+are at most $.000046975,.000145808,.000002723$.
+
+\subsection{Passage to the derivative}
+Write $d_g=g(l)-g(\la)$, $h=|l-\la|$,
+$N=\norm{\grad d_g}_{2,D}$, $P=\norm{[d_g]}_{\mathcal U,l}$.
+Subtract $l/\la$ times the old equation from the new. With
+$\delta C=C(l)-C(\la)$, $\delta f=f_l-(l/\la)f_\la$ and $\delta n$
+the change of $g\cdot\grad g$, the new local form on $d_g$ has data
+\[
+ \frac{l-\la}{\la}(-\Delta)g-l\mathbf1_{D_{R_2}}B_{\delta C}g
+ -\delta f-l\delta n-l\mathbf1_{r>R_2}(B_{C(l)}d_g+B_{\delta C}g).
+\]
+The first two terms cost $h(K_g+o(1))$. Put
+\[
+ \rho_1=3.87\ten{-10}+\rho/23.44,\quad
+ m_1=1.03\ten{-7}+m/23.44,\quad m_e=4.01\ten{-9}+m/23.44.
+\]
+These bound the three residual norms of $\delta f/h$ up to $o(1)$.
+Uniform comparability follows on bounded regions by positivity and
+on the tail by the $.02$ floor and the differentiated kernel bounds.
+
+Split the difference at $l$ alone. Use~\eqref{y1} with the exterior
+convection difference, leaving out $\delta f$. Send $\delta f$ beyond
+$r_e$ through a separate free convolution. In~\eqref{y0} use the
+remaining exterior $\delta f$, the annular $\delta n$, and include
+the transport of the separate convolution in the annular return.
+Thus the multipliers for the first and combined remaining sources,
+up to $o(h+P)$, are
+\[
+ P+11Mh,\qquad C_f\vartheta P+h R_f,\qquad
+ R_f=C_f(m_1+2\cdot.0024m_e).
+\]
+One distant contribution is direct and the other enters the return.
+Subtract the sum of the lifted incident fields from $d_g$. Its
+equation has just the local sources, with the incident functionals
+at the two cuts. Apply the cutoff argument above. Combine it with
+\eqref{frozen} and the differences in the arguments of $Z_l$.
+Explicitly, with $q=2H_4 H_*$, $w=2K_4H_*$, put
+\begin{align*}
+ e&=t_1+t_0 C_f\vartheta,& s&=T_s+T_0 C_f\vartheta,&
+ a&=D_1+D_0 C_f\vartheta,\\
+ \tau_g&=11Mt_1+t_0R_f,& b&=K_g+\rho_1+11MT_s+T_0R_f,&
+ z&=11MD_1+D_0R_f .
+\end{align*}
+The two inequalities are
+\[
+ \begin{pmatrix}1-2q&-2s-e\\-C_f(D_*q+w)&1-C_f(D_*s+a)\end{pmatrix}
+ \binom NP\le h\binom{\tau_g+2b}{C_f(D_*b+z+.000196)}+o(h+P).
+\]
+The diagonal and determinant are positive. The inverse is
+nonnegative, so the little-oh term can be absorbed. Rational
+evaluation in \code{linear/tools/target.py} gives
+$\limsup N/h<.00000684$ and $\limsup .35P/h<.000466$.
+Analyticity in $X^{2,q}$ identifies the distributional derivative
+and proves~\eqref{speed}.
+Indeed the determinant exceeds $.68302$, and the separate bounds
+before multiplying the second by $.35$ are $6.83072\ten{-6}$ and
+$.00133050$. Distributional passage uses analyticity in $X^{2,q}$
+and weak lower semicontinuity locally, without differentiating a
+weighted supremum.
+
+
+\section{The crossing}\label{cross}
+Identify $\V_\kappa$ with its antidual. Let $\K,\mathcal M$ be its
+gradient and mass forms and set
+\[
+ \dual{\T(b)v}{z}=-\int_\Om(b\otimes v+v\otimes b):\grad\bar z .
+\]
+After multiplying $\mu-A$ by $\la_c/\la$ the uniform drift is
+constant. The resulting pencil and variables are
+\begin{align}
+ \mathcal L&=(\la_c/\la)\K+\widehat\mu\mathcal M+
+                          \la_c\T(e_1+C(\la)+g),\label{pencil}\\
+ s&=h_\la/h_*,\qquad \widehat\mu=\la_c\mu/\la=\nu_0+\nu_1h_\la+t_*t,\nonumber\\
+ h_*&=.04,\quad t_*=.00125,\quad \nu_0=.00010026+8.55646741\ii,
+ \quad \nu_1=.0971924+.0353097\ii .\nonumber
+\end{align}
+In this pencil use the nearest binary64 values for the constants,
+including the stored centre $\la_c$. Inequality endpoints throughout
+are decimals. Let $\mu_r=(\la/\la_c)(\nu_0+\nu_1h_\la)$.
+The parameter sets used below are
+\[
+ \begin{gathered}
+ I=[23.44,23.49],\qquad J=[23.4608,23.4671],\qquad
+ \la_1\in J,\quad |\la-\la_1|\le.014,\\
+ \la_0\in(23.4639607,23.4639762),\qquad
+ |\la-\la_0|\le.01\quad\text{for the refined derivative}.
+ \end{gathered}
+\]
+On each disc hold $g$ fixed at its real centre. The interval for
+$\la_0$ is used only after locating the crossing. In particular
+$|h_\la|<.03901$. The real set means the real centres, with complex
+$t$ still allowed.
+
+\subsection{Separation by an estimate on the complement}
+Reflection separates even and odd streams. The even stream has
+velocity components odd and even, respectively. In the first
+frequency test $\kappa$ is the stored binary number
+$.034901162609676274$ (rounded for display). In particular
+$\sqrt\kappa>.186$. We give the finite tests as bounds on the
+continuum forms. Section~\ref{spectest} gives their reduction to
+matrix inequalities, including control off the finite meshes.
+
+\begin{computation}\label{separate}
+For $|t|\le1$ on the above discs the forms have index zero. In
+the even stream space the spectral subspace of $|\mathcal L|$
+for $[0,.090]$ has dimension at most one. In the odd space the
+kernel is zero. Put $\widehat\omega=\la_c\om/\la$. For real $\la\in J$, $|\widehat\omega-8.5561|\le.00251$,
+substitution of $\widehat\mu=\ii k\widehat\omega$ gives no kernel in either parity
+for $k=2,\ldots,11$. The rotated coercivity test at 12 gives
+the same conclusion for every $k\ge12$.
+\end{computation}
+\verif Section~\ref{spectest} reduces each assertion to an upper bound
+for a positive form on a finite element space plus an estimate off the
+mesh. A program assembles the
+forms on an assembly tree with directed binary64 arithmetic (A.2) and
+charges every entry error to the diagonal by weighted dominance, as
+in A.4. There are 24 runs, one per harmonic $k=1,\ldots,12$ and
+parity; at $k=1$ each tree covers all 23\,200 elements. The bounds and
+targets are tabulated in Section~\ref{spectest}; all off-mesh bounds are
+negative and a favourable increment per harmonic covers $k>12$.
+The frequency uncertainty is multiplied by $k$; negative $k$ follow
+by conjugation.
+
+Use the even stream trial polynomials $U(s,t),Z(s,t)$, of total
+degree two, the second in the conjugate variables. For each $s$
+put $u=U(s,0)$, $z_0=Z(s,0)$, with orthogonal projections $P,Q$
+onto their respective orthogonal complements. The polynomials
+are specified by their stream coefficients in Section~\ref{spectest}.
+If
+\[
+ \norm{\mathcal L u}/\norm u\le r,\qquad
+ \norm{\mathcal L^* z_0}/\norm{z_0}\le q ,
+\]
+then $Q\mathcal L|_{u^\perp}$ has lower bound
+$(.090^2-r^2-q^2)^{1/2}$. Indeed the span of $u$ and any orthogonal
+unit vector contains a unit vector whose image has norm at least
+$.090$. The squares of the two column norms bound its squared
+norm from above. Projection costs at most $q^2$ more. Polar
+decomposition and equality of nullities give the same assertion
+for the adjoint, proving surjectivity when the bound is positive.
+
+Write $C_\perp$ for this inverse. Introduce the scalar
+\begin{equation}\label{schur}
+ j=\dual{\mathcal L U}{Z}-
+       \dual{C_\perp Q\mathcal L U}{P\mathcal L^* Z}.
+\end{equation}
+It is holomorphic in $t$ for fixed $\la$. In fact
+$U-C_\perp Q\mathcal L U$ maps into the line of $z_0$ and has
+the same projection on $u$ as $U$. Thus $j$ is the scalar Schur
+complement times the two trial projections in unit coordinates.
+These factors are nonzero by the next test. Analytic block
+elimination preserves root chains, so a simple zero of $j$ gives
+algebraic simplicity. In particular a chain of length two would
+force $j$ to vanish to order at least two.
+In fact $.090^2-.0128^2-.0054^2>.088^2$. A generalised
+$L^2$ eigenvector would solve the weak chain after scaling the second
+vector, since $\partial_t\mathcal L=t_*\mathcal M$. Elimination would
+give precisely the forbidden second-order zero.
+
+\begin{computation}\label{jet}
+On the discs and $|t|\le1$, both reference norms exceed $.98$,
+their relative residuals are below $.0128,.0054$, and the sums
+of norms of the positive $t$ degrees are less than the corresponding
+reference norms. Hence $\norm{C_\perp}<1/.088$. For either stored
+stress pairing $P$ or $B$ use as $A_1^P,A_1^B$ the sum of its
+entries $(0,2),(2,0)$. Both sums have real part $>.0000167$,
+tested separately. They are
+distinct approximations to the linear coefficient. In the following
+table $A_1$ denotes the direct reference $A_1^P$.
+\[
+ \begin{array}{l|ccc}
+ &\norm{\mathcal L U}&\norm{\mathcal L^*Z}&
+                  |j-A_1t|/|A_1|\\\hline
+ \text{discs}&.000149&.000270&.110\\
+ \text{real centres}&.000121&.000189&.068
+ \end{array}
+\]
+Use the direct restriction $R=R_P$ defined just below,
+with $G=1.437\ten{-8}$, on the real set.
+\[
+ R(.6251,.068)<.0261,\qquad R(.031,R(.106,.068))<.00402.
+\]
+\end{computation}
+\verif The residual norms of the trials are enclosed cell by cell
+with directed binary64 arithmetic and MPFR elementary functions (A.2)
+on 26\,264 jet cells, 39\,066 cells
+for $U$ and 35\,860 for $Z$, with Gauss rules whose Gram error is
+checked exactly to be below $10^{-12}$ (A.5). The rules are exact
+for the degrees used: at most 17 for the jet, and 24 for one factor
+of the second harmonic, which uses the rule of order 25. The frozen
+residual pairs are $(.000147220,.000267969)$ on the discs and
+within $(.000121,.000189)$ at the real centres. The scalar implications,
+including the two restrictions, are exact rational evaluations (A.5).
+
+For precision we specify the restriction test. For $k=P,B$
+take the direct or adjoint stress respectively and the opposite
+trial. Let $r_i,d_i,v_j,e_j$ denote stored stress norms and errors
+and trial norms and errors, $m_i=S^{i_1}D^{i_2}$ for their listed
+bidegrees, and $u=1.0000001$. Sum
+\[
+ \sum_{ij}m_i m_j\bigl(|k_{ij}|+
+ u(r_i e_j+d_i(v_j+e_j)+10^{-8}r_i v_j)+10^{-135}\bigr)
+\]
+with only the two reference \emph{moduli} omitted, before collecting
+like powers. Equal bidegrees of the direct polynomial are grouped and
+its error is charged before the linear entry is removed.
+Here $S,D$ bound $|s|,|t|$ respectively. Put $h=Sh_*$, $n=.000025(h/.04)^2$, $d=(h/\la_c)^3/(1-h/\la_c)$,
+$e=\la_c G$, $o=\la_c\,2\ten{-6}$, and let $w_i$ denote the stored
+weights increased by $u$. Denote the two sums of $u(r_i+d_i)m_i$
+by $r,z$ and of $u(v_i+e_i)m_i$ by $U_0,Z_0$, in primal, adjoint order.
+Add to $r,z$, respectively,
+\[
+ ew_0+ow_6+nw_4+dU_0,\qquad
+ (ew_1+ow_7+nZ_0)/\sqrt\kappa+dZ_0
+\]
+using the lower square root in the program. Add
+$ew_2+ow_8+nw_3+dU_0Z_0+rz/.088$ to the pairing sum and divide by
+$.0000167$ to obtain $R_k$. For $P$ the first, intermediate and
+last bounds are $.026055,.004827,.004012$. Use the intermediate
+restriction on the same root before shrinking $S$.
+
+\subsection{A single crossing}
+Rouch\'e's theorem gives one zero counted with multiplicity in
+$|t|<1$ and none on its boundary. Local holomorphy in $\la$
+follows by fixing the projections
+at a point and using the implicit function theorem. Uniqueness in
+the moving disc identifies these local functions, also for the true
+real analytic steady branch. The two local continuations, with
+and without variation of $g$, need agree only at the centre.
+
+Apply Cauchy's inequality to $(\la/\la_c)t_*t(\la)$ on the whole
+circle, with both projections frozen for local differentiation.
+Here are the derivative estimates. On a disc with $g$ fixed the
+error in the derivative of $\mu_r$ is bounded by
+$(1+.03901/\la_c)t_*\cdot.110/.014$ by Cauchy's inequality. At a zero
+write $X=C_\perp Q\mathcal L U$, $Y=C_\perp^*P\mathcal L^*Z$.
+For an operator change at fixed trials,
+\[
+ \delta j=\dual{\delta\mathcal L(U-X)}{Z-Y}.
+\]
+The two differentiated corrections pair to zero by the complementary
+equations. For $b$ real the trace-free part of $b\otimes v+v\otimes b$
+has squared norm $2|b|^2|v|^2$. Put $D_z=\sqrt2|\operatorname{sym}
+\grad z|$, so $\norm{D_z}_2=\norm{\grad z}_2$ by incompressibility
+and zero trace. In $D$ use radial integration from the wall for $g'$.
+For example, with
+\[
+ T_D(f)^2=\int_1^{R_1}r\log r\sup_\theta|f(r,\theta)|^2\dd r ,
+\]
+one has $\norm{g'f}_{2,D}\le\norm{\grad g'}_{2,D}T_D(f)$.
+For two corrections use
+$\norm v_4\le(8\kappa)^{-1/4}\norm v_{\V_\kappa}$, by the
+planar inequality $\norm v_4^4\le\frac12\norm v_2^2\norm{\grad v}_2^2$
+(obtain it by integrating $|v|^2$ from both ends on each coordinate
+line and multiplying).
+
+\begin{computation}\label{moving}
+On the real set
+\[
+ T_D(U)\le12.7,\quad T_D(D_Z)\le1.27,\quad
+ \int_1^{R_1}\sqrt{\log r}\norm{|U|D_Z}_{L^2_\theta}r\dd r\le.034.
+\]
+On $O$ we have $\norm U_2\le3.2\ten{-6}$,
+$\norm{D_Z}_2\le9\ten{-6}$ and $\int|U|D_Z\le1.1\ten{-12}$.
+\end{computation}
+\verif The same directed programs give $12.62421$, $1.26378$ and
+$.033463$ for the three inner quantities and $3.082\ten{-6}$,
+$8.101\ten{-6}$ and $9.512\ten{-13}$ on $O$.
+
+The trial element sums include a straddling strip on both sides. With
+$a=.000121/.060$, $b=.000189/.060$ the coefficients on the
+inner and outer norms of $g'$ in $|\delta j|/\la_c$ are at most
+\begin{align*}
+ &.034+1.27a/.186+12.7b+92ab<.089,\\
+ &1.1\ten{-12}+9\ten{-6}a/.186+3.2\ten{-6}b+ab/.186<.000035 .
+\end{align*}
+Here $66.5/(8\kappa)^{1/4}<92$ and $C_4\sqrt{R_1}<66.5$.
+The first test uses the inner and outer derivative bounds
+$.000334$ and $.00920$, which~\eqref{speed} implies. The sharper test
+uses~\eqref{speed} itself.
+Thus~\eqref{speed} gives $|\delta j|/\la_c<.000042$ per unit
+parameter. Cauchy's inequality in $t$ gives
+$|j_t|\ge(1-.068/.932)|A_1|$ at the zero. The total derivative
+error is less than
+\[
+ (1+.03901/\la_c)t_*\frac{.110}{.014}
+ +\frac{23.49t_*\cdot.000042}{(1-.068/.932)\cdot.0000167}
+ <.089496.
+\]
+Differentiating $\mu_r$ now gives $\Re\mu'>.007$.
+
+For real $\la\in J$, $|s|\le.106$. Even the coarser restriction
+$|s|\le.6251$ gives $|\mu-\mu_r|<.000033$ by
+Computation~\ref{jet}. At the two ends of $J$ the reference real
+parts are approximately $-.000307893$ and $.000304391$. They exceed
+$.000033$ in modulus, so the real parts of $\mu$ have opposite signs there.
+At the two points $23.463916,23.464021$ we may use $|s|\le.031$
+after the first restriction, hence $|t|<.00402$. Substitution in
+\eqref{pencil} gives opposite signs again. At the unique crossing
+we therefore have $|s|<.028$ and $|t|<.00402$. Also
+$|\Im\widehat\mu-8.5561|<.0011$. Computation~\ref{separate}, conjugation
+and the weak-to-strong argument of Section~\ref{criterion} prove
+(H2$'$). With (H1$'$) and (H3$'$), Section~\ref{reduction} gives the family.
+At the two inner points their moduli exceed $.0000050963$ and
+$.0000051084$ against a loss below $.000005025$. Uniqueness here
+concerns only the zero tracked on $J$.
+
+\subsection{Using the adjoint at the zero}
+We next improve the root location and choose scales for the two
+null vectors. Use the fixed primal and adjoint fields $P_*,Z_{\rm trial}$
+at $\la_*=23.46396844$, $t=0$, stored in \code{modeC.npz}.
+They are compressed versions of the trial polynomials evaluated
+at $s_*=(\la_*-\la_c)/h_*$. The scales used below are the projections
+of the refined trials, as specified in Section~\ref{spectest}.
+The pairing $d_p=(p,z)_2$ of Section~\ref{reduction} refers to these
+scales. Set $d_{\rm ref}=.01336003+.00066265\ii$ in the rest of the paper.
+
+\begin{computation}\label{tight}
+On the initial crossing bounds, $\norm{Z-Z_{\rm trial}}_{\V_\kappa}<.00004018$
+and there is a left null vector with
+$\norm{z-Z_{\rm trial}}_{\V_\kappa}<.00003437$. At the zero the adjoint
+polynomial comparison with the product term replaced by
+$\norm{\mathcal L U}(.00004018+.00003437)$ gives a ratio below
+$.000597$. With $|s|<.026$, $|t|<.000597$,
+$|s-s_*|<.000195$ the refined vector estimates are
+\[
+\begin{array}{l|cc}
+ &p&z\\\hline
+ \text{distance from fixed field in }\V_\kappa&.00003467&.00002262\\
+ \text{complementary correction}&.00000589&.00000641\\
+ \text{same including quadratic changes}&.000005893&.000006412
+\end{array}
+\qquad
+ |d_p/d_{\rm ref}-1|<.00602 .
+\]
+On the radius $.01$ disc with $g$ fixed at the crossing, two ordinary
+restrictions starting at $.110$ give $|t|<.007159$. At the centre
+$|j_t|/|A_1^B|>1-.01139$, and the error in $\mu'$ from the change
+of $g$ is below $.000613$.
+\end{computation}
+\verif The distances and corrections come from the directed runs on
+the fixed modes; the small-disc totals are below
+$.00003466471$ and $.00002261320$, the corrections below
+$.00000588592$ and $.00000640909$. The phase error $.006017$ and the
+remaining inequalities are exact rational evaluations.
+The improvement at the zero is valid
+because $\dual{\mathcal L U}{Z}=\dual{\mathcal L U}{Z-z}$.
+Use the adjoint stress sum $B$ and its own reference throughout
+the sharper test, including the derivative circle. With
+$G=4.2\ten{-9}$ the ordinary bound is $.003040749$. Only at a zero
+may one deduct $r(z/.088-.00004018-.00003437)/.0000167$, giving
+less than $.000596684$. Both reference errors remain in the sum.
+
+Since $\la/\la_c>0$, the real equation at the zero bounds
+$\la_0$ between $\la_c+(-\Re\nu_0\pm t_*\cdot.000597)/\Re\nu_1$.
+These limits are inside $(23.4639607,23.4639762)$, which verifies
+the smaller bounds used in Computation~\ref{tight}. In the imaginary
+equation restore $\la/\la_c$. Both limiting affine expressions
+times this factor increase, giving
+$8.5560509<\om_0<8.5560587$. On the derivative disc $|s|\le.2761$.
+The Cauchy loss in $j_t$ uses radius $1-.000597$. The two derivative
+errors, with the unrounded bounds, are below $.00089630$ and
+$.00061204$, respectively. Thus
+\begin{equation}\label{slope}
+ .09567<\Re\mu'(\la_0)<.09870,\qquad
+ .39844<\Im\mu'(\la_0)<.40147 .
+\end{equation}
+This finishes the spectral assertion.
+
+\section{Side, frequency and energy}\label{side}
+We give the precise response estimates used in the proof. The corresponding comparisons occupy Section~\ref{responsescheck}. Let $M_0$ solve
+the first equation of~\eqref{responses} with $P_*$ in place of $p$.
+Write $M_0=m+v$ for the explicit trial and its correction, and
+$\delta m=M-M_0$. Put $\gamma_0=\overline{d_{\rm ref}}/|d_{\rm ref}|$.
+The rotation fixes the phase of the approximate denominator.
+
+\begin{computation}\label{responsecomp}
+At the crossing the following bounds hold, with paired outputs
+multiplied by $10^6$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The real and imaginary parts of
+$10^6\gamma_0\B(M_0,P_*;Z_{\rm trial})$ differ from $(1.74215,-6.2822)$
+by less than $(.12,1.36)$. Also $\norm{\grad v}_{2,D}\le.019$,
+$\norm v_{\infty,O}\le.35\cdot1.85$.
+\item The components of $10^6\gamma_0\B(\delta m,P_*;Z_{\rm trial})$
+have moduli below $(.042,.21)$. The energy bound is
+$\norm{\grad\delta m}_{2,D}\le.0026$.
+On $O$, $\delta m=b+a$ with $\norm b_\infty\le.154$ and $a$
+a plane field of $H^1$ norm at mass weight $.186^2$ at most
+$4\ten{-7}$. The exterior bounds include traces.
+\item Replacing the two output modes $P_*,Z_{\rm trial}$ by $p,z$ costs
+in absolute value at most $.4161$ for $M_0$, and at most
+$16.41\cdot.0026+.00628\cdot.154+.00821\cdot4\ten{-7}$
+for $\delta m$.
+\item $10^6\B(h,\bar p;z)$ lies within $.1161$ of
+$-.05024-.167052\ii$.
+\end{enumerate}
+\end{computation}
+\verif Parts (a) and (b) are the mean computations of
+Section~\ref{responsescheck}. A directed program traverses all cells of both meshes ($542$ and $669$ radial strips,
+$215\,004$ and $269\,576+3\,577$ cells) with directed rounding (A.2),
+and an exact program checks the implications in rational arithmetic
+(A.5). The records give centre errors below $.119703$ and $1.354697$,
+the energy image below $.018439823$ and the exterior image below
+$1.827266$ in $\eta$ units, the incident errors below $.04125$ and
+$.20818$, $\norm{\grad\delta m}_{2,D}\le.00259474$ and the plane part
+below $3.234\ten{-7}$. Part (c) uses the fixed-mode records of
+Computation~\ref{tight}, with variable coefficients below $16.406754$,
+$.006277855$ and $.008209592$ and a total below $4.16094\ten{-7}$.
+Part (d) is the directed second-harmonic run, with radius $1.1609643\ten{-7}$ in
+absolute units.
+
+Write $F_\sigma=\la_0\,10^{-6}(X_{\rm cub}-\ii Y_{\rm cub})/(|d_{\rm ref}|(1+\delta))$
+with $\delta=d_p/d_{\rm ref}-1$. By~\eqref{F} the centre of the numerator
+in these units is
+\[
+ 1.74215-6.2822\ii+\gamma_0(-.05024-.167052\ii).
+\]
+Add the two coordinate errors and both absolute errors in
+Computation~\ref{responsecomp}. This gives
+$.94586<X_{\rm cub}<2.42153$, $4.30072<Y_{\rm cub}<8.59240$.
+For $\eps=.00602$ the reciprocal of $1+\delta$ is in the disc
+of centre $1/(1-\eps^2)$ and radius $\eps/(1-\eps^2)$.
+Thus enlarge each interval by $\eps\sup\sqrt{X_{\rm cub}^2+Y_{\rm cub}^2}$ before
+applying the common positive multiplier. With unrounded endpoints,
+\begin{equation}\label{cubic}
+ .0015649<\Re F_\sigma<.0043421,\qquad
+ .0074500<-\Im F_\sigma<.0151670 .
+\end{equation}
+The real and imaginary equations give
+\[
+ \la_\sigma=\frac{\Re F_\sigma}{\Re\mu'},\qquad
+ \frac{\dd\om}{\dd\la}=\Im\mu'+
+                 \Re\mu'\frac{-\Im F_\sigma}{\Re F_\sigma}.
+\]
+Using the unrounded rational bounds on $\Re F_\sigma$ (lower
+$>.0015649494$, upper $<.0043420920$) and on $\Re\mu'$ from
+\eqref{slope} gives $.0158556171<\la_\sigma<.0453861392$, hence
+$.0158556<\la_\sigma<.0453862$. The rounded endpoint $.0015649$ alone
+would not suffice. Positive derivative
+gives a local inverse in $\sigma$ and precisely the stated side.
+At fixed $\sigma>0$ all phases are translations. The nonzero first
+coefficient excludes a shorter period. The frequency derivative is
+positive and stays positive locally by continuity.
+
+Finally $K_{\rm osc}=\sigma\norm p_2^2/4+O(\sigma^2)$ by Section~\ref{reduction}.
+For the compressed primal polynomial the $L^2$ norm of its constant
+term lies in $(1.803,1.804)$: the exact order-eight integral in
+\code{oscillation/proof/fixed.txt} gives its square in
+$(3.25208824756,3.25208824758)$. Adding the degree-one and degree-two
+changes to the first radius of Computation~\ref{tight} bounds the
+$\V_\kappa$ distance from the constant term to $p$ by $.000282$.
+Divide the unrounded bound by $.186$ for the $L^2$ change.
+Even $.000282/.186$ gives $(17.8762,51.3997)$ for the
+energy slope. The factor $1/4$ includes both time averaging and
+the energy convention. Use
+\[
+ \frac{\dd K_{\rm osc}}{\dd\la}=\frac{\norm p_2^2}{4\la_\sigma},\qquad
+ \frac{\dd\St}{\dd\Rd}=\frac{\la_0\om'(\la_0)-\om_0}{2\pi\la_0^2}.
+\]
+Rational interval substitution in \code{oscillation/tools/side.py}
+gives, before outward rounding to Theorem~A, limits of about
+$17.8764,51.3992$ for the energy slope, $.562587,1.358037$ for
+the frequency slope and $.00134261,.00673812$ for the Strouhal
+slope. The same calculation gives the stated $\St$ interval.
+This proves part (iii).
+
+\section{The computations}\label{arithmetic}
+The argument of Sections~\ref{criterion}--\ref{side} uses the
+computations only through the numbered statements. Each statement is an
+inequality between exact quantities: the explicit field of
+Section~\ref{base}, the trial functions, the Oseen kernel and rational
+constants. Sections~\ref{basecheck}--\ref{responsescheck} reduce each
+statement to finitely many tests. The programs, their inputs and the
+records of the full runs are in the folder \code{certificates} of the
+repository. Folder names below are relative to it. The families
+\code{exterior}, \code{linear} and \code{oscillation} lie in
+\code{certificates/certificates}, and the steady residual programs and
+the joint replay in \code{certificates/verified}.
+
+\emph{Exact data.} Stored binary numbers defining meshes, spline
+coefficients and trial polynomials are exact dyadic rationals. An angle
+stored as a fraction of a half-turn is multiplied by the mathematical
+$\pi$. Decimal constants in the text are rational numbers. We use the
+stored binary64 centre $\la_c$ in~\eqref{pencil} and in $h_\la,s$, and
+the exact decimal endpoints for the parameter intervals; the gap between
+the two at the ends of $I$ is treated in Section~\ref{endpoint}.
+
+Appendix~\ref{rounding} states the rounding model once. The table lists
+the folder and the size of the cover of each computation.
+
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Computation & Folder & Cover or size\\\midrule
+\ref{basecomp} & \code{verified/base} & 174 strips; 17\,378, 29\,082, 1\,490 cells; 72 charts\\
+\ref{conv} & \code{exterior/far3}, \code{exterior/tail} & 24\,972 targets, 26\,638 accepted leaves\\
+\ref{inf} & \code{linear} & $261\times72$ and $261\times78$ cells\\
+\ref{obs} & \code{linear}, \code{exterior/flux}, \code{exterior/serial} & 4\,283 records; 2\,304 and 40\,391 leaves\\
+\ref{boxes} & \code{exterior}, \code{linear/tools} & rational\\
+\ref{variation}, \ref{complexbound} & \code{verified}, \code{linear/tools} & $132\times538$ cells; rational\\
+\ref{separate}, \ref{extra} & \code{oscillation/proof} & harmonics 1--12, both parities; 23\,200 elements at $k=1$\\
+\ref{jet}, \ref{moving}, \ref{tight} & \code{oscillation/proof}, \code{oscillation/tools} & $536\times49$ cells; rational\\
+\ref{responsecomp} & \code{linear/runs/verified}, \code{oscillation/proof} & 215\,004 and 269\,576 cells\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The joint replay \code{verified/verify.py} rereads the complete records,
+reconstructs the exterior covers, repeats the exact coefficient test of
+Section~\ref{basecheck} and redoes every rational comparison for the
+lift, the fixed point, the mean, the rotation and the response. It
+requires that the three families use the same field, candidate, mode
+and mean data, byte for byte. The controls in \code{verified/controls.py}
+alter an index entry, an inertia count, a chart record, a codimension
+and a leaf count, and replace the third-derivative charge of the
+base program by a smaller one; each must be rejected. The input
+arrays are in the data deposit named in the introduction.
+
+Two polynomial bounds recur. For a polynomial of degree $d$ on
+$[-1,1]$, the maximum on $n>d$ Chebyshev zeros bounds the supremum
+after multiplication by $\sec(d\pi/(2n))$. Indeed, compose with cosine.
+The Bernstein--Szeg\H{o} inequality $T'^2+d^2T^2\le d^2\norm T^2$
+for the resulting trigonometric polynomial $T$~\cite{Rivlin} gives
+$T(\theta)\ge\norm T\cos(d(\theta-\theta^*))$ near a point $\theta^*$
+of maximum, and the nearest sample is within $\pi/(2n)<\pi/(2d)$. The factors multiply on rectangles, and
+the rule applies to norms of vector polynomials by fixing a norming
+functional at a maximum. Tensor Gauss quadrature of order $n$ integrates
+degrees through $2n-1$ in each variable; for piecewise polynomials on
+different meshes we integrate on the intersections.
+
+\section{The approximate flow}\label{basecheck}
+At large radius the separate terms of the differential equation
+have the wrong decay. We combine them before estimating.
+
+\subsection{Completion of the formula}
+In the spline of Section~\ref{base} the degree is twelve. On a
+radial span we use the union of all angular breaks of the active
+rows. With $\xi=\log r$, put $a=\sqrt{\la}/2$, $b=12/5$,
+$v=b\theta/t$, $y=av/b$. Write the exterior perturbation stream as
+$H+W$ and $q_b=tQ$. Subscripts $jk$ designate the coefficient of
+$t^j\xi^k$ and a single subscript $j$ retains the polynomial in
+$\xi$. In addition to the leading terms $H_0,W_0$ given earlier
+take, with $D_f=F^2/(4\pi\la^{3/2})$,
+\begin{align*}
+ H_1&=-D_f\sqrt{\pi/2}\cos(\theta/2),\\
+ H_j&=\Re\{\e^{-\ii j\theta/2}u_j A_j(\xi+\ii(\theta-\pi))\},
+ \quad 2\le j\le6,\qquad
+ u_j=\begin{cases}1&j\text{ odd},\\ \ii&j\text{ even},\end{cases}\\
+ W_1&=D_f\{\sqrt{\pi/2}\operatorname{erfc}(\sqrt2 y)
+           +\tfrac12\sqrt\pi\,\e^{-y^2}\operatorname{erf} y\},
+ & W_{21}&=s_f y\e^{-y^2}.
+\end{align*}
+Here $A_j$ is a polynomial of degree $\lfloor j/2\rfloor$. Its
+coefficients, the scalar $s_f$ and the Chebyshev coefficients below
+are stored polynomials of degree six in $h_\la/H_b$, $H_b=.02500000001$.
+The real part in $H_j$ acts on the basis before any complex
+extension of the coefficients. Put $Q=\la b W_v+J_b$. For the
+elementary terms use primes for $y$ derivatives and set
+\[
+ (J_b)_{10}=\la a^2 W_0'^2/2,\quad
+ (J_b)_{20}=\la a^2 W_0'(W_1'-F/(2\pi\la a)),\quad
+ (J_b)_{31}=\la a^2 W_0' W_{21}' .
+\]
+Apply the decreasing quintic cutoff from $\pi/4$ to $\pi/2$ to
+the elementary $W,Q$ after forming these expressions.
+
+The other $W_{jk}$ for $2\le j\le6$ and $(J_b)_{jk}$ for
+$3\le j\le6$ are sums $\sum_{n<95}c_nT_n(2v/9-1)$ on $0\le v\le9$.
+Unlisted entries are zero. Before cutting off, correct the value
+and second derivative of each polynomial stream profile at zero to
+\[
+ -H_{jk}(0),\qquad
+ b^{-2}[t^{j-2}\xi^k]\,\partial_\xi^2 H(\xi,0)
+\]
+by adding multiples of $(1+v^2)\e^{-v^2}$ and $v^2\e^{-v^2}/2$.
+Here the derivative is at fixed angle and includes differentiation
+of $t$. Include the initially zero profiles at orders seven and
+eight. The elementary exceptional coefficient already has the
+required data. Apply the decreasing quintic on $7\le v\le9$ to
+the adjusted profiles and polynomial $J_b$. In this part $W_v$
+includes differentiation of the cutoff. Harmonicity of $H$ now
+gives the two exact zero traces of stream and second angular
+derivative on the axis. At $\pi$ they vanish term by term.
+
+\subsection{Residual on a spline rectangle}
+On each cell of the common refinement of the active spline meshes put
+$\xi=\xi_c+h_xX$, $\theta=\theta_c+h_tT$ and $\la=\la_c+2H_bu$ with
+$|X|,|T|\le1$, $|u|\le1/2$ and $H_b=.02500000001$. The B-spline
+recursion with rational knot factors gives the local polynomials
+exactly. The residual~\eqref{rf} is a polynomial in $X,T,u$ times
+smooth factors, which are expanded through degree 19 with the first
+omitted term doubled as tail bound. All products are formed in the
+integer fixed point of A.1, each derivative with Lemma~\ref{onestep};
+discarded coefficients are charged by their absolute sums.
+
+For the inner dual norm write $r^2f=\bar F+\partial_\theta L_f$ in
+Cartesian components, with angular mean $\bar F$ and mean-zero
+primitive $L_f$. Radial integration from the wall and angular
+integration by parts give the two bounds
+\[
+ \sqrt{2\pi}\int\sqrt{\xi}\,|\bar F|\dd\xi,\qquad
+ \norm{L_f}_{L^2(\dd\xi\dd\theta)},
+\]
+combined in the Euclidean norm since they act on the radial and
+angular derivatives separately. Both are evaluated from Legendre
+coefficients, carrying the primitive across cell edges; subtracting
+the mean and the constant of integration costs at most one in $L^2$
+by Fourier expansion, and orthogonality gives the squared norms.
+These sums use upward rounding (A.2). Values are summed with weights
+$2^{-k}$ over parameter orders $k$, and $H_b\partial_\la$ with $k2^{-k}$,
+which is Cauchy's estimate on the circle $|u|=1/2$; $1/H_b<40$.
+
+In $O$ compare with lower bounds for the two positive denominators on
+each cell, taking the supremum of the numerator and the infimum of the
+whole denominator over the parameter interval separately. For the
+envelope first subtract the signed Oseen column $FEe_1$. With
+$T_b=\la r/2$ the scaled $K_0,K_1$ expansions through degree two in
+$1/T_b$ have errors at most $.08/T_b^3$ and $.11/T_b^3$ inside the
+common factor (Laplace integrals with the first omitted binomial
+remainder). For $\exp d$ approximated by $p$ the error is at most
+$\exp(\norm{d-d(0)}_1)(|p(0)-\exp d(0)|+\norm{D_ep-pD_ed}_1)$, with
+$D_e$ the Euler derivative.
+
+\subsection{The infinite strip and the join}
+Put $X=\partial_\xi+(y\partial_y-t\partial_t)/2$ on the formal series,
+$P=H+W$ and $Z=a^2W_{yy}+t^2X^2W$. The two expressions for $rf$ become
+\begin{align*}
+ t\{(X-1/2)Q-\la Z(\sin\theta/t+t XP)-aZ_y\},\\
+ aQ_y-\la Z(\cos\theta+ta P_y)+t^2(X-1)Z .
+\end{align*}
+Before taking bounds remove the coefficients of order below three
+and the logarithms at order three. This uses only exact identities:
+\[
+ W_0''+2yW_0'=0,\quad
+ (W_1''+2yW_1'+2W_1)'=-4D_f\e^{-2y^2},\quad
+ W_{21}''+2yW_{21}'+4W_{21}=0
+\]
+in the first expression, and in the second the cancellation of the
+highest profile derivative by $Q_y$, of the products by the three
+displayed $J_b$ terms, and $yW_0'''-2W_0''-2yW_0'+2y^2W_0''=0$. The
+identities extend to the doubled parameter disc by holomorphy.
+
+Beyond the spline, 72 compact charts cover the wake up to $v=9$.
+On a chart with inner radius $R$ the coefficients of $t^j\xi^k$
+carry $T^jl^k$ with $T=R^{-1/2}$, $l=\log R$, and are truncated above degree seven with the dropped
+products charged; division by $t^n$ costs $T^{-n}$ since
+$\exp(-(j-n)\xi/2)\xi^k$ decreases for $\xi\ge\log R>8$.
+
+Beyond the charts set $Y=\sqrt{\Re\la}\,v/4.8\ge1.008v$. On the
+doubled disc $|y|\le1.00001Y$ and $2.4<|a|<2.43$. For $tY\le1/2$ use the
+absolute coefficient norm with weights $1/Y,4Y$ for $t,\xi$; division
+by $t^3$ then costs $Y^3$, since $t^{j-3}\xi^k$ increases up to
+$t=\min(10^{-5/2},1/(2Y))$ where $\xi\le4Y$. With $|F|\le33.1$,
+harmonic coefficients below $10^6$, $10^9$ for either flat derivative
+of $H$, $2000Y^{1+d}$ for the elementary profiles through $d=3$
+derivatives and $6Y^2$ per application of $X$, the bounds for
+$Z,Z_y,XZ$ are $10^5Y^3,10^5Y^4,10^6Y^5$ and for $Q,Q_y,XQ$ are
+$10^6Y^2,10^6Y^3,10^7Y^4$, times $\e^{-Y^2}$. Both cancelled expressions
+are below $10^{17}Y^7\e^{-Y^2}$ after division, against
+\[
+ \frac{\la\Phi_i[\eta]}{t^5}\ge
+ \frac{23.44(10^5/6400)1.1(33.1)^2(.002836)5.2205}
+ {(1+10^{-5})^2(1+2.04Y^2)} .
+\]
+For the envelope the substitution error in the Bessel factors is
+$2t^2Y^4\e^{-.996Y^2}$ and the allowance $10^{12}Y^{10}\e^{-.996Y^2}$.
+If $tY>1/2$ then $1/t<2Y$, and a crude majorant
+$10^{50}Y^{40}\e^{-.4Y^2}$ suffices. Every majorant here is a polynomial
+times a Gaussian that decreases from its stated endpoint $Y\ge9.072$;
+it is evaluated there in ball arithmetic (A.3), giving residual ratios
+below $2.363\ten{-14}$ and $10^{-10}$ for the two tails.
+
+On the join $160\,000<r<500\,000$ with $D$ the far minus the inner
+stream and blend $\chi$, the flat Laplacian gains $2\chi'D_\xi+\chi''D$,
+its derivative $2\chi'D_{\xi\xi}+3\chi''D_\xi+\chi'''D$, and every
+quadratic product $\chi'D$ in the radial derivative. Beyond $v=9$ only
+the elementary profiles remain, and
+\[
+ \big[2000Y(1+1800Y+6Y^2+200)^2+10^6Y^2\big]\e^{-Y^2}<10^{-21}
+\]
+bounds $W$ through two flat derivatives and $q_b$. The extra velocity
+of the blend changes the envelope ratio by less than $6\ten{-6}$.
+
+\subsection{The records}
+The base programs give, for the stated constants,
+\[
+ \rho<6.147730\ten{-10},\quad \rho_w<4.237790\ten{-9},\quad
+ m<7.63\ten{-9},\quad m_a<2.297\ten{-9},
+\]
+and $|F|<33.01365$.
+On the spline alone the residual ratio is below $6.165\ten{-9}$; beyond
+$r_e$ it is below $1.001\ten{-10}$. The largest envelope ratio is
+$.987322$ ($.972855$ on the join). The parameter derivatives are below
+$2.122826\ten{-10}$ and $1.542597\ten{-9}$ inside, $7.104\ten{-8}$ in $O$
+and $4.01\ten{-9}$ beyond $r_e$.
+
+
+\section{An energy estimate by counting negative squares}\label{energycheck}
+Here is the comparison for Computation~\ref{inf}. A finite dimensional approximation
+of the inverse alone would leave open the possibility of a missed
+null vector. The calculation instead bounds a
+quadratic form from below on \emph{all} velocities.
+
+\subsection{The comparison form}
+Let $\la_b$ be the stored centre and $f_b$ the fixed reference
+disturbance in the energy calculation. On the rectangles in
+\code{data/extended.npz} use
+$\la_b r|C-f_b|\le D_b$. The comparison in \code{branch.py}
+takes a common refinement of both spline meshes up to $\xi=8.8125$.
+Extract Bernstein control points by the knot recurrence, subtract
+the constant orders before differencing adjacent points, and sum
+the five higher orders with weights $.02500000000001^k$. The
+lifts cancel. At a table break use both one-sided bounds. The
+maximum ratio to $D_b$ is below $.962836$.
+
+For a trial space $W$ of tests put $z=(u+w)/2$, $w\in W$, and
+\[
+ J=2a(u,z)-\norm z_V^2-\tfrac14\norm u_V^2.
+\]
+Divide by $\la/(2\la_b)$. The gradient terms are
+\[
+ (\la_b/\la)(\norm u_V^2+(\grad u,\grad w)-\tfrac12\norm w_V^2).
+\]
+The remaining terms are $2\la_b$ times
+\[
+ -\int u\cdot\partial_1 w+
+ \int_{D_{R_2}}\{(u\cdot\grad C)\cdot(u+w)
+             -(C\cdot\grad w)\cdot u\}
+ +\int_{r=R_2}(C\cdot n)u\cdot(u/2+w).
+\]
+Put $c\ge|1-\la_b/\la|$. In replacing the gradient prefactor
+by one subtract $1.5c\norm u_V^2+c\norm w_V^2$.
+For $d=C-f_b$, integration by parts in the original form leaves
+the volume tensor $d\otimes u+u\otimes d$ and its normal flux.
+Its trace-free part has squared length $2|u|^2|d|^2$.
+Since $2\norm{\operatorname{sym}\grad v}_2^2=\norm v_V^2$ on
+$V$, the volume error is bounded by
+\[
+ \tau_b\norm{u+w}_V^2+\tau_b^{-1}\int_{\xi<\log R_2}D_b^2|u|^2
+                   \dd\xi\dd\theta,\qquad \tau_b=1/16 .
+\]
+At $R_2$ subtract $2D_b(|u|^2+|u+w|^2)$ per unit angle, shared
+equally by the two adjacent cells. Denote the remaining gradient
+coefficients by $G_b=1-1.5c-\tau_b$, $2m_b=1-2\tau_b$ and
+$-K_b=-(1/2+c+\tau_b)$.
+
+\subsection{Test space and the exterior}
+Work separately on the upper half in each parity, with $R_b=10^6$.
+Compact tests have streams $rX$ on $1<r<R_b$ with tensor quintic
+splines $X$, clamped at the radial ends, with $X=0$ on the axis for
+symmetric velocities and $X_\theta=0$ for antisymmetric ones. In the
+antisymmetric space add $-F(\xi)e_\theta/r$ for $F=C_b',C_b$, where
+$C_b$ is the increasing quintic from $\log R_2$ to the next mesh line
+at distance at least $1.5$; these allow a change of the stream
+constant and a circulation at infinity. Their adjoint drift, after
+adding the gradient of $\la F\sin\theta/r$, is $\la F'e_2/r^2$, so the
+mixed terms involve only the transition. The last test belongs to $V$
+after cutting its stream at large radii, and its adjoint plane
+equation has a bounded compact source, so it is an admissible test.
+
+\subsection{Retained and omitted moments}
+Write $(a,b)$ for the polar components of $u$, so $a_\xi+a+b_\theta=0$
+in flat coordinates and
+\[
+ \norm{\grad u}_{2,D_{R_b}}^2=
+ \int(|\partial a|^2+|\partial b|^2-3a^2+b^2)\dd\xi\dd\theta
+                  -2\int_{\xi=\log R_b}a^2\dd\theta .
+\]
+Keep orthonormal Legendre moments through degree $p=5$ in each
+variable on cells and edges, the nonconstant divergence moments and
+the vertex values $Y$ of the stream divided by $r$; flux fixes the
+constant $a$ moment on vertical edges and
+$\int_0^h \e^s b(\xi_L+s,\theta)\dd s=Y_L-\e^hY_R$ the constant $b$
+moment on horizontal ones. For derivative moments $g$,
+$u_{ij}=\tfrac h2(d_{i-1}g_{i-1,j}-d_i g_{i+1,j})$ with
+$d_i=((2i+1)(2i+3))^{-1/2}$, so the omitted part of each block has
+norm at most $l=h(d_{p+1}+d_{p+2})/2$, or $h(d_p+d_{p+1})/2$ with both
+indices high. For volume terms $u^TNu+2u^Tg(w)$ with $N\ge-\sigma I$,
+subtract $l^2\norm{\Pi(NIu+g)}_2^2/\Gamma$ in each omitted block, with
+$\Gamma=G_b-.005-\sigma l^2$ less the trace charges; this completes the
+square in the omitted derivative. Traces on circles are charged with
+$|v(\text{end})|^2\le\zeta\norm{v'}_2^2+(1/\zeta+1/h)\norm v_2^2$, the extra
+edge moment with $.005$ of the flat $b$ energy, and every remaining
+$\Gamma$ is tested positive.
+
+The coefficients $rf_b$ and their scaled derivatives are interpolated at
+seven Chebyshev zeros per direction, with error
+$h^n2^{1-2n}\sup|f^{(n)}|/n!$ times the interpolation norm
+$1+(2/\pi)\log n$ in the other direction; derivative bounds come from
+spline differences. Products of separate degrees at most 13 use 14
+Gauss points.
+
+
+\subsection{Inertia}
+After the substitutions, add multiples of the divergence equations
+times linear forms and positive multiples of their squares. These
+vanish on the physical coordinates. Write the cell matrix with
+interior block $A$, off-diagonal $B$ and retained block $S_2$.
+Certify $A\ge\alpha I>0$ by subtracting a numerical square
+$PP^T$ and using absolute row sums on the residual from a scalar
+matrix. For any stored $Z$ and $E_b=B-AZ$ a lower bound after
+eliminating the interior is the symmetric part of
+\[
+ S_2-Z^TB-Z^TE_b-E_b^TE_b/\alpha .
+\]
+This follows by translating the interior variable and completing
+one more square.
+
+The program \code{linear/tools/branch.py} checks the spline archive
+and the Bernstein tube through $8.8125$ on the common refinement,
+including both traces at each break. The omitted moment, positive
+shifted block and Schur residual tests are required in every cell in
+each parity.
+Let $S_b$ denote the assembled lower form. The program
+\code{linear/tools/front.c} eliminates coordinates once all their
+cell occurrences have been assembled, with the signed rule of A.4;
+the second calculation applies the same rule to $-S_{b,WW}$. The
+unit triangular change to the signed squares shows that the negative
+count bounds the negative index above. Zero remaining dimension and
+nonzero pivots are required. The records \code{linear/runs/verified/even.txt} and
+\code{odd.txt} give
+\[
+\begin{array}{lrrrr}
+ &\text{mesh}&\dim W& S_b&-S_{b,WW}\\\hline
+ \text{symmetric}&261\times72&76504&76504&0\\
+ \text{antisymmetric}&261\times78&82794&82794&0 .
+\end{array}
+\]
+Thus the test block $S_{b,WW}$ of the lower form is negative
+definite. For the original form the same negative subspace follows
+directly from $J(0,w)=-\norm w_V^2/4$. Domination bounds its
+negative index from above. Maximising the lower form in $W$
+uses all its negative directions and leaves a nonnegative form. The maximiser is a fixed linear function of the retained
+coordinates, hence has the required coefficient bound. Combine
+the two parities before rescaling. For $u\ne0$ multiply $z$ by
+$2\norm u_V^2/(\norm z_V^2+\norm u_V^2/4)$. Since $J\ge0$ this
+gives both inequalities of Computation~\ref{inf}. Take zero for
+$u=0$.
+
+\section{The incident fields}\label{sourcecheck}
+We describe the tests for the first table of Computation~\ref{obs}. The distinction
+between an arbitrary incident field and one satisfying the return
+equation is important only in the sharper test on $I'$.
+
+\subsection{Source and trace}
+Write $a=y(0)$, $u=y-a$, $R=b_i$ and $L=\log R$. For the
+nonconstant part, integration by parts gives the bounds
+\[
+ B_y=\la\norm{|C||u|}_{2,D_R},\qquad
+ |h(\theta)|\le\la R(|C\cdot n|+|C|)|u|
+\]
+for the volume dual norm and the density on the circle per unit
+angle, respectively. The volume estimate uses the trace-free
+identity of Section~\ref{energycheck}.
+
+To retain cancellation in the constant part let $\psi$ be the
+disturbance stream, $\Psi$ the test stream and
+$Y=-\e^{-\xi}(\Psi_{\xi\xi}+\Psi_{\theta\theta})$.
+Its flat $L^2$ norm is the test energy norm. With $H_a=r a\cdot
+\grad\psi$ the functional divided by $\la$, up to overall sign,
+is represented in angular mode $n\ge0$ by
+\[
+ \mathbf1_{\xi<L}(H_a)_n+(H_a)_n(L) K_n(\xi).
+\]
+Indeed integrate the two stream gradients by parts and solve
+$-\Psi_n''+n^2\Psi_n=\e^\xi Y_n$ for the boundary derivative.
+For $\xi<L$ the kernels are $-\e^{\xi-L}$,
+$-(1+\e^{2(\xi-L)})/2$ and $-\e^{(n+1)(\xi-L)}/2$ for
+$n=0,1,n\ge2$, respectively. Beyond $L$ only the last case is
+nonzero, with kernel $\e^{-(n-1)(\xi-L)}/2$. For $n\ge2$ project
+off $\e^{-(n-1)\xi}$, the sole square integrable annihilator
+obtained by solving the homogeneous adjoint equation. This also
+gives the projection onto the span of the two radial trace kernels.
+The two coordinate forces have opposite parity. The entries below
+are bounds for their norms $S$ and trace projections $P$, to be
+combined in quadrature with factors $|a_1|,|a_2|$.
+\[
+ \begin{array}{c|rr|rr}
+ R&S_1&S_2&P_1&P_2\\\hline
+ 1600&33.24&324.9&28.5&104\\
+ 1800&33.31&333.22&28.47&108.78
+ \end{array}
+\]
+The computation \code{linear/tools/dual.py} integrates the reference
+coefficients and bounds the change by the rectangle bounds $D_b$
+in the volume and on the trace.
+
+Put $m_h=\norm h_1/\sqrt{2\pi}$ in angle, $N=100$ and
+$f_N=1/(4(N+1))$. The circle contribution has squared norm at most
+\[
+ C_y^2=f_N\norm h_2^2+
+ \left(L/2+3/4+\tfrac12\sum_{j=1}^N1/j-(2N+1)f_N\right)m_h^2 ,
+\]
+since mode $n$ gives Cartesian frequencies $1\pm n$ whose radial
+kernels have squared weights at most $1/(4|1\pm n|)$, mode one has
+weight $L/2$ at zero frequency and mode zero $1/2$ at frequency one.
+On $1<r<2$ the circle representer has gradient norm at most $.61m_h$.
+
+For $L_y$ use the $L^2$ norm $A_y$ of the trace-free part of
+$\grad L_y-\la(L_y\otimes(e_1+C)+C\otimes L_y)$.
+The bound used in \code{source.py} is therefore
+\[
+ B_y+\sqrt{S^2+C_y^2+2PC_y+A_y^2+2A_y(S+.61m_h)} .
+\]
+For symmetric data put $a_2=0$. The constant lift has squared
+gradient integral $495\pi|a|^2/7$ by integrating the quintic.
+For the remaining lift use $|y-a|\le r\sup_{r\le2}|\grad y|$
+and the corresponding stream bound obtained by radial integration.
+
+\subsection{Integration and return}
+The program \code{source.cpp} (A.2) bounds the centre, its change on
+the disc and the derivatives by integrating the kernel of
+Section~\ref{farcheck} against the two component bounds. Near a pole
+with radial gap $d$ the angular integral of the inverse distance over
+an interval of length $h$ is at most $2\operatorname{arsinh}(kh/(2d))/k$,
+$k$ the geometric mean radius times a lower sinc bound. All three
+source tables dominate the recomputed bounds with ratio below
+$.999210$. The distant source alone gives dual and gradient bounds
+$.000029$ and $.00000164$.
+
+For the improved return start with the local convolution bounds
+on $\gamma\eta$ on $1800<r<6400$. In the rectangle
+$1700\le x_1\le6400$, $|x_2|\le192$ use boxes of widths $100,2$,
+clipped to the annulus. Update the five upper bounds up to
+$x_1=6200$, $|x_2|=128$ by convolving the smaller of the current
+and initial bounds through $\la\Phi$. Retain the original bound
+elsewhere. In a displacement box $(m,n)$ a target box $(i,j)$
+can see the four source indices
+$\{i-m-1,i-m\}\times\{j-n-1,j-n\}$. Take their maximum, reflecting
+a negative second index $p$ to $-1-p$. The majorants have this
+symmetry even for nonsymmetric velocities. Induction proves every
+update since the source there is $-\la By$. After 24 steps take
+all boxes touching each integration cell. The directed run
+(\code{linear/runs/verified/boxes.txt}, 168\,340 polar groups and
+$10\,763\,344$ cells) gives $.003113164$ and $.001638433$, inside the
+improved entries $.00337$ and $.00169$.
+
+\subsection{Variation of the transport}
+For a measure on $0\le\xi\le L$ with angular marginal of mass $U$
+and density at most $m$, the squared embedding constant from $V$
+is at most
+\[
+ \frac U{2\pi}(L+1+\log(4\pi m/U)).
+\]
+Indeed the scalar Dirichlet Green kernel on the half-cylinder is
+\[\frac1{4\pi}\log((\cosh(\xi+\xi')-\cos\alpha)/
+(\cosh(\xi-\xi')-\cos\alpha))\] at angular separation $\alpha$.
+Bound it by $(L+\log(2\pi/|\alpha|))/(2\pi)$ and concentrate the
+density around zero to bound its row integral. The Schur test
+gives the assertion, applied componentwise in Cartesian coordinates.
+
+Take $L=\log R_2$, $b=\partial_\tau C(\tau)$ and
+$Q=23.49r\sup_{\tau\in I'}|\partial_\tau C(\tau)|$.
+Integrate $lB_b v$ against $z\in V$ on $D_{R_2}$. Both fields
+$b,v$ are solenoidal. The volume term pairs $l(b\otimes v+v\otimes b)$
+with $-\grad z$. The trace-free part of the tensor in parentheses
+has norm $\sqrt2|b||v|$ and
+$2\norm{\operatorname{sym}\grad z}_2^2=\norm z_V^2$ by zero trace
+and density. Thus the absolute value is bounded by
+\[
+ \norm{Qv}_{L^2(\dd\xi\dd\theta)}\norm z_V+
+ 2\int_{\xi=L}Q|v||z|\dd\theta ,
+\]
+where the two normal fluxes give the last term. Use the embedding
+above with $Q^2\dd\xi\dd\theta$ in volume and $Q\dd\theta$ at $L$.
+If the resulting squared bounds are $A,T$, the cost per unit
+$\norm v_V\norm z_V$ is $\sqrt A+2T$. For the additional field
+$Y$, use $|Y|\le Y_*$ and the square root of each mass on its
+side of Cauchy--Schwarz. Each mass is at most the corresponding
+displayed squared bound since $L+1>2\pi$.
+
+On each cell let $D_j$ bound the Euclidean length of the flat
+stream gradient at parameter order $j$, taking separate Bernstein
+maxima for its components. A majorant for $Q$ is
+$23.49\sum_{j=1}^5 j h^{j-1}D_j$, where $h$ is the stored upper
+radius $.02500000000001$. On the $132\times538$ grid
+\code{variation.py} includes the whole cell meeting the cut.
+The reported $\sqrt A$ and $T$ are below $11.602351201$ and
+$3.111322131$, so $\sqrt A+2T<17.824996$. This gives the uniform
+transport bound of Computation~\ref{variation}.
+
+For independent parameters drop the absolute Oseen column and retain
+$1.1(33.1)^2c_k/\sqrt{r_{\rm hi}}$ in $W_k$ units, with $.02\alpha_k$ added
+beyond $R_2$. For $v\ge9$ the packet estimate above leaves a tail below
+$40\cdot10^{10}Y^9\e^{-Y^2}<10^{-12}$. On the join add $\chi'D$,
+$2\chi'D_\xi+\chi''D$ and $\chi'D_\theta$ to the jets, $D$ the parameter
+derivative of the stream difference; there the $.02\alpha_k$ term alone
+exceeds $.0006$ in each row. The program \code{transport.py} gives the
+annular maximum $3.555094$ and far ratios including the join below
+$(4.157,8.168,6.226,6.548,5.527)$, which gives the bound 11. For the
+distant class both the dual and the gradient cost are at most $.0024$
+times their unreduced values.
+
+\section{Bounds on the Oseen integrals}\label{farcheck}
+We give the details of Computation~\ref{conv} and of the lower
+table in Computation~\ref{obs}. Files in this section are relative
+to \code{exterior}. For the moment the parameter ranges over
+$K_b=[2\,{\rm fl}(11.72),2\,{\rm fl}(11.745)]$, with nearest
+binary64 rounding.
+
+\subsection{Cancellation in the kernel}
+Write $s=|z|$, $(c,b)=z/s$, $t=\la s/2$, $q=t(1-c)$ and set
+\[
+ U=\e^{tc}K_0(t)/(4\pi),\quad V_1=\e^{tc}K_1(t)/(4\pi),\quad
+ Z=V_1-1/(4\pi t),\quad J_1=t(V_1-U).
+\]
+Here $K_j(t)=\int_0^\infty\e^{-t\cosh u}\cosh(ju)\dd u$.
+Then
+\[
+ E=U I+Z\begin{pmatrix}c&b\\b&-c\end{pmatrix}.
+\]
+Indeed the scalar convected fundamental solution is $2U$ by
+exponential conjugation of the modified Helmholtz equation (the
+logarithmic coefficient is $-1/(2\pi)$). The first column is
+$2Ue_1+\la^{-1}\grad(-\log s/(2\pi)-2U)$ by the Fourier formula.
+Symmetry and the trace give the rest. Differentiation yields
+\begin{align*}
+ s\partial_1 E_{11}&=(1+c)qU+(1-2c^2)Z,\\
+ s\partial_1 E_{12}&=b(qU+J_1-2cZ),\\
+ s\partial_1 E_{22}&=(1-c)qU-2cJ_1-(1-2c^2)Z,\\
+ s\partial_2 E_{11}&=-b((1+c)tU+J_1+2cZ).
+\end{align*}
+Divergence gives the last two entries. In particular one must
+subtract the two Bessel functions before estimating $J_1$.
+With $B=\e^{-q}/\sqrt{32\pi t}$,
+\[
+ 1-1/(8t)\le U/B\le1,\quad 1\le V_1/B\le1+3/(8t),\quad
+ 1/2-3/(8t)\le J_1/B\le1/2 .
+\]
+Substitute $w=t(\cosh u-1)$ in the integrals. The first ratio
+is the mean of $(1+w/(2t))^{-1/2}$ under the gamma law of shape
+$1/2$ and rate one. The third has an extra factor $w$.
+Integration by parts gives the second as the mean of
+$(1+w/(2t))^{1/2}$ at shape $3/2$. Tangents at zero suffice.
+
+For small arguments use
+\[
+ K_0(t)=\sum_{j\ge0}
+ (H_j-\log(t/2)-\gamma_E)(t/2)^{2j}/(j!)^2,\quad K_1=-K_0',
+\]
+where $H_j$ are harmonic numbers and $\gamma_E$ is Euler's constant.
+The equation $(tK_0')'=tK_0$ gives the recursion and the integral
+fixes the constant. For example the difference between the
+integrals with $\cosh u$ and $\e^u/2$ tends to zero by the bound
+$t\e^{-u}/2$. In the table calculation the scaled functions are
+continued backwards using this differential equation. The
+series tails are bounded by geometric sums, also after
+differentiation. The check \code{far3/table_exact.py} encloses
+the table generation errors, allowing amplification $2^{18}$.
+For a bound directly at the pole put $X=t\e^t K_0$,
+$Y=t\e^t K_1$, $k=\sqrt{\pi t/2}$. Then
+\[
+ \sqrt{2\pi}t/\sqrt{1+4t}\le X\le k,\qquad
+ 1-2k/3\le(Y-1)/t\le1.
+\]
+Use Jensen's inequality, $Y(0+)=1$ and
+$1-X\le Y'=Y-X=\int_0^\infty\e^{-w}\sqrt{w/(w+2t)}\dd w\le1$.
+Thus $4\pi Z=\e^{-q}(Y-1)/t-(1-c)(1-\e^{-q})/q$ is regular
+as a function of direction at the pole.
+
+\subsection{Integration on bounded ranges}
+The two polar systems are centred at zero and at
+$x$. A smooth partition uses the second around the kernel pole,
+vanishing before it reaches the inner source circle. In the first
+system split off a strip of width $d_{\min}/64$ there, where
+$d_{\min}$ is the lower target distance. Integrate the factor
+$(|y|-R_1)^{-.6}$ explicitly. In the second system the Jacobian
+cancels the gradient pole. The remaining logarithmic singularity
+has primitive $s^2(\log s-1/2)/2$ with the area factor.
+For the smooth cells the test integrates a centred affine
+expansion, bounding its remainder by interval differentiation.
+Equivalently, in each coordinate with half-width $a$ the cost in
+the average is at most $a^2\sup|f''|/6$. At a change of active
+formula take a range or a first derivative bound on the pieces.
+The target coordinates and $\la/2$ also range over intervals.
+The absolute values are taken inside the source integral.
+The codes sometimes reflect the wake axis, which just changes
+signs in the component formulae.
+
+The cell programs \code{far3.cpp} and \code{near3.cpp} use binary64
+with outward widening and their own enclosed elementary functions
+(A.2); the scaled Bessel functions are interpolated from tables at
+9\,217 nodes whose entries, including the cancellation in the fourth,
+are checked in exact integer arithmetic by \code{table_exact.py}, and
+the interpolation error is charged separately. A target rectangle is
+accepted only if every row is strictly below its cap. An exact
+rational checker then reads the dyadic results of all accepted
+leaves, adds the first-band correction, and proves that the accepted
+rectangles cover each target with no gap. There are six coverage
+tests:
+\[
+\begin{array}{lll}
+ \text{target radii}&\text{cap}&\text{leaves}\\\hline
+ r_b\text{ to }1600.00501&(.170,.238,.161,.010,.088),\ .281\text{ with }\gamma&149\\
+ r_b\text{ to }6400&Q_k,\ .92\text{ with }\gamma&15\,621\\
+ 6400\text{ to }10^{11}&Q_k&4\,216\\
+ r_b\text{ to }1601,\ |y|\ge R_e&.0006&581\\
+ 1601\text{ to }6400,\ |y|\ge R_e&.0024&966\\
+ 6400\text{ to }1.07\ten{15},\ |y|\ge R_e&.15&5\,105
+\end{array}
+\]
+Here $r_b={\rm fl}(1600.005)$ and $R_e=5\ten6$. In all, 24\,972 targets
+are covered; the smallest absolute margin below a cap is
+$2.702313806\ten{-6}$, and the endpoint increase from $K_b$ to $I$ is
+below $10^{-9}$. Removing a rectangle or lowering a cap makes the
+checker fail. The 180 local bounds in \code{runs/local_rows.txt}
+are checked to tile the full radial and angular grid of
+\code{row_bounds.py}. The observations of Computation~\ref{obs} read
+the same 180 bounds and use them only as the caps $Q_k$ proved by the
+second and third tests above. The floating-point sweep that proposed
+these bounds is not used.
+
+\subsection{The open strip at the inner circle}
+Set $\delta=r_b-1600$, $D_*=.005000000001$ temporarily in this
+paragraph. For $0<d\le\delta$ first take sources at distance
+$v=|y|-1600<\delta$. Bound the two densities by $P_i+Q_iv^{-.6}$
+on angular cells. In this strip $v^{.6}p_v\le13.26$, whereas
+$p_d\ge318$ in the denominator. For arc difference $l=1600\Delta
+\theta$ with $|l|\le a=.08429$ the distance exceeds
+$\sqrt{(d-v)^2+(.99999999l)^2}$ and $t<1$. On $200\times400$
+rectangles in $(t,c)$ the small argument formula above gives
+$.169$ for $s$ times either axial column length or transverse
+entry. Use degree 20 for $(1-\e^{-q})/q$, with error
+$2^{21}/22!$. For $p=0,.6$, the integral of $v^{-p}/s$ in
+$\dd l\dd v$ is at most
+\[
+ \frac{2D_*^{1-p}}{.99999999(1-p)}
+ \left(4.22+\frac1{1-p}+\frac{(1-p)D_*}{4(2-p)a}\right).
+\]
+Integrate first in the arc coordinate $l$, then rearrange in $v$
+against $v^{-p}$; this gives the decreasing bound $2\operatorname{arsinh}(2a/v)/.99999999$.
+Allow the Jacobian $1+D_*/1600$. On the rest use the positive
+lower distance and the exponential and potential bounds above.
+The program \code{strip_direct.cpp} (A.2) uses $393(1+2\cdot506)$
+cells and gives less than $.11,.003$ in rows 2 and 3, allowing
+also the ratio of $\gamma$'s.
+
+For $v\ge\delta$ dilate both variables by
+$u=(1600+d)/r_b$, mapping the target back to $r_b$. The parameter
+of the new kernel is $u\la$. The shift below $K_b$ is less than
+$.0000733$. Section~\ref{endpoint} gives a factor $1.39$ for
+the ring bounds $.161,.010$ and $.281$ (the last with $\gamma$)
+from the 149-cell test. To compare the powers put $a_0=d/\delta$.
+Then $v'=(v+\delta(1-a_0))/u$. If $v'\le.05$ the cost is at most
+$((2-a_0)/u)^{.6}$. If $v'>.05$, then $v>.05u-\delta(1-a_0)>.0449$
+whether or not $v$ lies above $.05$, and
+$v/v'=u/(1+\delta(1-a_0)/v)\ge1-.113(1-a_0)$; with logarithmic slopes
+of modulus at most one for each power product, also across the
+break at $.05$, the cost is at most $1/.887<2^{.6}$. The factors involving $L$ are
+unchanged. The exponential ratio through $120000$ costs at most
+$1.000021$ and the remaining powers of $u$ at most $1.00004$
+by substitution. This gives $1.517$ overall. In row 2 the
+denominator contributes $a_0^{.6}$, so $a_0(2-a_0)\le1$ and
+$a_0^{.6}\le1-.6(1-a_0)$ absorb either case and reduce the factor
+to $1.0001$.
+Thus the full ratios are below $.34,.028$, and the weighted
+ones below $.71$. Row 4 follows by divergence. For the distant
+source alone the dilated estimate is $1.517\cdot.00085<.0024$.
+
+For values integrate along a radius from the ring. The ring
+bounds are $.170,.238$ and $.281$ with $\gamma$, up to $10^{-9}$.
+The value weight changes by a factor at most $1.00001$ in this
+direction. Integrating the derivative weights with
+$\int_0^\delta v^{-.6}\dd v=\delta^{.4}/.4$ gives multipliers
+$.115,.177$ on rows 2 and 3 for the first value and $.21$ on
+row 2 for the second, by divergence. Allow another $1.000005$
+for $\gamma$. This gives $.34$ and $.92$ as required.
+
+
+\subsection{Beyond the last circle}
+Write $S(z)=1+\la(|z|-z_1)$. Each exponential term of the kernel is
+bounded by a constant times $s^{-n}q^j\e^{-q}$, using $b^2\le2q/t$ and
+the quadratic Taylor remainders of the gamma means above; the
+potential term is a polynomial in the direction cosines times $s^{-1}$
+or $s^{-2}$. For the first column at $\la=25$, $s\ge800$, division by
+$W_k$ gives $(.063896,.0063742,.061782,.35036,.061773)$, since the
+radial powers after division are nonincreasing. Dilation by
+$\mu=\la/25$ costs $\mu^{j_k-a_k}$, and $\widehat w_k/W_k\le
+(2.32,.256,2.406,12.967,2.419)_k$ on $O$. The remaining elementary
+bounds of Computation~\ref{conv} follow by splitting at $6400$,
+$121\,600$ and $R_e$.
+
+For $r\ge1.07\ten{15}$ and $|y|\ge r/8$ bound the sources, divided by
+$G_\infty=R_e/R_2$, by multiples of $W_c(y)=(1+|y|)^{-2}/S(y)$. Use
+$S(x)\le S(y)+S(z)$ or $S(x)\le S(y)S(z)$ with
+$q^j\e^{-q}\le C_{j,h}S(z)^{-h}$,
+$C_{j,h}=\sup_{v\ge0}v^j(1+2v)^h\e^{-v}$, split at $|z|=r/2$ and
+$|z|=1/2$, and integrate in angle with
+$\int S^{-1}\dd\theta\le2\pi/\sqrt{2\la s}$ and
+$\int S^{-1/2}\dd\theta\le2\pi\operatorname{arsinh}(\sqrt{2\la s})/\sqrt{2\la s}$.
+The transverse derivative uses the curl and $\partial_1E_{21}$. For
+$R_e\le|y|<r/8$ sum the mass in shells of ratio $1.15$ up to $10^{13}$
+and by one integral beyond, comparing $\sqrt{S(x)}$ and $\sqrt{S(z)}$
+along the segment with $|\grad\sqrt S|\le\sqrt{\la/(2|z|)}$. The
+resulting upper bounds $.08561,.01700,.02531,.12597,.02030$ complete
+the estimate $.15$ for distant sources.
+
+It remains to add $1600<p=|y|\le R_e$ for $r\ge10^{11}$. With
+$\dd\nu=\la\sum_i\Phi_i[\eta]\dd y/G_\infty$, the source envelopes and
+$\int S^{-1}\dd\theta\le.92/\sqrt p$ give total mass $<1.65$ and
+$\int b_0^2y_2^2\dd\nu<.83$, $b_0^2=\la/(2L_0)$, $L_0=10^{11}-R_e$.
+Shifting first horizontally and then vertically,
+\[
+ \int W_k(x-y)/W_k(x)\dd\nu\le1.001(1.001\sqrt{1.65}+\sqrt{.83})^2<4.86 .
+\]
+Both columns cost at most $.08\alpha_kW_k$ at these distances, by
+$|E_{22}|\le.008W_1$ and $|\partial_1E_{22}|\le.12W_2$, and
+$.08\cdot4.86+.15<.55$. This holds also with $\gamma$, whose target
+value is one.
+
+\subsection{A loose comparison for complex parameters}
+For Section~\ref{vary} put $\sigma_y=1+|y|-y_1$ and $p=|y|$. With the
+weights at parameter one, convolution of
+$(1+p)^{-2}\sigma_y^{-1}(1+(p-1600)^{-.6})\mathbf1_O$ against $W_k(x-y)$,
+replaced by $1/|x-y|$ when $|x-y|<1$, costs at most $10^6W_k(x)$. The
+mass is below 100; dyadic rings near the pole cost below 6000 since
+$\sigma_x\le3\sigma_y$ there; on $1\le|x-y|\le r/2$ subadditivity gives
+$2\sigma_x^{-b_k}$ and $p\ge r/2$; for $|x-y|\ge r/2$ either the mass
+suffices or $\sigma_z\ge1+(x_2-p\sin\theta)^2/(6r)$ and the angular
+measure of $|x_2-p\sin\theta|\le u$ is at most $16\sqrt{u/p}$.
+Restoring the target parameter costs at most 24.
+
+The constants of this subsection and the last are evaluated by
+\code{tail_phi.py}, \code{tail_constants.py} and \code{tail_cut.py}
+in \code{exterior/tail} with interval arithmetic (A.2).
+
+
+\section{Observations of the inner solution}
+\subsection{Two kernel norms and the incident fields}
+Integrate in $w=x-z$. If $Y=\sup_{|z|\le2}|\phi_x(z)|$, then
+$|\phi_x-L_{\phi_x}|\le|\phi_x|+rY|\chi'|$, which costs $3.6983Y$ in
+$L^4$ and $1.3111Y$ in the half weighted norm. For target radii
+$[r_0,r_1]$ enlarge the target sector by $\arcsin(R_1/r_0)$, split it
+into 64 sectors and use, at angular distance $a$,
+\[
+ \max(r_0-R_1,(r_0^2-R_1^2)/b)\le|w|\le b,\qquad
+ b=r_1\cos a+\sqrt{R_1^2-r_0^2\sin^2a},
+\]
+on radial pieces of ratio at most $1.1$. For the weighted square, at
+most $2\pi((1+\log l)^{-1}-(1+\log h)^{-1})$ of the squared weight lies
+between source radii $l$ and $h$; allocating it to cells in decreasing
+order of the kernel bound maximises the sum. Near the circle split off
+$|w|<.01$, where $w\cdot x/|x|\ge h$ and the integrals of
+$|w|^{-4},|w|^{-2}$ are at most $\pi/(4h^2)$, $\pi\log(.01/h)$. Beyond
+$10^7$ use suprema on the translated disc, the shift of
+$|w|-w_1$ being at most
+$R_1\min\{2,2\arcsin\sqrt{s(x)/(2|x|)}+\arcsin(R_1/|x|)\}$. The serial
+program (A.2) on $40\,391$ leaves gives $805.5939722$ and
+$.1799951696$.
+
+For the incident functionals bound each component of $\la By$ outside
+the lift by $23.49(|C|g+|(\grad C)_{i\cdot}|V)$ with the local gradient
+and velocity bounds $g,V$ of Section~\ref{sourcecheck}, and integrate
+against each absolute kernel entry. For a cell of radial width $h$ and
+$v=a\sqrt{p|x|}\max(.63661,1-\Delta^2/24)$ the mean reciprocal
+distance is at most $\operatorname{arsinh}(v/h)/v+\operatorname{arsinh}(h/v)/h$.
+On the wall annulus, with $A=|y(0)|$ and $Y,J$ bounds for the kernel
+and its gradient on $r\le2$, the lift and complement norms follow by
+polynomial integration and the product rule. The program
+\code{flux/incidents.cpp} (A.2) covers 18 shells with 4\,253 tests and
+2\,304 leaves and gives $.03$, $.9$ and $.00216$ for the distant class.
+
+\subsection{A test field and a flux}
+The remaining estimate is $d(\ell_x)\le24.25\eta_k/\beta_k$. Use a
+compactly supported solenoidal test $z$ with piecewise polynomial
+stream. On the log cylinder put $D=(\partial_\xi,\partial_\theta)$,
+$Q$ the frame of radius and tangent, $Z=z+L_{\phi_x}$ and
+$P=\mathbf1_{r<R_1}\phi_x-\mathbf1_{r<R_2}Z$. Then
+$\ell_x(u)-a(u,z)=\int(M:Du+f\cdot u)$ in flat measure with
+\[
+ M=-DZ+\la r(P\otimes Q^TC-Z\otimes Q^Te_1),\qquad
+ f=\la r^2(\grad C)^TP.
+\]
+Subtract a matrix flux $F$ with matching normal components. Since
+$Du:Q=0$, with $\Pi A=A-(A:Q)Q/2$,
+\[
+ d(\ell_x)\le\norm{Dz}_2+
+ 2\{\norm{\Pi(M-F)}_2+2\norm{\xi(f-\diver F)}_2\}
+\]
+by the one-dimensional Hardy inequality. On each cell the flux is
+built from its four side integrals plus the primitives of the desired
+divergence, which preserves normal traces and gives exactly the
+proposed divergence. The angular tests use common Bernstein weights of
+degree five; parameter variation rescales the flux by $\la/\la_c$ at
+relative cost $.0011$.
+
+\subsection{From charts to the entire observation region}
+The infimum defining $d$ is a seminorm, so it suffices to bound a real
+component after rotation. For $1600<r\le1660$ use horizontal lines in
+the wake and interpolate between sampled bounds $C_j$ at distances
+$x_j$ by a Blaschke product in $w=(\zeta^\nu-x^\nu)/(\zeta^\nu+x^\nu)$,
+$\nu=6/5$, on the sector $|\arg\zeta|\le5\pi/12$, where the distance
+function has real part at least $(\cos\sigma-.05)(S^2+|\zeta|^2)$. The
+residue theorem gives
+\begin{align*}
+ &\sum_j C_j|\Psi(x_j)|(1-w_j^2)
+    \prod_{i\ne j}\left|\frac{w_i}{\tanh((\nu/2)\log(x_i/x_j))}\right|\\
+ &\quad+\prod_j|w_j|\frac{2\nu}{\pi}
+   \int_0^\infty H(t)(t/x)^a\frac{(t/x)^\nu}{1+(t/x)^{2\nu}}\frac{\dd t}{t}
+\end{align*}
+for a multiplier $\Psi=(\zeta/x)^a$ and a ray bound $H$; a term
+$Ct^{-b}$ integrates to $Cx^{-b}/\cos(\pi(a-b)/(2\nu))$.
+
+Beyond 1660 split off the potential, expanded geometrically with
+separately tested harmonic functionals up to order 120 and a uniform
+bound beyond. The exponential part solves $(-\Delta+\la\partial_X)u=0$
+in the target and tends to zero, so the maximum
+principle propagates a majorant from a starting circle. The barriers
+are positive sums of constants, $(1+2w/a)^{-m}$ with $w=\la(r-X)/2$,
+$a\ge1$, $0\le m\le1$, and reflected pairs
+$((R-c)/\varrho)^s\e^{-\la(\varrho-X+c)/2}$, $\varrho^2=(X-c)^2+(y-e)^2$, $s=.499$,
+on which the operator is a positive multiple for $\varrho\ge12$. The 110
+exponential records on eleven circles give the boundary comparisons.
+The charts join along closed radial spans, $29,29,45,34$ for rows 0
+to 3, up to $10^9$; row 4 follows from divergence. Beyond $10^9$ the
+kernel bounds on the translated disc are $Y=.000202$ and $J=4\ten{-7}$
+relative to $\eta_k$, and the zero witness gives
+\begin{align*}
+ &23.49\{(18+10\sqrt{\log1600})Y+65.24\sqrt{7500\cdot18}\,J\}\\
+ &\quad+B+23.49\{2.85\cdot10.5Y+1.85\sqrt{2\log2-.75}\,B\}<.84,
+\end{align*}
+$B=33.46Y+3.1J$. The flux programs (A.2) and an exact checker of the
+union of charts verify the table of Computation~\ref{obs}.
+
+\subsection{Decimal endpoints}\label{endpoint}
+The gap from either end of $I$ to $K_b$ is below $2\ten{-15}$. On
+$l=c+ht$ take the Bernstein ellipse of parameter 950. For an analytic
+function bounded by $B$ there put $E(r)=2B(r/950)^{n+1}/(1-r/950)$. If
+its real bound on $K_b$ is $a+b|l-\la|$, $y=|\la-c|/h>1$ and
+$r\ge y+\sqrt{y^2-1}$, the extrapolated bound is
+\[
+ aT_n(y)+bh(y^2-1)U_{n-1}(y)+E(r)+T_n(y)E(1),
+\]
+since the Lobatto cardinal values alternate in sign outside the
+interval, with absolute sum $T_n(y)$ and first absolute moment
+$(y^2-1)U_{n-1}(y)$. For the convolutions freeze signs, directions and
+weights; each weight changes by at most the ratio of parameters, whose
+fourth power is at most $1+.18|l-\la|$. Use $B=10^{30}$, $n=14$,
+$r=1.000001$, and for the strip shift $n=11$, $r=1.08$, giving a
+multiplier below $1.377$ and additive error below $.00002$. For
+observations take witnesses $z_j$ at the nodes and use
+$\sum L_j(l_j/\la)z_j$; the cost per node is at most $1+.18|l_j-\la|$,
+and degree 16 with the majorant $10^{37}$ gives the $10^{-6}$ additions.
+The majorants are those of Computation~\ref{complexbound}. The programs
+\code{close_split.py} and \code{close_interval.py} evaluate the
+extrapolation in exact rational arithmetic (A.5); the latter includes
+the $10^{-9}$ addition to the convolution and the $10^{-6}$ additions to
+the five observations on the closed decimal interval.
+
+
+\section{Spectral comparisons}\label{spectest}
+All files in this section are in \code{oscillation}. We explain
+first how a finite matrix can bound the number of small singular
+values on the infinite domain. We then use this information twice,
+with different trial functions, to locate the zero and to approximate
+its null vectors.
+
+\subsection{A finite rank correction}
+Use the half-plane, multiplying a restriction by $\sqrt2$ to
+preserve norms. In this subsection $A$ denotes the centre of
+\eqref{pencil}, at $\widehat\mu=\ii\omega$, $\omega=8.5561k$, $\la=\la_c$,
+$g=0$. Write $U_b=e_1+C(\la_c)$, $d=(1+\delta^2)^{1/2}$.
+With $E_b=\mathrm{sym}\,\grad U_b$ put
+\[
+ m=\delta\omega-\frac{\delta^2\la_c^2}{4\eta}|U_b|^2
+                         -\frac{\delta\la_c}2|\curl U_b|.
+\]
+Then
+\[
+ \Re[(1-\ii\delta)\dual{Av}{v}]\ge
+ (1-\eta)\norm{\grad v}_2^2+
+ \int_\Om(m|v|^2+\la_c E_bv\cdot\bar v).
+\]
+Indeed drift is skew, so costs at most
+$\delta\la_c|U_b||\grad v||v|$ before Young's inequality. The
+antisymmetric part of the other term costs the curl term in $m$.
+
+The parameters of the test are as follows. Use the stored numbers
+for $\delta=2\vartheta\eta\omega/\la_c^2$,
+$\kappa=\delta\omega-\delta^2\la_c^2/(4\eta)$, using
+$\vartheta=1/2$ for $\kappa$ alone in the first row. No equality
+between independently rounded numbers is required.
+\[
+\begin{array}{c|ccccccc}
+ k&\eta&\vartheta&c&h_{\max}&\theta&l_g&l_m\\\hline
+ 1&.35&1&.30&.03901&.023&.026&.0075\\
+ 2\text{--}11&.35&.5&.30&.02501&.008&.010&.004\\
+ 12&.45&1&.45&.02501&.008&.010&.008
+\end{array}
+\]
+Put $\rho=.014$, $n=.000382+.10343h_{\max}+.0012501$ in
+the first row and $\rho=0$, $n=.002511k$ elsewhere. Define
+\begin{align*}
+ D_c&=66.5\la_c(8\kappa)^{-1/4}(2\ten{-7}+\rho\,2\ten{-5}),
+ &D&=h_{\max}/(\la_c-h_{\max})+D_c,\\
+ W&=.32 h_{\max}+\la_c(2\ten{-6}+\rho\,10^{-4}),
+ &M&=W+n/\sqrt\kappa .
+\end{align*}
+Then, with unmarked norms in $\V_\kappa$,
+\[
+ |\dual{(\mathcal L-A)x}{w}|
+ \le(D\norm x+M\norm x_2)\norm w .
+\]
+Use the trace-free estimate of Section~\ref{cross} on each real
+coefficient, the inner fourth norm for $D_c$, the outer supremum for
+$W$, and $|\widehat\mu-\ii\omega|\le n$. The terms containing $\rho$ in
+the velocity errors are spare for frozen $g$. For $|h_\la|\le.04$ the base programs give
+$\la_c\norm{\delta C}_\infty\le.32|h_\la|$ from the sums of absolute
+Taylor terms (Computation~\ref{extra}).
+In the rotated real part subtract $dD_c\norm v^2$ and
+$l_g\norm{\grad v}_2^2+l_m\norm v_2^2$. The last two coefficients
+cover $d(D-D_c)+\theta$ and $d^2W^2/(4\theta)$ plus $dn$ in the
+first row or $\delta n$ for purely imaginary frequency changes.
+
+On a rectangle in $(\xi,\theta)$, now using $\theta$ for angle,
+set $N=r^2[(c\kappa+l_m-m)I-\la_c E_b]$. Off the mesh,
+$r\ge17000$, the exterior bounds give $N\le0$. Inside use flat
+measure and project Cartesian components onto tensor polynomials
+by $P$. With $\bar N$ the cell mean, $u$ an upper bound for the
+largest eigenvalue and $\tau_c>0$, orthogonality gives
+\[
+ \int Nv\cdot\bar v\le
+ \int [N+(N-\bar N)^2/\tau_c]Pv\cdot\overline{Pv}
+                  +(u+\tau_c)\norm{(1-P)v}_2^2 .
+\]
+Let the cell have sides $a$ in $\xi$ and $b$ in $\theta$, with
+projection degrees $j$ and $j'$. For $m\ge0$ let
+\[
+ M'_m=\inf\Big\{\int_0^1|v'|^2\Big/\int_0^1|v-\Pi_mv|^2\Big\},
+\]
+the infimum over $v\in H^1(0,1)$ with $v\notin P_m$, where $\Pi_m$
+is the $L^2$ projection onto polynomials of degree at most $m$.
+Then
+\[
+ \norm{(1-P)v}_2^2\le\max(a^2/M'_j,\;b^2/M'_{j'})\norm{\grad v}_2^2
+\]
+on the cell. Indeed, with $P=\Pi_\xi\Pi_\theta$,
+$v-Pv=(v-\Pi_\xi v)+\Pi_\xi(v-\Pi_\theta v)$; the second term lies
+in the range of $\Pi_\xi$ and the first is orthogonal to it, and
+$\Pi_\xi$ contracts, so $\norm{v-Pv}^2\le\norm{v-\Pi_\xi
+v}^2+\norm{v-\Pi_\theta v}^2$. On each line scale to $(0,1)$,
+apply the definition of $M'$, and integrate over the other variable.
+Charge the derivative squared with $(u+\tau_c)_+$ times this
+constant, within $1-\eta-c-l_g$.
+
+The constant $M'_m$ is not the Poincar\'e constant $M_m$ of
+functions orthogonal to $P_m$: the projection does not contract the
+derivative, and $M'_m<M_m$ for $m\ge2$ ($80.763$, $132.870$,
+$195.325$ against $87.863$, $150.894$, $225.505$ for $m=2,3,4$).
+We use the following bound. $M'_0=\pi^2$, since $v-\bar v$ is
+orthogonal to constants and has the derivative of $v$. For $m\ge1$,
+if the spherical Bessel functions $j_{m-1}$ and $j_m$ have no zero on
+$(0,X]$, then $M'_m\ge4X^2$. Proof: let $V$ be the Volterra
+operator $w\mapsto\int_0^xw$. Since $v=v(0)+Vv'$ and $(1-\Pi_m)1=0$,
+$1/M'_m$ is the largest eigenvalue $\sigma>0$ of the compact
+self-adjoint operator $V^*(1-\Pi_m)V$. For an eigenfunction $w$, the
+function $v=Vw$ is of class $C^2$ and $\sigma v''=-(1-\Pi_m)v$ on
+$(0,1)$. The reflection $x\mapsto1-x$ commutes with $\Pi_m$ and with
+$d^2/dx^2$, so we may take $v$ even or odd about $t=x-\frac12$ with
+$(1-\Pi_m)v\ne0$. Put $k=\sigma^{-1/2}$ and let $q\in P_m$ solve
+$q''+k^2q=k^2\Pi_mv$; $q$ has the parity of $v$. Then $v=A\cos kt+q$
+or $v=B\sin kt+q$ with $A$ or $B$ nonzero, and applying $\Pi_m$
+gives $A\,\Pi_m\cos(k\cdot)=q''/k^2\in P_{m-2}$ (likewise for the sine).
+So $\cos(k\cdot)$, respectively $\sin(k\cdot)$, is orthogonal to the
+Legendre polynomial $P_d(2t)$ of the largest even, respectively odd,
+degree $d\le m$, and $d\in\{m-1,m\}$. Since
+$\int_{-1/2}^{1/2}e^{\ii kt}P_d(2t)\,dt=\ii^dj_d(k/2)$, this means
+$j_d(k/2)=0$, hence $k/2>X$ and $M'_m=k^2>4X^2$. The program
+\code{proof/projpoinc.py} proves in exact rational arithmetic that
+$j_{m-1}$ and $j_m$ have no zero on $(0,X_m]$ with $X_m$ just below the
+first zero of $j_{m-1}$, which gives the lower bounds $9.869604$,
+$39.478417$, $80.762914$, $132.869847$, $195.324774$ for
+$m=0,\dots,4$, and lower bounds for $m\le8$ in the same way; a control with $X_m$ slightly above that zero is not
+proved. The first and second harmonics use degree four in $\xi$ on
+some cells, the third harmonic degree two, and the others degree at
+most one.
+
+Factor the positive part of the resulting moment matrices into
+rows $\Lambda$, allowing a loss $\gamma\norm v^2$ for matrix
+errors and any discarded directions. This gives
+\begin{equation}\label{rotate}
+ c_0\norm w^2\le\Re[(1+\ii\delta)\dual{\mathcal L^* w}{w}]
+             +|\Lambda w|^2,\qquad c_0=c-\gamma-dD_c .
+\end{equation}
+Adding the finite rank term to the rotated form gives an isomorphism
+by Lax--Milgram. This proves the index assertion.
+
+\subsection{A test of the rank}
+Write $D_f=(\partial_\xi,\partial_\theta)$ and $L_f=D_f^2$
+for the flat gradient and Laplacian. A functional on tests with
+stream $\chi$ can be represented by
+$\int(bL_f\bar\chi+a\cdot D_f\bar\chi)$. Its squared dual norm is
+bounded by
+\begin{equation}\label{stressrep}
+ \norm{r(b+H)}_2^2+\kappa^{-1}\norm{a+D_f H+D_f^\perp p}_2^2
+\end{equation}
+in flat measure, for compactly supported $H,p$ of class $H^1$
+up to the wall. Their contributions vanish by integration by parts
+since $D_f\chi=0$ there. The test norm squared is
+$\norm{r^{-1}L_f\chi}_2^2+\kappa\norm{D_f\chi}_2^2$ by the curl
+identity. For $A$ acting on a stream $\psi$, with $\Psi$ the
+stream of $U_b$, take
+\[
+ b=r^{-2}L_f\psi,\qquad
+ a=\ii\omega D_f\psi+\la_c r^{-2}
+                 (L_f\psi D_f^\perp\Psi+L_f\Psi D_f^\perp\psi).
+\]
+This follows by removing a gradient from the two convection terms.
+
+For each row choose $w_j$ and a representation of
+$\Lambda^*e_j-Aw_j$. Form the Gram matrix of the two features
+in \eqref{stressrep} augmented by $.2w_j$ in $\V_\kappa$ and
+$.15w_j$ in $L^2$. Suppose on a subspace of codimension $q$
+its upper bound is
+\[
+ B<\frac{c_0-d\sigma}
+ {1+((\sigma+D)/.2)^2+(M/.15)^2}.
+\]
+In any $(q+1)$-dimensional low singular space for the adjoint
+choose $w\ne0$ with $\Lambda w$ in that subspace. Pair the
+residual combination of coefficients $\Lambda w$ with $w$,
+using $\norm{\mathcal L^*w}\le\sigma\norm w$ on the trial term.
+Cauchy--Schwarz on the three features bounds $|\Lambda w|^2$
+by $B$ times the denominator times $\norm w^2$. This contradicts
+\eqref{rotate}. Index zero and polar decomposition give the
+assertion for the original operator.
+
+The construction in \code{proof/joint.cpp} eliminates trial
+coefficients locally over an assembly tree. An upper matrix on
+eliminated and retained variables is written below
+$XX^*+\diag(0,S)$ with the eliminated block of $X$ triangular and
+nonsingular, so the eliminated variables can be chosen to annihilate
+$X^*$ on the combined vector; $S$ is added at the next level. Entry
+errors, including those of the congruences and of the elimination,
+are charged to the diagonal by weighted dominance (A.2, A.4). At the
+root restrict to the complement of the proposed exceptional direction
+if $q=1$ and check the eigenvalue bound. Only existence of the trial
+columns is used.
+
+The grids have $464\times50$ cells for the first comparison and
+$160\times31$ for the others. Streams are $C^1$ of degree seven in
+each variable and auxiliary fields continuous of degree six or
+seven. The residuals are tested with Gauss rules whose Gram error is
+checked exactly. The upper bounds $B$ and the targets they must stay
+below are
+\[
+\begin{array}{c|cccccc}
+ k&1\text{ even}&1\text{ odd}&2&3&4&5\text{--}11\\\hline
+ B&.160525&.219192&.167715&.043887&.055248&.059904\\
+ \text{target}&.161163&.221693&.195179&.049036&.065003&.092897
+\end{array}
+\]
+taking the worse parity from $k=2$ on. The first even comparison
+is at $q=1$, $\sigma=.090$, the first odd one at $q=0$, $\sigma=.046$,
+the second harmonic at $\sigma=.0733$, and the others at $q=0$ with
+$\sigma=.20$, $.18$ and $.151$ for $k=3$, $4$ and $5$--$11$. At 12, with $\sigma=.091$, every
+trial stream is zero; the auxiliary fields alone give
+$.322369<.357617$. As $k$ increases further, keep the same norm and
+rotation; only the favourable mass term increases. This gives the
+reduction for Computation~\ref{separate}.
+
+\begin{computation}\label{extra}
+In the second harmonic test the normalised lower bound is $.0733$.
+On the supports of the first trial fields, the change in the
+base after the linear term, multiplied by $\la_c$, is bounded
+by $.000025$ for $|s|\le1$. The constant $.32$ used above bounds
+the corresponding full scaled change per unit $\la$.
+\end{computation}
+\verif The base programs of Computation~\ref{basecomp} expand the
+change of $C$ in the parameter on every cell (A.1). On $|h_\la|\le.04$
+the sum from degree one, divided by the radius and including $\la_c$,
+is below $.304937$ per unit parameter, and the sum from degree two is
+below $.0000143496$ on the trial supports (exact rationals). The
+programs bound the Euclidean norm of the complex change $\beta$. For
+complex $\beta$ and $v$ the trace-free part of
+$\beta\otimes v+v\otimes\beta$ can exceed $2|\beta||v|$ by the factor
+$\sqrt2$ (take $\beta=v=(1,\ii)$), so the transport by $\beta$ is
+charged with $\sqrt2\cdot.0000143496<.0000203$, which is below the
+$.000025$ stated. For $k=2$ use $c_0>.29969$, $d<1.0018$, $D<.00138$,
+$M<.0215$ in the same fraction.
+On a smaller disc the latter gains the square of the radius ratio
+because both lower degrees vanish.
+
+\subsection{The trial pairing}
+For Computations~\ref{jet} and~\ref{moving}, use the six streams
+on each side in orders $1,s,t,s^2,st,t^2$, conjugating the
+arguments on the left null side. The mesh has $536\times49$
+cells. In \eqref{pencil} omit $g$, use the affine part of $C$
+and put $1-h_\la/\la_c+(h_\la/\la_c)^2$ in front of $\K$.
+Denote this polynomial pencil by $\mathcal L_0$. Enclose each
+coefficient of $\mathcal L_0U,\mathcal L_0^* Z$ by
+\eqref{stressrep}, with separate auxiliary fields at trial orders.
+For the adjoint one collects the coefficients of $L_f\psi,D_f\psi$
+in the same integral before conjugation. Pair with the opposite
+trial features to obtain the polynomial
+$\dual{\mathcal L_0 U}{Z}$ in two ways. No estimate of an auxiliary minimiser is
+required.
+The quadrature nodes are the actual dyadic numbers. For a rule
+of order $n$ the difference between the sampled and exact Gram
+matrices of the Legendre basis is computed exactly; its
+Hilbert--Schmidt norm $d$ gives an operator error $e=2d+d^2$, and
+every inner product then carries a relative error at most
+$e/(1-e)<10^{-12}$. Each factor of the residual has degree at most
+17 except one factor of degree $7+7+10=24$ in the second harmonic,
+which uses the rule of order 25 and a degree-ten surrogate for its
+exponential. The residuals are enclosed with directed arithmetic
+(A.2) and the restriction is evaluated in exact rationals (A.5).
+
+Diffusion costs at most $5.1\ten{-9}$ in operator norm by the
+geometric series. Put $e=\la_c(2\ten{-7}+.014\cdot2\ten{-5})$,
+$f=\la_c(2\ten{-6}+.014\cdot10^{-4})+.000025$. The other errors
+for the primal, adjoint and scalar are bounded respectively by
+\begin{align*}
+ &eT_D(U)+f\norm U_2,\qquad
+       (eT_D(D_Z)+f\norm Z)/\sqrt\kappa,\\
+ &e\int_1^{R_1}\sqrt{\log r}\norm{|U|D_Z}_{L^2_\theta}r\dd r+
+                          f\int |U|D_Z .
+\end{align*}
+These are the ray and tensor estimates of Section~\ref{cross}.
+For terms outside $D$ use the exterior supremum alone. For the
+reference residuals take the constant $t$ order and add
+$t_*/\sqrt\kappa$ times the reference mass norm. Sum the absolute
+coefficients with the indicated radii, keeping the separate
+references and their errors as in Section~\ref{cross}.
+
+\subsection{Normalisation and local errors}
+Differentiating \eqref{schur} at its zero, both complementary
+corrections give null vectors, so $j_t/t_*$ is the mass pairing of the
+trials. Differentiating the pairing polynomial with Cauchy's
+inequality at radius $1-.00402$ puts it within $.000078$ of
+$d_{\rm ref}$, or $.00584$ relatively. The compressions and changes to
+$P_*,Z_{\rm trial}$ cost less than $.00005562$ and $.00004018$ in the two
+trial norms. For the refined trials compare the scaled trials to the
+fixed fields on the union of the two meshes before squaring; for the
+constant coefficient a degree-nine correction is added on $8\,224$ of
+$39\,066$ primal and $5\,492$ of $35\,860$ adjoint cells, using only basis
+functions supported there so that the trace conditions persist. Define
+the exact scales by projecting onto the original reference line. The
+orthogonal correction costs at most the residual divided by $.088$, the
+old projection has modulus at least $.979986$, and for bounds $a,b$ on
+the two relative scale changes the pairing error is at most
+$(1+a)(1+b)(1+.00584)-1$.
+
+Beyond the trial join $154\,000<R<155\,000$ restore $C$ to the uniform
+drift; its supremum there is below $.005$, the flux
+$(C\cdot n)u+(u\cdot n)C-(u\cdot C)n$ has operator norm $|C|$, and a unit
+test has trace norm at most $\kappa^{-1/4}$. For the inner steady error
+use the Green kernel: with $L=\log R_1$, $\int q|v|^2\le W\norm{\grad
+v}_{2,D}^2$ for fields zero on the cylinder, where $W$ is the supremum
+over $x\in[0,L]$ of the integral against $q(y,\theta)$ of
+\[
+ \frac{\min(x,y)+H(|x-y|)+H(2L-x-y)}{2\pi},\qquad H(t)=-\log(1-\e^{-t}),
+\]
+by Schur's test on the Fourier modes of the mixed Dirichlet--Neumann
+problem. With $q=r^2$ times the squared trial speed this gives
+$\sqrt W<1.72241$ and $.46990$. The fourth-norm constant at mass weight
+$K^2$ is at most $(12.56K^2)^{-1/4}$ by Young's and H\"older's
+inequalities in Fourier variables. On the larger box this gives the
+adjoint distance $.00003437$. After the scalar restriction the two
+residuals are below $(.517961,.564000)10^{-6}$ and the trial distances
+below $(28.77879,16.20412)10^{-6}$; division by $.088$ and addition give
+the radii of Computation~\ref{tight}.
+
+
+\section{Quadratic response estimates}\label{responsescheck}
+We give the details for Computation~\ref{responsecomp}. The mean
+and second harmonic require different inverses. The error in the
+mean forcing is a divergence of an $L^2$ tensor and need not obey
+the pointwise bounds imposed on the steady wake.
+
+\subsection{The second harmonic}
+Use the odd stream space, $\kappa_2=.1396046504387051$ to the
+precision shown, and put $T=2\ii\om_0-A$ with $A$ the physical
+linearisation. Computation~\ref{extra} gives
+$\norm{T^{-1}}\le1.0011/.0733$ from the dual to the energy space.
+Let $b$ be the second forcing of \eqref{responses} at $P_*$ and $l$
+the functional $y\mapsto\B(y,\bar P_*;Z_{\rm trial})$. For trial
+responses $h_0,d_0$ put $r=b-Th_0$, $q=l-T^*d_0$. Then
+\[
+ (h_0,l)+(r,d_0)=(b,d_0)+(h_0,q)
+\]
+with error at most $1.0011\norm r\norm q/.0733$. With $P,Z$ the
+half-domain streams of the fixed fields, $w=r^{-1}$ and
+$k=\sqrt{\kappa_2}$, the forcing and output against the features
+$(wL_f\psi,kD_f\psi)$ of \eqref{stressrep} are
+\[
+ b=-\frac{\la}{4\sqrt2}(0,w^2 L_fP\, D_f^\perp P/k),\qquad
+ l=\frac1{\sqrt2}\big(w(P_\theta Z_\xi-P_\xi Z_\theta),
+                                -w^2 L_fP\,D_f^\perp Z/k\big),
+\]
+from $\curl\grad^\perp P=-w^2L_fP$. Expand the pencil about $\la_*$
+with frequency $8.55605483$ and return to the true pencil with the
+ray estimates of Section~\ref{cross}. The two residuals are below
+$.00003613$ and $.000006472$, and the fixed-mode error is below
+$3.922\ten{-9}$.
+
+Let $a,b'$ be the two mode radii of Computation~\ref{tight},
+$C_1,C_2$ the fourth-norm constants at $K=.186,.373$, $P_4,Z_4,H_4$ the
+fourth norms of $P_*,Z_{\rm trial},h_0$ and $W=23.464021/4$. The forcing
+and output changes have dual norms at most
+\[
+ R=W\sqrt2(P_4+C_1a/2)C_1a,\qquad
+ S=(C_1+C_2)Z_4a+\sqrt2(P_4+C_1a)C_2 b'.
+\]
+With $[f,g]=\norm{|f||g|}_2$ and $N(f,g)^2=[f,g]^2+[\curl f,g]^2/.186^2$
+the linear terms cost $WaN(P_*,d_0)+aN(h_0,Z_{\rm trial})+\sqrt2b'[h_0,P_*]$;
+add $W(C_1a)^2\cdot.001249/\sqrt2+\sqrt2 H_4C_1ab'$ and
+$(1.0011/.0733)\{R(S+.000006472)+S\cdot.00003613\}$. The directed
+second-harmonic run gives a total below $1.1609643\ten{-7}$.
+
+\subsection{The mean with fixed forcing}
+Write $a_\infty$ for the full steady linearised form with disturbance
+$C+g$, $f_0$ for the first forcing of \eqref{responses} at $P_*$ and
+$j$ for either component of the rotated output. For the trial $m$ and
+an adjoint trial $H$,
+\[
+ j(M_0)=f_0(H)+(j-a_\infty(\cdot,H))(m+v),
+\]
+and the residual is bounded separately on $m$ and on the unknown $v$.
+The interior trials are splines of degree seven (primal) and six
+(adjoint), joined at $R=1280$ and $1600$ to
+\[
+ \sigma a(T-\pi+\pi\chi(T)\operatorname{erfc} Y)
+ +\frac{c}r\chi(T)Y\e^{-Y^2}
+ +\sum_{n=1}^4\frac{b_n}r(R/r)^{n-1}\sin(n\theta),
+\]
+with $(\sigma,T)=(1,\theta)$ or $(-1,\pi-\theta)$, $Y=\sqrt{\la r}\sin(T/2)$
+and $\chi$ a cutoff between $\pi/2$ and $3\pi/4$. Hermite lifts in
+$\log r$ match values and slopes at the join, so no surface term
+arises. The residuals use the curl representation \eqref{stressrep}
+with the null pair $(H_1,D_fH_1+D_f^\perp H_2)$ subtracted; for the
+exterior primal $H_1=J_M$, $H_2=\la(\partial_2F+C\cdot m)$ with
+$J_F=r^{-2}L_fF$, and the harmonic part of the adjoint has explicit
+traces. In $1280<r<1600$ the difference of the two transports and the
+mode force is formed before bounding. The cells are the common
+refinements ($215\,004$ primal and $269\,576$ adjoint cells per phase,
+plus $3\,577$ tail cells), with directed rounding (A.2). Testing with
+$H$ is legitimate after cutting its stream between $R$ and $2R$.
+
+For observations near a sector boundary use a cutoff $\eta$ of slope
+$D$ on the homogeneous adjoint row $\phi$, with $z=\curl\phi$,
+$X=\norm{\eta^2\grad z}_2$ and $Y=\norm{\eta z}_2$. Testing the curl
+equation against $\eta^4z$ gives $X^2\le4DXY+2\la DY^2$ and
+$Y^2\le\norm\phi_2(X+2DY)$, so the factor on the enlarged velocity
+norm is $4D+\sqrt{4D^2+2\la D}$, plus $2D$ for the whole gradient.
+
+With $q=.77$, $\theta=.000142$, $c=(1-q(1+\theta))^{-1}$, $k=1.631$,
+$L=23.49$ and $g_0=4.2\ten{-9}$, let $E$ be the inner gradient error,
+$M$ the exterior tuple error and $n$ the trial gradient norm. The
+split of Section~\ref{steady} gives
+\begin{align*}
+ P&=M+m_e,\quad A=c(m_a+\theta M),\\
+ B&=.00169P+.06252A+\rho+2Lk^2\,1600g_0(E+n),\\
+ E'&=2B+.00085P+.02842A,\\
+ M'&=c\{24.25B+.03P+.9A+qm_a+.18\rho_w+o_c
+                            +2Lk\cdot40\cdot805.6g_0(E+n)\},
+\end{align*}
+where $m_a=.00534$, $m_e=.0051$ and $\rho,\rho_w,o_c,n$ are the measured
+interior residuals. At $(E,M)=(.019,1.85)$ the records give
+$E'<.018439823$ and $M'<1.827266$; the comparison is positively
+homogeneous, hence contracting on the same radii, and the regularity
+argument of Section~\ref{steady} applies after adding the trial back.
+The fixed-mode force is a divergence of a continuous quadratic stress,
+so local $L^q$ regularity of the force suffices. The recentred output
+radii are below $.119703$ and $1.354697$ millionths
+(\code{linear/runs/verified/mean-gate.txt}).
+
+\subsection{Identification for square-integrable stresses}
+Let $G:V\to V^*$ be the gradient form and $J=\partial_1$ on solenoidal
+tests. Give $\{u\in V:Ju\in V^*\}$ the graph norm and let
+$\mathcal D_{\rm av}$ be the subspace of zero limiting disc average.
+The full linearisation with positive diffusion is an isomorphism
+$\mathcal D_{\rm av}\to V^*$ and agrees with the physical inverse.
+
+First $G+\la J$ is such an isomorphism. Represent $f\in V^*$ as
+$\diver T$, $T\in L^2$, and extend by zero; on solenoidal tests the
+extension differs from a plane functional only by a bounded $H^{-1}$
+defect $C_0$ in a fixed disc, obtained from a local lift and
+Poincar\'e's inequality. With $Q=|\zeta|^2+\ii\la\zeta_1$ and $\Pi$
+the solenoidal projection, the solution has transform
+$\Pi(\ii\widehat T\zeta+\widehat C_0)/Q$, which is locally integrable
+since $1/|Q|$ and $|\zeta|^2/|Q|^2$ are. Only a constant can be
+missing, and it is the limiting average. Skew symmetry of the drift
+on $\mathcal D_{\rm av}$ follows from a common annular Fourier truncation;
+surjectivity from adding mass $\eps>0$, solving by coercivity and
+passing to the limit in the plane formula.
+
+Modulo a bounded rank-two term the extension is a plane field $a$
+with $\norm{\grad a}_2^2+\la^2\norm{a_2}_2^2\le\norm T_2^2$. This
+controls $\norm a_6$ and $\norm{Wa_1}_2$ for
+$W=((1+r)(1+r-x_1))^{-1/2}$: use
+$\sup_t\norm{a_1(t,\cdot)}_2^2\le\norm{\partial_za_1}_2\norm{a_2}_2$
+and Schur's test with weight $W|t|^{-1/4}$ for the kernel
+$(2\la)^{-1}\sqrt{\la/(4\pi|t|)}\exp(-\la z^2/(4|t|))$ of the
+reciprocal multiplier. With $w=C+g$ and $S_0=(G+\la J)^{-1}$, all
+products in $K=\la S_0\T(w)$ except $w_1v_1$ are compact into $L^2$;
+the square of the remaining term is compact by these bounds and local
+Rellich. Hence the index of $I+sK$ is zero for $0\le s\le1$. For
+smooth compact forcing the solution in $X^{2,q}_0$ given by (H1$'$)
+has square integrable gradient, velocity in $L^p$, $p=3q/(3-2q)\in(3,6)$,
+zero average and $wv\in L^2$, so it lies in $\mathcal D_{\rm av}$. Such
+data are dense, so closed range gives surjectivity and index zero
+injectivity, and the inverses agree.
+
+\subsection{Changing the mean force}
+Let $\delta=p-P_*$ and take the trace-free part of
+$S=\tfrac\la2\Re(P_*\otimes\bar\delta+\delta\otimes\bar P_*+\delta\otimes\bar\delta)$.
+Put the square and the cross terms beyond 1280 in $S_\infty$. Extend
+$w$ inside $T=1600$ by radial reflection of $C$ and harmonic extension
+of the trace of $g$, both multiplied by $(1+r-T)_+$, to obtain $W$, and
+solve on the plane
+\[
+ (-\Delta+\la\partial_1)a+\grad p_a
+       =-\diver(S_\infty+\la[W,a]),\qquad \diver a=0 ,
+\]
+with $[\cdot,\cdot]$ the traceless symmetric sum. Replacing the wake by
+its supremum in the first row would lose the estimate at low frequency,
+so the two rows are treated separately. With $N=\ii\la\zeta_1/Q$,
+$M=2\zeta_1\eta/k^2$ and $C_f=(\eta^2-\zeta_1^2)/k^2$ the rows act on
+$X=W_1a_1-W_2a_2$, $Y=W_2a_1+W_1a_2$ by
+\[
+ N(2\eta^2/k^2)X+(\ii\la\eta C_f/Q)Y,\qquad -N(MX+C_fY),
+\]
+and on the prescribed stress with bounds $f_1=.26\norm{S_\infty}_{6/5}$,
+$f_2=\norm{S_\infty}_2/\la$. Let $v,w_2,L$ bound
+$\norm{W_1}_\infty,\norm{W_2}_\infty,\norm{W_2}_3$ and $H,J$ bound
+$\norm{W_1d}_2,\norm{M(W_1d)}_2$ for the adjoint images $d$ of unit
+tests, which satisfy $\sup_t\norm{d(t,\cdot)}_2\le(2\la)^{-1/2}$. With
+$u=2w_2+\la H$ and $t_0=v+w_2$, elimination of the second row gives
+the contraction constant
+\[
+ \alpha=2v+.26\la L+2w_2t_0+\la(vJ+w_2H)+ut_0^2/(1-t_0).
+\]
+The exterior envelope gives $(v,w_2,L)=(.052,.00016,.040)$, transverse
+$L^2$ norms $1.62t^{-1/4},1.6t^{-5/4},4.4t^{-3/4}$ for
+$C_1,\partial_tC_1,\partial_zC_1$, and then $H=1.01$, $J=.255$ and
+$\alpha<.732$; the omitted part of $W_1$ costs below $.06902873<.08$.
+With $A_1=(f_1+uf_2/(1-t_0))/(1-\alpha)$ and
+$A_2=(f_2+t_0A_1)/(1-t_0)$ the directed tests give
+\[
+ \norm a_2<A_0=2.5\ten{-7},\qquad
+ \max(\norm{\grad a}_2,\norm{p_a}_2)<3.19474\ten{-7}<G_0=3.2\ten{-7}.
+\]
+By uniqueness in the contraction, $a$ is reflection symmetric. Remove
+its wall value by $c=\grad^\perp(\chi\psi_a)$ with a cutoff $\chi$
+between $r=1$ and $2$; then $\norm c_2\le4.75A_0$ and
+$\norm{\grad c}_2\le G_0+16.4A_0$. The correction to $a-c$ has the
+compact sources $-\diver(S-S_\infty)$, $(-\Delta+\la\partial_1)c$ and
+$-\la\diver([w,a-c]-[W,a])$, the last without a jump at 1600. The same
+comparison as before, with $m_e=m_a=n=\rho_w=0$, maps $(.00259,.44)$
+into $(.002500,.35432)$. Adding back $a-c$ gives an inner gradient
+below $.00259474$; outside, the tuple part costs $.35\cdot.44$ and the
+plane part has norm below $4\ten{-7}$. The sum lies in
+$\mathcal D_{\rm av}$, so the identification applies. Testing the
+changed force on the two adjoints gives totals below $.04125$ and
+$.20818$ millionths.
+
+\subsection{Changing the output}
+Split each mode change into the measured difference at $s_*,0$ plus
+its linear motion, and the remainder of Computation~\ref{tight}. For
+measured parts $u,w$ the densities $|u|D_{Z_{\rm trial}}$ and $|P_*|D_w$
+are integrated against unit inner energy with the Green estimate of
+Section~\ref{spectest}, and against unit fourth norm with
+$\norm\rho_{4/3}\le\sqrt{\norm\rho_1\norm\rho_2}$. Both motion radii
+shrink by a factor at most $.15$, so one may take $.85$ times the
+central bound plus $.15$ times the full bound. For remainder radii
+$U,V$ the linear cost on $m$ is at most
+$UN(m,Z_{\rm trial})+V[m,P_*]$ inside; for the unknown inner part it
+is $U(.470+C_1\cdot.1982)+1.729V$ per unit energy, plus $12ab'$ for
+the product of changes, where 12 bounds the angular multiplier by
+splitting its kernel at frequency $10\,000$. Outside use the strain form
+and the trace at 1600. The directed change runs cover $927\times99$
+primal and $594\times102$ adjoint cells. In millionths the fixed mean
+costs less than $.416094$, and the costs per unit of the three
+changed-mean bounds, including the phase factor $1.006057$, are below
+$16.406754$, $.006277855$ and $.008209592$. These are the bounds of
+Computation~\ref{responsecomp}.
+
+
+\section{Formal verification}\label{formal}
+The final step of the proof is checked in the Lean proof assistant
+with the Mathlib library; the files are in the folder \code{lean} of
+the repository. The Lean theorem has the conclusion of Theorem~A,
+stated for the objects defined in Lean: the exterior domain, the
+spaces of Section~\ref{criterion}, Galdi's conditions, the steady
+branch, the eigenvalue crossing and the periodic family, with every
+number of Theorem~A. It also states the crossing derivatives and
+$\la_\sigma,\om_\sigma$ for the normalisation by $p$ in
+Section~\ref{side}. Lean checks that this conclusion follows from
+four kinds of hypotheses, with no axioms beyond the three standard
+ones of Lean (propositional extensionality, choice and quotient
+soundness).
+
+\emph{(a) Published theorems.} Two: the description of the spectrum
+of the exterior Oseen operator \cite[Prop.~3.3]{Galdi} and the
+Fredholm property of index zero of the periodic operator
+\cite[Lemma~3.5]{Galdi}.
+
+\emph{(b) Certified computations.} Each is the comparison that a
+program in \code{certificates} asserts on stored data, stated in Lean
+for the exact quantities: the jet and trial-field tests of
+Computations~\ref{jet} and~\ref{moving}; the cell sums and the mass of
+the compressed polynomial of Computation~\ref{tight} and
+Section~\ref{side}; the change of the base with the parameter of
+Computation~\ref{extra}; the cell and separation records for
+$k=1,\dots,12$ of Computation~\ref{separate}; and the signed
+envelope of the base on the spline of Computation~\ref{basecomp};
+and the projection Poincar\'e constants for degrees $2$ to $7$ of
+Section~14.1 and A.5.
+The folders are \code{oscillation/proof} and \code{verified/base}.
+
+\emph{(c) Analytic steps.} The steps in the table are proved in the
+sections named there and are hypotheses of the Lean theorem; Lean does
+not check their proofs.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.2cm}l@{}}
+\toprule
+Analytic step & Proved in\\\midrule
+Steady fixed point: image and contraction & Sections~\ref{base}, \ref{steady}\\
+Agreement of the two estimates at the fixed point & Section~4.5\\
+Steady chart, index and identification & Section~\ref{regsteady}\\
+Regularity and bound of the steady correction & Sections~\ref{regsteady}, \ref{vary}\\
+Parameter derivatives of the steady correction & Sections~\ref{vary}, 6.3\\
+Null lift and data of the reflection-even block & Sections~\ref{criterion}, \ref{cross}\\
+Corrected modes at the zero & Sections~6.3, 14.4\\
+Mean responses with fixed and changed force and output & Sections~\ref{side}, 15.2--15.5\\
+Second-harmonic response & Sections~\ref{side}, 15.1\\
+Phase coordinates and Fourier data of the reduction & Sections~\ref{reduction}, \ref{side}\\
+Bounds of the base velocity for $r\ge1.797\ten5$ & Sections~9.3, 14.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{(d) Data facts.} Six hypotheses state digit and row facts of
+the stored record files, which are fixed by their SHA-256 digests.
+They are checked when the files are compiled, by Lean's evaluator
+rather than by its kernel.
+
+Since the conclusion does not mention the hypotheses, the Lean
+theorem says something about the flow only if its hypotheses hold for
+the intended objects. For (a) and (b) this is the content of the cited
+theorems and of the runs in the repository; for (c) it is the content
+of the sections named; (d) rests on Lean's evaluator. Lean does not check this.
+
+The results of the paper and their Lean names, all in
+\code{Karman/Statement.lean} unless stated:
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Result & Lean name\\\midrule
+Theorem~A & \code{Karman.Wake.cylinder_wake_rem24} (\code{Karman/ConcreteWakeRem24.lean}), conclusion \code{CylinderWake}\\
+Intervals $I$, $J$ & \code{I}, \code{J}\\
+(i) steady branch, (H1$'$), decay & \code{SteadyBranch}, \code{Steady}, \code{H1}, \code{UniformDecay}\\
+(i) bounds on $g$ & \code{WakeBounds}, \code{correction}\\
+(ii) simple pair, single crossing, $\la_0,\om_0,\Rd$ & \code{Crossing}, \code{Simple}\\
+(ii) (H2$'$), (H3$'$) & \code{H2}, \code{Resolvent}\\
+(ii), (iii) periodic family, side, uniqueness, monotonicity, derivatives & \code{Family}, \code{Periodic}, \code{Translate}\\
+$\St$, $\Rd$, $K_{\rm osc}$ & \code{St}, \code{ReD}, \code{K}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\appendix
+\section{Arithmetic and rounding}\label{rounding}
+This appendix states once how the programs enclose their rounding
+errors. No accuracy of a library elementary function, a floating-point
+linear solve, an eigenvalue routine or a matrix product is assumed
+anywhere. The compiled programs are built without fast-math, contraction
+or reassociation (\code{-ffp-contract=off}, and \code{-frounding-math}
+where the rounding mode is changed). Each executable tests the
+floating-point format and the rounding mode at start. It clears the
+status flags before the values it accepts are computed, and tests the
+invalid, overflow and division flags after they are computed and before
+it reports a verdict. A NaN that reaches a running maximum or minimum
+is rejected explicitly. Gradual underflow is the processor default
+without fast-math; its absolute error is charged in A.2. A program that
+fails any test reports failure and contributes nothing. The table gives
+the place of these tests in each family of compiled programs. In the
+Python drivers the ball arithmetic of A.3 runs with NumPy set to raise
+an exception on an invalid operation, overflow or division by zero; the
+other Python programs use interval libraries or exact rationals (A.5).
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}@{}}
+\hline
+Programs&Flags cleared&Flags tested&On a NaN\\\hline
+\code{verified/base}&at start&before each \code{PASS}&exit\\
+\code{exterior/far3}: \code{far3.cpp}, \code{near3.cpp}, \code{enclosed.cpp}, \code{balance.inc}&for each target cell&before the cell is recorded, also underflow&flag, cell rejected\\
+\code{exterior/strip_direct.cpp}&at start&before \code{PASS}&exit\\
+\code{exterior/serial}: \code{d4_enclosed.cpp}&at start&at the end, also underflow; required by the driver&flag\\
+\code{exterior/flux}: programs on \code{observed.h}&at start&before each \code{END} line and at exit&flag\\
+\code{exterior/flux}: \code{witness.cpp}, \code{rotated.cpp}, \code{harmonic.cpp}&for each call&before returning&flag\\
+\code{linear/tools}: \code{source.cpp}&at start&at the end, also underflow; required by the driver&flag\\
+\code{linear/tools}: \code{front.c}, \code{ball.c}, \code{extract.c}; \code{exterior/flux}: \code{spline.cpp}, \code{ball.c}, \code{extract.c}&for each call&before returning&exit\\
+\code{linear/tools}: \code{mean*.cpp}&at start&after the bounds, before the exit status&exit\\
+\code{oscillation/proof}; \code{oscillation/tools}: \code{polyprod.cpp}&for each rounding scope or call&at its end, before output&exit\\\hline
+\end{tabular}
+\end{center}
+The last column says what happens when a NaN reaches a running maximum
+or minimum. Here ``exit'' means that the program stops with failure and
+its buffered output is discarded, and ``flag'' that the invalid flag is
+raised, so that the flag test rejects the result.
+
+\subsection*{A.1. Integer fixed point}
+The steady residual programs (\code{verified/base}) evaluate the spline
+and its derivatives in signed integers with fixed binary units,
+$U=2^{-116}$ for the two basis transforms and $Q=2^{-104}$ afterwards.
+Every product of two 128-bit numbers is truncated towards zero and costs
+at most one output unit; all additions, multiplications and conversions
+are overflow checked. The local Taylor coefficients of the elementary
+factors, the cell centres, half-widths and inverse half-widths are
+enclosed in 190-bit ball arithmetic and then converted to integers with
+a checked error of at most one unit. Each polynomial carries a
+coefficient sum $n$ and a uniform error $r$ on its cell; a product is
+charged $r_a(n_b+r_b)+n_ar_b$ plus one unit per retained multiplication
+and the absolute value of every discarded term.
+
+Differentiation in a spatial variable changes the unit. Write
+$U(a,b)=0$ if $ab=0$ and $U(a,b)=1+\lfloor ab/2^{104}\rfloor$ otherwise.
+
+\begin{lemma}\label{onestep}
+Let the incoming coefficient be $(x+e)/2^{104}$ with $x\in\mathbb Z$,
+$|e|\le r$, let the inverse half-width be $(A+f)/2^{104}$ with
+$A\in\mathbb Z_{\ge0}$, $|f|\le1$, let the power be $n\ge1$ and let the
+output unit be $S/2^{104}$ with $S\in\{1,2^{20}\}$. Put
+$E=U(r,A+1)+U(|x|,1)$, $x'=n\operatorname{trunc}(xA/(2^{104}S))$ and
+$r'=n(1+\lceil E/S\rceil)$. Then the exact differentiated coefficient,
+in output units, lies in $[x'-r',x'+r']$.
+\end{lemma}
+
+\begin{proof}
+In output units the coefficient is $n(x+e)(A+f)/(2^{104}S)$, and
+$|e(A+f)+xf|\le r(A+1)+|x|$. Each nonzero product in $U$ is rounded up,
+so the deviation from $nxA/(2^{104}S)$ is at most $nE/S$ before truncation of
+the centre. Truncating $xA/(2^{104}S)$ costs less than one output unit, and
+$\lceil E/S\rceil$ is computed exactly as the integer quotient plus the
+indicator of a nonzero remainder.
+\end{proof}
+
+Applying the lemma successively to the radial and then the angular
+exponents gives an enclosure of every spatial derivative through total
+order three, starting from the initial radius of four units; $S=2^{20}$
+occurs only at a third step. The parameter derivative is taken on the
+polynomial: the $k$th coefficient is multiplied by $k2^{-k}$, each
+inexact division costs one unit, and the uniform remainder is kept by
+Cauchy's estimate on the half disc. The norms of the residual are then
+summed in binary64 with upward rounding (A.2).
+
+\subsection*{A.2. Binary64 with outward or upward rounding}
+The convolution, strip, tail, source, flux, lift and oscillation
+programs use IEEE binary64, with square root correctly rounded, in one
+of two ways. The mean programs of Computation~\ref{responsecomp} use
+the x87 extended format, $64$-bit significand, with upward rounding. Either all operations are rounded to nearest and every
+endpoint is widened outward by an explicit relative factor (for
+example $4.5\ten{-16}$ for products and $10^{-14}$ after elementary
+functions in \code{exterior/far3}), or the rounding mode is set upward
+and a lower bound is computed as the negative of an upper bound on the
+negative. A basic operation then has relative error at most $u=2^{-53}$,
+or $2^{-64}$ in the extended format,
+plus an absolute $10^{-323}$ in the gradual range, and a path of $n$
+rounded factors has relative error at most $\gamma_n=nu/(1-nu)$. Sums
+with cancellation are charged through the absolute values of their
+terms. Positive sums of at most $9\times10^6$ terms are enlarged by a
+relative factor $1+10^{-7}$.
+
+Elementary functions are computed by the programs themselves. The
+exponential, logarithm, sine, cosine and inverse hyperbolic functions
+use argument reduction by exactly representable multiples and Taylor
+series whose remainders are bounded by geometric tails; the reduced
+arguments and the tail bounds are checked in exact rational arithmetic
+(\code{exterior/far3/enclosed_constants.py}). The scaled Bessel functions
+$\e^tK_0(t),\e^tK_1(t)$ are tabulated at 9\,217 nodes with integer
+nearest-number certificates (\code{exterior/far3/table_exact.py}), and
+interpolated with derivative bounds from their gamma integrals
+(Section~\ref{farcheck}). Where higher precision is needed, MPFR with
+directed rounding at 150--192 bits encloses the values.
+
+\subsection*{A.3. Ball arithmetic}
+The energy comparison of Section~\ref{energycheck} uses balls with x87
+extended midpoints and binary64 radii, with unit roundoffs $2^{-64}$ and
+$2^{-53}$ respectively and MPFR for the Gauss nodes and weights. Opposite
+rational signs of the Legendre polynomial at $\pm2^{-240}$ about each
+candidate node bracket the Gauss roots. For centres $A,B$ and radii
+$R,S$ the product is charged, entry by entry for inner dimension $k<2000$,
+\[
+ |A|(S+(k+3)2^{-63}|B|)+R(|B|+S),
+\]
+and the final positive binary64 sums are increased by a factor
+$1+10^{-12}$.
+
+\subsection*{A.4. Signed elimination}
+A lower bound for a symmetric matrix is obtained by eliminating
+variables in floating point and charging the errors to the diagonal.
+Let $w_i>0$ be weights, $L_i$ a bound for the weighted input errors of
+row $i$, and $B_i$ the weighted row sum of the absolute final entries
+before the diagonal subtraction plus the absolute pivot products
+$|y_{li}y_{lj}/d_l|$. If row $i$ meets at most $m$ updates and the
+subtraction $p_i$ from its diagonal satisfies
+\[
+ (1-u)p_i\ge\{L_i+(\gamma_{m+3}+u)B_i\}/w_i,
+\]
+with $u=2^{-64}$, the unit roundoff of the x87 extended format in which
+\code{linear/tools/front.c} eliminates, then the computed signed squares, with $p_i$ subtracted, give a lower
+bound for the exact form. Expanding the updates backwards gives this
+independently of the pivot signs, and weighted diagonal dominance
+proves the comparison. The program \code{linear/tools/front.c} uses
+$g_i=(m+6)2^{-63}$ and subtracts
+$g_i((\mathrm{err}_i+\mathrm{norm})/w_i+|a_{ii}|)+10^{-280}$, which
+dominates the required amount for at most 16\,000 variables in a front,
+since $2(m+6)\,2^{-64}\ge\gamma_{m+3}+2^{-64}$ for $m\le16\,000$.
+The number of negative pivots then bounds the negative index.
+
+\subsection*{A.5. Exact rational arithmetic}
+All final comparisons, the scalar implications of Sections~\ref{steady}--\ref{side},
+the Gram comparisons of the quadrature rules and the margins are
+evaluated in exact rational arithmetic (Python fractions and
+\code{gmpy2}). Binary64 endpoints enter as the dyadic rationals they
+denote; square and cube roots are bracketed by integer powering.
+The lower bounds of the projection constants $M'_m$ of
+Section~\ref{spectest} replace each spherical Bessel function by a
+Taylor polynomial of degree 48 with its alternating tail bounded by
+the first omitted term, and prove positivity on $(0,X_m]$ by
+bisection with a second-order Taylor bound.
+A strict comparison is required before any number is rounded for
+printing.
+
+\subsection*{A.6. Floating-point proposals}
+The spline coefficients of the approximate flow, the trial fields of
+Sections~\ref{cross} and~\ref{responsescheck}, the cell factorisations,
+the test spaces of the energy comparison and the witnesses of the
+observation bounds were proposed by floating-point calculations, whose
+outputs are among the stored inputs. The tests use the stored
+values exactly and bound the residuals that they leave; nothing depends
+on how accurate the proposals were.
+
+\begin{thebibliography}{99}
+
+\bibitem{Amick}
+C.~J.~Amick,
+On Leray's problem of steady Navier--Stokes flow past a body in the plane,
+Acta Mathematica \textbf{161} (1988), 71--130.
+
+\bibitem{Book}
+G.~P.~Galdi,
+An Introduction to the Mathematical Theory of the Navier--Stokes Equations:
+Steady-State Problems, 2nd ed., Springer Monographs in Mathematics,
+Springer, New York, 2011.
+
+\bibitem{FS}
+R.~Finn and D.~R.~Smith,
+On the stationary solutions of the Navier--Stokes equations in two dimensions,
+Arch. Ration. Mech. Anal. \textbf{25} (1967), 26--39.
+
+\bibitem{Jackson}
+C.~P.~Jackson,
+A finite-element study of the onset of vortex shedding in flow past variously shaped bodies,
+J. Fluid Mech. \textbf{182} (1987), 23--45.
+
+\bibitem{PMB}
+M.~Provansal, C.~Mathis and L.~Boyer,
+B\'enard-von K\'arm\'an instability: transient and forced regimes,
+J. Fluid Mech. \textbf{182} (1987), 1--22.
+
+\bibitem{Williamson}
+C.~H.~K.~Williamson,
+Oblique and parallel modes of vortex shedding in the wake of a circular cylinder at low Reynolds numbers,
+J. Fluid Mech. \textbf{206} (1989), 579--627.
+
+\bibitem{KM}
+B.~Kumar and S.~Mittal,
+Prediction of the critical Reynolds number for flow past a circular cylinder,
+Comput. Methods Appl. Mech. Engrg. \textbf{195} (2006), 6046--6058.
+
+\bibitem{GL}
+F.~Giannetti and P.~Luchini,
+Structural sensitivity of the first instability of the cylinder wake,
+J. Fluid Mech. \textbf{581} (2007), 167--197.
+
+\bibitem{SL}
+D.~Sipp and A.~Lebedev,
+Global stability of base and mean flows: a general approach and its applications to cylinder and open cavity flows,
+J. Fluid Mech. \textbf{593} (2007), 333--358.
+
+\bibitem{Barkley}
+D.~Barkley,
+Linear analysis of the cylinder wake mean flow,
+Europhysics Letters \textbf{75} (2006), 750--756.
+
+\bibitem{Galdi}
+G.~P.~Galdi,
+On Bifurcating Time-Periodic Flow of a Navier--Stokes Liquid Past a Cylinder,
+Arch. Ration. Mech. Anal. \textbf{222} (2016), 285--315,
+\href{https://doi.org/10.1007/s00205-016-1001-3}{doi:10.1007/s00205-016-1001-3}, arXiv:1506.02945v1.
+
+\bibitem{GS}
+M.~Golubitsky and D.~G.~Schaeffer,
+Singularities and Groups in Bifurcation Theory, Vol.~I,
+Applied Mathematical Sciences \textbf{51}, Springer, New York, 1985.
+
+\bibitem{KPR1}
+M.~Korobkov, K.~Pileckas and R.~Russo,
+On convergence of arbitrary D-solution of steady Navier--Stokes system in 2D exterior domains,
+Arch. Ration. Mech. Anal. \textbf{233} (2019),
+\href{https://doi.org/10.1007/s00205-019-01359-8}{doi:10.1007/s00205-019-01359-8}.
+
+\bibitem{KPR2}
+M.~Korobkov, K.~Pileckas and R.~Russo,
+Leray's plane steady state solutions are nontrivial,
+Adv. Math. \textbf{376} (2021), Paper No. 107451,
+\href{https://doi.org/10.1016/j.aim.2020.107451}{doi:10.1016/j.aim.2020.107451}, arXiv:1911.11546.
+
+\bibitem{KR}
+M.~V.~Korobkov and X.~Ren,
+Leray's plane stationary solutions at small Reynolds numbers,
+J. Math. Pures Appl. \textbf{158} (2022), 71--89.
+
+\bibitem{GW}
+J.~Guillod and P.~Wittwer,
+Optimal asymptotic behavior of the vorticity of a viscous flow past a two-dimensional body,
+J. Math. Pures Appl. \textbf{108} (2017), 481--499.
+
+\bibitem{VB}
+G.~van Baalen,
+Downstream asymptotics in exterior domains: from stationary wakes to time periodic flows,
+J. Math. Fluid Mech. \textbf{9} (2007), 295--342,
+\href{https://doi.org/10.1007/s00021-005-0200-8}{doi:10.1007/s00021-005-0200-8}.
+
+
+\bibitem{AK}
+G.~Arioli and H.~Koch,
+A Hopf bifurcation in the planar Navier--Stokes equations,
+J. Math. Fluid Mech. \textbf{23} (2021), Paper No.~70.
+
+\bibitem{BBLV}
+J.~B.~van den Berg, M.~Breden, J.-P.~Lessard and L.~van Veen,
+Spontaneous periodic orbits in the Navier--Stokes flow,
+J. Nonlinear Sci. \textbf{31} (2021), Paper No.~41.
+
+\bibitem{LNO}
+X.~Liu, M.~T.~Nakao and S.~Oishi,
+Computer-assisted proof for the stationary solution existence of the Navier--Stokes equation over 3D domains,
+Commun. Nonlinear Sci. Numer. Simul. \textbf{108} (2022), Paper No. 106223, \href{https://doi.org/10.1016/j.cnsns.2021.106223}{doi:10.1016/j.cnsns.2021.106223}.
+
+\bibitem{CLN}
+M.~Cadiot, J.-P.~Lessard and J.-C.~Nave,
+Rigorous computation of solutions of semilinear PDEs on unbounded domains via spectral methods,
+SIAM J. Appl. Dyn. Syst. \textbf{23} (2024), 1966--2017.
+
+\bibitem{HW}
+M.~Hillairet and P.~Wittwer,
+On the existence of solutions to the planar exterior Navier--Stokes system,
+J. Differential Equations \textbf{255} (2013),
+\href{https://doi.org/10.1016/j.jde.2013.07.003}{doi:10.1016/j.jde.2013.07.003}.
+
+\bibitem{Rivlin}
+T.~J.~Rivlin,
+Chebyshev Polynomials, 2nd ed.,
+Wiley, New York, 1990.
+
+\end{thebibliography}
+\end{document}

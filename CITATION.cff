@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the computations or Lean formalisation, please cite the paper and this repository."
+title: "A Hopf bifurcation in the wake of a circular cylinder: certified computations and Lean formalisation"
+authors:
+  - given-names: Julius
+    family-names: Chandler
+    affiliation: XTT
+    orcid: "https://orcid.org/0009-0002-4023-0380"
+repository-code: "https://github.com/xttglobal/cylinder-wake-hopf-bifurcation"
+license: Apache-2.0
+version: "1.0.0"
+date-released: 2026-12-19
+keywords:
+  - "cylinder wake"
+  - "Navier–Stokes equations"
+  - "Hopf bifurcation"
+  - "exterior domain"
+  - "Strouhal number"
+  - "computer-assisted proof"
