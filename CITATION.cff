@@ -17,3 +17,14 @@ keywords:
   - "exterior domain"
   - "Strouhal number"
   - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  title: "A Hopf bifurcation in the wake of a circular cylinder"
+  authors:
+    - given-names: Julius
+      family-names: Chandler
+      affiliation: XTT
+      orcid: "https://orcid.org/0009-0002-4023-0380"
+  doi: "10.5281/zenodo.25445417"
+  url: "https://doi.org/10.5281/zenodo.25445417"
+  year: 2026

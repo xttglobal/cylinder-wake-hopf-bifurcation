@@ -2,7 +2,7 @@
 
 For the two-dimensional Navier–Stokes equations outside a disc, with a uniform stream at infinity and no slip on the disc, the paper proves that there is a real analytic branch of reflection-symmetric steady solutions for diameter Reynolds numbers from 46.88 to 46.98. A simple conjugate pair of eigenvalues of the linearisation crosses the imaginary axis exactly once on 46.9216 ≤ Re_D ≤ 46.9342, at a diameter Reynolds number between 46.9279214 and 46.9279524 with Strouhal number between 0.11607050 and 0.11607069. Galdi's conditions for a Hopf bifurcation hold there, in the form stated in the paper, which carries out the bifurcation reduction itself. Near the crossing, time-periodic solutions exist exactly on the side of higher Reynolds number, are unique up to time translation, and their frequency and Strouhal number increase with the Reynolds number. The proof is computer-assisted. Lean checks that Theorem A follows from two published theorems, the certified computations, checks of stored data and analytic steps proved in the paper; see [Formal verification](#formal-verification). It claims nothing about stability, and nothing about whether this is the first or the only instability of the steady branch.
 
-Paper: (link to be added)
+Paper: ([doi:10.5281/zenodo.25445417](https://doi.org/10.5281/zenodo.25445417))
 
 ## Contents
 
